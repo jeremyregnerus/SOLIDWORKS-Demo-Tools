@@ -1,0 +1,53 @@
+﻿<Window x:Class="Prepare_Documents.Views.AboutView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Prepare_Documents.Views"
+        mc:Ignorable="d"
+        Title="About Prepare Documents"
+        SizeToContent="WidthAndHeight"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Button IsDefault="True" Click="Okay" HorizontalAlignment="Right" DockPanel.Dock="Bottom">
+            <StackPanel Orientation="Horizontal">
+                <Image Stretch="None" Source="/Prepare Documents;component/Icons/Accept.png"/>
+                <Label Content="Okay"/>
+            </StackPanel>
+        </Button>
+        
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Content="Product:" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right"/>
+            <Label Content="{Binding ProductName}" Grid.Column="1" Grid.Row="0"/>
+
+            <Label Content="Company:" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right"/>
+            <Label Content="{Binding Company}" Grid.Column="1" Grid.Row="1"/>
+
+            <Label Content="Copyright:" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right"/>
+            <Label Content="{Binding Copyright}" Grid.Column="1" Grid.Row="2"/>
+
+            <Label Content="Version:" Grid.Column="0" Grid.Row="3" HorizontalAlignment="Right"/>
+            <Label Content="{Binding Version}" Grid.Column="1" Grid.Row="3"/>
+
+            <Label Content="Description:" Grid.Column="0" Grid.Row="4" HorizontalAlignment="Right"/>
+            <Label Content="{Binding Description}" Grid.Column="1" Grid.Row="4"/>
+
+        </Grid>
+    </DockPanel>
+
+</Window>

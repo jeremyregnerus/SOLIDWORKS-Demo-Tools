@@ -1,0 +1,260 @@
+﻿<Window x:Class="Prepare_Documents.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Prepare_Documents"
+        xmlns:Converters="clr-namespace:Prepare_Documents.Converters" 
+        mc:Ignorable="d"
+        Title="Prepare Documents"
+        Width="800"
+        Height="600"
+        Icon="Icons/SolidWorksEdit40.png"
+        Closing="Window_Closing">
+    <Window.Resources>
+        <Converters:BooleanToVisibilityInverseConverter x:Key="BooleanToVisibilityInverseConverter"/>
+        <Converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Converters:VisibilityByMessageConverter x:Key="VisibilityByMessageConverter"/>
+        <Converters:BooleanToCheckedConverter x:Key="BooleanToCheckedConverter"/>
+        <Converters:VisibilityByValueConverter x:Key="VisibilityByValueConverter"/>
+        <Converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="2"/>
+        </Style>
+    </Window.Resources>
+
+    <Window.DataContext>
+        <local:MainWindowViewModel/>
+    </Window.DataContext>
+
+    <DockPanel>
+
+        <Menu DockPanel.Dock="Top">
+
+            <MenuItem Header="File">
+                <MenuItem Header="Load open files from SolidWorks" Command="{Binding LoadFromSolidWorksCommand}"/>
+                <MenuItem Header="Select files to load" Command="{Binding LoadFilesCommand}"/>
+                <MenuItem Header="Load Directory" Command="{Binding LoadDirectoryCommand}"/>
+
+                <Separator/>
+
+                <MenuItem Header="Save Missing Files Report" Command="{Binding SaveMissingFilesCommand}" />
+                <MenuItem Header="Save Files with Errors Report" Command="{Binding SaveFilesWithErrorsCommand}" />
+                <MenuItem Header="Save SpeedPak Files Report" Command="{Binding SaveSpeedPakFilesCommand}" />
+
+                <Separator/>
+
+                <MenuItem Header="Exit" Click="CloseApplication"/>
+            </MenuItem>
+
+            <MenuItem Header="View">
+                <MenuItem Header="Expand all Nodes" Command="{Binding ExpandItemsCommand}"/>
+                <MenuItem Header="Collapse all Nodes" Command="{Binding CollapseItemsCommand}"/>
+            </MenuItem>
+
+            <MenuItem Header="Edit">
+
+                <MenuItem Header="Clear Nodes" Command="{Binding ClearItemsCommand}" IsEnabled="{Binding MasterNode.Count}"/>
+
+                <MenuItem Header="Check | Uncheck Nodes">
+                    <MenuItem Header="Check all Nodes" Command="{Binding ToggleIsCheckedOnCommand}"/>
+                    <MenuItem Header="Uncheck all Nodes" Command="{Binding ToggleIsCheckedOffCommand}"/>
+
+                    <Separator/>
+
+                    <!--<MenuItem Header="Check all Suppressed Nodes" Command="{Binding ToggleIsSuppressedOnCommand}"/>
+                    <MenuItem Header="Uncheck all Suppressed Nodes" Command="{Binding ToggleIsSuppressedOffCommand}"/>
+
+                    <Separator/>-->
+
+                    <MenuItem Header="Check all Saved as SpeedPak Nodes" Command="{Binding ToggleIsSpeedPakOnCommand}" />
+                    <MenuItem Header="Uncheck all Saved as SpeedPak Nodes" Command="{Binding ToggleIsSpeedPakOffCommand}" />
+
+                    <Separator/>
+
+                    <MenuItem Header="Check all Toolbox Nodes" Command="{Binding ToggleIsToolboxOnCommand}" />
+                    <MenuItem Header="Uncheck all Toolbox Nodes" Command="{Binding ToggleIsToolboxOffCommand}" />
+
+                    <Separator/>
+
+                    <MenuItem Header="Check all Nodes with Errors" Command="{Binding ToggleHasErrorsOnCommand}" />
+                    <MenuItem Header="Uncheck all Nodes with Errors" Command="{Binding ToggleHasErrorsOffCommand}" />
+
+                    <Separator/>
+
+                    <MenuItem Header="Check or Uncheck based on Status" Command="{Binding ToggleByVersionCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="Remove Nodes">
+                    <!--<MenuItem Header="Remove all Suppressed Nodes" Command="{Binding RemoveSuppressedComponentsCommand}"/>-->
+                    <MenuItem Header="Remove all Toolbox Nodes" Command="{Binding RemoveToolboxComponentsCommand}"/>
+                    <MenuItem Header="Remove all Missing Nodes" Command="{Binding RemoveMissingComponentsCommand}"/>
+                    <MenuItem Header="Remove all Virtual Nodes" Command="{Binding RemoveVirtualComponentsCommand}"/>
+                    <MenuItem Header="Remove all Saved as SpeedPak Nodes" Command="{Binding RemoveSpeedPakCommand}" />
+                    <MenuItem Header="Remove all Nodes with Errors" Command="{Binding RemoveWithErrorsCommand}" />
+                </MenuItem>
+
+            </MenuItem>
+
+            <MenuItem Header="Tools">
+                <MenuItem Header="Connect to SolidWorks" Command="{Binding ConnectSolidWorksCommand}" IsEnabled="{Binding SolidWorksIsLoaded, Converter={StaticResource InverseBooleanConverter}, Mode=OneWay}" />
+                <MenuItem Header="Update Checked Nodes" Command="{Binding PrepareFilesCommand}" IsEnabled="{Binding MasterNode.Count}"/>
+                <Separator/>
+                <MenuItem Header="Options" Command="{Binding ShowOptionsCommand}"/>
+            </MenuItem>
+
+            <MenuItem Header="Help">
+                <MenuItem Header="About" Click="ShowAbout"/>
+            </MenuItem>
+        </Menu>
+
+        <StackPanel DockPanel.Dock="Left" HorizontalAlignment="Left">
+
+            <Button HorizontalContentAlignment="Left" 
+                    Command="{Binding LoadFromSolidWorksCommand, Mode=OneWay}"
+                    IsEnabled="{Binding AllAppsLoaded, Mode=OneWay}"
+                    Height="{Binding ActualHeight, ElementName=LoadFolder, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons\OpenSolidWorks.png"/>
+                    <Label Content="Load from SolidWorks" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button HorizontalContentAlignment="Left"
+                    Command="{Binding LoadFilesCommand, Mode=OneWay}"
+                    IsEnabled="{Binding DocManagerIsLoaded, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons\Open.png"/>
+                    <Label Content="Select files to load" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="LoadFolder" 
+                    HorizontalContentAlignment="Left" 
+                    Command="{Binding LoadDirectoryCommand, Mode=OneWay}"
+                    IsEnabled="{Binding DocManagerIsLoaded, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons/FolderGo.png" />
+                    <Label Content="Load from Directory" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Separator/>
+
+            <Button HorizontalContentAlignment="Left" 
+                    Command="{Binding PrepareFilesCommand, Mode=OneWay}"
+                    IsEnabled="{Binding MasterNode.Count, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons/Go.png" />
+                    <Label Content="Update Checked Nodes" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Separator/>
+
+            <Button HorizontalContentAlignment="Left" 
+                    Command="{Binding ClearItemsCommand, Mode=OneWay}"
+                    IsEnabled="{Binding MasterNode.Count, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons/Delete.png" />
+                    <Label Content="Clear Nodes" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Content="Expand all Nodes" Command="{Binding ExpandItemsCommand, Mode=OneWay}" />
+            <Button Content="Collapse all Nodes" Command="{Binding CollapseItemsCommand, Mode=OneWay}" />
+
+            <Separator/>
+
+            <Button Content="Check all Nodes" Command="{Binding ToggleIsCheckedOnCommand, Mode=OneWay}" />
+            <Button Content="Uncheck all Nodes" Command="{Binding ToggleIsCheckedOffCommand, Mode=OneWay}" />
+
+            <Button Content="Check by Status" Command="{Binding ToggleByVersionCommand, Mode=OneWay}" />
+
+            <Separator/>
+
+            <Button HorizontalContentAlignment="Left" Command="{Binding ShowOptionsCommand, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons/Options.png" />
+                    <Label Content="Options" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button HorizontalContentAlignment="Left" Click="CloseApplication">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="Icons/Cancel.png" />
+                    <Label Content="Exit" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <GroupBox Header="Connections">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <Image Grid.Row="0" Grid.Column="0" Source="Icons/Accept.png" ToolTip="SolidWorks is connected" Visibility="{Binding SolidWorksIsLoaded, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>
+                    <Image Grid.Row="0" Grid.Column="0" Source="Icons/Cancel.png" ToolTip="SolidWorks is not connected" Visibility="{Binding SolidWorksIsLoaded, Converter={StaticResource BooleanToVisibilityInverseConverter}, Mode=OneWay}"/>
+                    <Label Grid.Row="0" Grid.Column="1" Content="SolidWorks"/>
+
+                    <Image Grid.Row="1" Grid.Column="0" Source="Icons/Accept.png" ToolTip="Document Manager is connected" Visibility="{Binding DocManagerIsLoaded, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>
+                    <Image Grid.Row="1" Grid.Column="0" Source="Icons/Cancel.png" ToolTip="Document Manager is not connected" Visibility="{Binding DocManagerIsLoaded, Converter={StaticResource BooleanToVisibilityInverseConverter}, Mode=OneWay}"/>
+                    <Label Grid.Row="1" Grid.Column="1" Content="Document Manager"/>
+                </Grid>
+            </GroupBox>
+
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+            <Label Content="{Binding Message}" Visibility="{Binding Message, Converter={StaticResource VisibilityByMessageConverter}, Mode=OneWay}"/>
+            <Grid Visibility="{Binding MasterNode.ToProcessCount, Converter={StaticResource VisibilityByValueConverter}, Mode=OneWay}">
+                <ProgressBar Height="20" Margin="2" Maximum="{Binding MasterNode.Count, Mode=OneWay}" Value="{Binding MasterNode.ProcessedCount, Mode=OneWay}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Label Content="Component Nodes to process: "/>
+                    <Label Content="{Binding MasterNode.ToProcessCount, Mode=OneWay}" />
+                    <Label Content=" of "/>
+                    <Label Content="{Binding MasterNode.Count, Mode=OneWay}"/>
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+
+        <Grid>
+            <TreeView x:Name="tree" Margin="2" ItemsSource="{Binding MasterNode.Components}">
+                <TreeView.ItemContainerStyle>
+                    <Style TargetType="TreeViewItem">
+                        <Setter Property="IsExpanded" Value="{Binding IsExpanded}" />
+                        <!--<Setter Property="ToolTip" Value="{Binding FilePath}" />-->
+                    </Style>
+                </TreeView.ItemContainerStyle>
+                <TreeView.Resources>
+                    <HierarchicalDataTemplate DataType="{x:Type local:ComponentNode}" ItemsSource="{Binding Components}">
+                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                              VerticalContentAlignment="Center"
+                              IsEnabled="{Binding IsEnabled}">
+                            <CheckBox.ToolTip>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding FilePath}"/>
+                                    <TextBlock Text="{Binding ErrorMessage}" Visibility="{Binding ErrorMessage, Converter={StaticResource VisibilityByMessageConverter}}"/>
+                                </StackPanel>
+                            </CheckBox.ToolTip>
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Height="24">
+                                <Image Source="{Binding Icon}" VerticalAlignment="Center" Stretch="UniformToFill"/>
+                                <TextBlock Text="{Binding Description}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </HierarchicalDataTemplate>
+                </TreeView.Resources>
+            </TreeView>
+        </Grid>
+
+    </DockPanel>
+</Window>

@@ -1,0 +1,201 @@
+﻿<Window x:Class="SOLIDWORKS_Property_Manager.Options.OptionsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SOLIDWORKS_Property_Manager.Options"
+        xmlns:properties="clr-namespace:SOLIDWORKS_Property_Manager.Properties"
+        xmlns:Converters="clr-namespace:SOLIDWORKS_Property_Manager.Converters"
+        mc:Ignorable="d"
+        Title="OptionsView"
+        Height="300"
+        Width="500"
+        Icon="/SOLIDWORKS Property Manager;component/Icons/cog.png">
+    <Window.Resources>
+        <Converters:StringCollectionToStringConverter x:Key="StringCollectionToStringConverter"/>
+    </Window.Resources>
+
+    <DockPanel KeyboardNavigation.TabNavigation="Local">
+        
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    FlowDirection="RightToLeft">
+            
+            <Button Content="Save" 
+                    ToolTip="Save changed settings"
+                    Style="{StaticResource labeledButton}"
+                    Click="SaveSettings"/>
+            
+            <Button Content="Cancel"
+                    ToolTip="Cancel changed settings"
+                    Style="{StaticResource labeledButton}"
+                    Click="CancelSettings"/>
+            
+        </StackPanel>
+        
+        <TabControl x:Name="tabs"
+                    TabStripPlacement="Left"
+                    HorizontalContentAlignment="Left"
+                    Margin="3"
+                    KeyboardNavigation.TabIndex="0">
+
+            <TabItem Header="Common Settings">
+                <StackPanel>
+                    <CheckBox Content="Generate new Number as default value"
+                              ToolTip="Generates a new Part Number for the Number value if no value is found in the Document."
+                              IsChecked="{Binding GenerateNewNumber, Source={x:Static properties:Settings.Default}}"/>
+                    <CheckBox Content="Try to rename document on Number change"
+                              ToolTip="Attempts to change the Title / Rename the document. Only works if the document is a new unsaved file"
+                              IsChecked="{Binding RenameDocumentOnNumberChange, Source={x:Static properties:Settings.Default}}"/>
+
+                    <CheckBox Content="Use today's date for Date Created default value"
+                              ToolTip="Use today's date for the default Date Created value if no value is found in the Document"
+                              IsChecked="{Binding SetDateCreatedDefault, Source={x:Static properties:Settings.Default}}"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Components">
+                <StackPanel>
+                    <CheckBox Content="Link Material as default value"
+                              ToolTip="Use the linked Material value if no Material value is found in the Component"
+                              IsChecked="{Binding LinkMaterialDefault, Source={x:Static properties:Settings.Default}}"/>
+                    
+                    <CheckBox Content="Link Weight as default value"
+                              ToolTip="Use the linked Weight value if no Weight value is found in the Component"
+                              IsChecked="{Binding LinkWeightDefault, Source={x:Static properties:Settings.Default}}"/>
+
+                    <CheckBox Content="Link Cost as default value"
+                              ToolTip="Use the linked Cost value if no Cost value is found in the Component"
+                              IsChecked="{Binding LinkCostDefault, Source={x:Static properties:Settings.Default}}"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Drawings">
+                <StackPanel>
+                    <CheckBox Content="Get Number from Reference component as default"
+                              IsChecked="{Binding GetNumberDefault, Source={x:Static properties:Settings.Default}}">
+                        <CheckBox.ToolTip>
+                            <TextBlock>
+                                Get the Description value from the component referenced in the Drawing
+                                <LineBreak/>
+                                This value will override automatic generation of a new Number if a value is found in the reference component
+                            </TextBlock>
+                        </CheckBox.ToolTip>
+                    </CheckBox>
+
+                    <CheckBox Content="Get Description from Reference component as default"
+                              ToolTip="Get the Description value from the component referenced in the Drawing"
+                              IsChecked="{Binding GetDescriptionDefault, Source={x:Static properties:Settings.Default}}"/>
+
+                    <CheckBox Content="Get Sub Description from Reference component as default"
+                              ToolTip="Get the Sub Description value from the component referenced in the Drawing"
+                              IsChecked="{Binding GetSubDescriptionDefault, Source={x:Static properties:Settings.Default}}"/>
+
+                    <CheckBox Content="Get Customer from Reference component as default"
+                              ToolTip="Get the Customer value from the component referenced in the Drawing"
+                              IsChecked="{Binding GetCustomerDefault, Source={x:Static properties:Settings.Default}}"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="User List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=DefaultUser}"
+                              ItemsSource="{Binding UserList, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=UserList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Material List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                              ItemsSource="{Binding MaterialList, Source={x:Static properties:Settings.Default}}"
+                              Text="{Binding DefaultMaterial, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=MaterialList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Process List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                              ItemsSource="{Binding ProcessList, Source={x:Static properties:Settings.Default}}"
+                              Text="{Binding DefaultProcess, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=ProcessList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Finish List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                              ItemsSource="{Binding FinishList, Source={x:Static properties:Settings.Default}}"
+                              Text="{Binding DefaultFinish, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=FinishList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Vendor List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                              ItemsSource="{Binding VendorList, Source={x:Static properties:Settings.Default}}"
+                              Text="{Binding DefaultVendor, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=VendorList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Status List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                              ItemsSource="{Binding StatusList, Source={x:Static properties:Settings.Default}}"
+                              Text="{Binding DefaultStatus, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=StatusList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Customer List">
+                <DockPanel KeyboardNavigation.TabNavigation="Local">
+                    <ComboBox DockPanel.Dock="Bottom"
+                              ItemsSource="{Binding CustomerList, Source={x:Static properties:Settings.Default}}"
+                              Text="{Binding DefaultCustomer, Source={x:Static properties:Settings.Default}}"/>
+
+                    <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
+
+                    <TextBox KeyboardNavigation.TabIndex="0"
+                             Style="{StaticResource listTextBox}"
+                             Text="{Binding Source={x:Static properties:Settings.Default}, Path=CustomerList, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+        
+    </DockPanel>
+    
+</Window>

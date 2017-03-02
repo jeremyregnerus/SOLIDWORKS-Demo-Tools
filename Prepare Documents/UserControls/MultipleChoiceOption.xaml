@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="Prepare_Documents.MultipleChoiceOption"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Prepare_Documents"
+             xmlns:Converters="clr-namespace:Prepare_Documents.Converters" 
+             x:Name="multipleChoiceOption">
+
+    <UserControl.Resources>
+        <Converters:RadioButtonCheckedConverter x:Key="RadioButtonCheckedConverter"/>
+
+        <Style TargetType="{x:Type RadioButton}">
+            <Setter Property="Margin" Value="4,2"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ContentControl>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <RadioButton x:Name="Choice1" Grid.Column="0" Content="Value 1" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MultipleChoiceOption}},Path=Value,Mode=TwoWay,Converter={StaticResource RadioButtonCheckedConverter},ConverterParameter={x:Static local:OptionChoiceEnum.On}}"/>
+            <RadioButton x:Name="Choice2" Grid.Column="1" Content="Value 2" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MultipleChoiceOption}},Path=Value,Mode=TwoWay,Converter={StaticResource RadioButtonCheckedConverter},ConverterParameter={x:Static local:OptionChoiceEnum.Off}}"/>
+            <RadioButton x:Name="Choice3" Grid.Column="2" Content="Value 3" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MultipleChoiceOption}},Path=Value,Mode=TwoWay,Converter={StaticResource RadioButtonCheckedConverter},ConverterParameter={x:Static local:OptionChoiceEnum.NoChange}}"/>
+        </Grid>
+    </ContentControl>
+
+</UserControl>

@@ -1,0 +1,240 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Prepare_Documents.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="OptionsWindowTop" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="OptionsWindowLeft" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="MainWindowTop" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="MainWindowLeft" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="DisplayOrigins" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowOrigins" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayPlanes" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowPlanes" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayAxis" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowAxis" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayTemporaryAxis" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayCoordinateSystems" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowCoordinateSystems" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayReferencePoints" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowReferencePoints" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplaySketches" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowSketches" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplaySketchRelationships" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayCurves" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowCurves" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayLiveSectionPlanes" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ChangeFeatureManagerWidth" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="FeatureManagerWidth" Type="System.String" Scope="User">
+      <Value Profile="(Default)">189</Value>
+    </Setting>
+    <Setting Name="CollapseDisplayPane" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="ShowFeatureNames" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowFeatureDescription" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowComponentNames" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowComponentDescriptions" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowComponentConfigurationNames" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowComponentConfigurationDescriptions" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowDisplayStateNames" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="AlwaysDisplayTextSameSize" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="AnnotationsUseAssemblySettings" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowDimensionNames" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowFeatureDimensions" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowDimXpertDimensions" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayCosmeticThreads" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowCosmeticThreads" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShadedCosmeticThreads" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ChangeDraftingStandard" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="DraftingStandardFile" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="RemoveAppearancesFromComponents" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="RemoveAppearancesFromDocuments" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="RemoveAppearancesFromFeaures" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="RemoveAppearancesFromBodies" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="RemoveAppearancesFromFaces" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="DisplayLights" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayCameras" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="DisplayStyle" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">7</Value>
+    </Setting>
+    <Setting Name="ChangeScene" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="SceneLocation" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="DocumentManagerLicense" Type="System.String" Scope="User">
+      <Value Profile="(Default)">DSSOLIDWORKS:swdocmgr_general-11785-02051-00064-33793-08504-34307-00007-09968-22652-49825-39292-24451-06690-53884-61442-00819-03241-32119-37790-03110-41092-23936-19728-15693-09521-23825-18749-19757-14337-26722-56410-60638-25690-25184-1087</Value>
+    </Setting>
+    <Setting Name="SearchPaths" Type="System.Collections.Specialized.StringCollection" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="MainWindowWidth" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">800</Value>
+    </Setting>
+    <Setting Name="MainWindowHeight" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">600</Value>
+    </Setting>
+    <Setting Name="GroupComponentInstances" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ExpandNodesByDefault" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="CheckNodesByDefault" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="IncludeSuppressedComponents" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="IncludeToolboxComponents" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="IncludeMissingComponents" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="IncludeVirtualComponents" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="IgnoreConfigurations" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="Version" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="VersionProperty" Type="System.String" Scope="User">
+      <Value Profile="(Default)">SolidWorks Tools Version</Value>
+    </Setting>
+    <Setting Name="CheckIfNodeOutOfDate" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="ExcludeSpeedPakAssemblies" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="IncludeNodesWithErrors" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="ChangeDisplayStyle" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="SortConfigurations" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="ConfigurationSorting" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ShowConfigurationDescriptions" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="CollapseFlyoutFeatureManagerTree" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="DisplayRoutingPoints" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="ShowRoutingPoints" Type="Prepare_Documents.OptionChoiceEnum" Scope="User">
+      <Value Profile="(Default)">NoChange</Value>
+    </Setting>
+    <Setting Name="FixAssembliesSavedAsSpeedPak" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="DocumentManagerVersion" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="ShowSpeedPakAssemblies" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

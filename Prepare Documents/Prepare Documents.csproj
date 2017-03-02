@@ -1,0 +1,280 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E0550CE2-B9B6-476F-9752-9230F0514D8A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Prepare_Documents</RootNamespace>
+    <AssemblyName>Prepare Documents</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Icons\SolidWorksEdit32.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="SolidWorks.Interop.sldworks">
+      <HintPath>..\SolidWorksAPI\SolidWorks.Interop.sldworks.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swconst">
+      <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swconst.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swdocumentmgr">
+      <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swdocumentmgr.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Converters\BooleanToCheckedConverter.cs" />
+    <Compile Include="Converters\BooleanToVisibilityConverter.cs" />
+    <Compile Include="Converters\BooleanToVisibilityInverseConverter.cs" />
+    <Compile Include="Converters\CheckByValueConverter.cs" />
+    <Compile Include="Converters\GreaterThanZeroToBooleanConverter.cs" />
+    <Compile Include="Converters\VisibilityByMessageConverter.cs" />
+    <Compile Include="Converters\VisibilityByValueConverter.cs" />
+    <Compile Include="DocumentManager\DocumentLoader.cs" />
+    <Compile Include="DocumentManager\ExternalReference.cs" />
+    <Compile Include="DocumentManager\ExternalReferenceInformation.cs" />
+    <Compile Include="DocumentManager\DocumentReader.cs" />
+    <Compile Include="ComponentNode.cs" />
+    <Compile Include="Reporting.cs" />
+    <Compile Include="SolidWorksTools\SolidWorksConnector.cs" />
+    <Compile Include="SolidWorksTools\SolidWorksDocumentInfo.cs" />
+    <Compile Include="Views\AboutView.xaml.cs">
+      <DependentUpon>AboutView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\SelectConfigurationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\MultipleChoiceOption.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Converters\InverseBooleanConverter.cs" />
+    <Compile Include="Converters\RadioButtonCheckedConverter.cs" />
+    <Compile Include="Properties\Settings1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SelectConfigurationView.xaml.cs">
+      <DependentUpon>SelectConfigurationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="SolidWorksTools\SolidWorksUpdater.cs" />
+    <Compile Include="UserControls\MultipleChoiceOption.xaml.cs">
+      <DependentUpon>MultipleChoiceOption.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Views\OptionsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\AboutView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="MainWindowViewModel.cs" />
+    <Compile Include="UserControls\OptionChoiceEnum.cs" />
+    <Compile Include="Views\OptionsView.xaml.cs">
+      <DependentUpon>OptionsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings1.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\SolidWorksEdit32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\SolidWorksEdit32.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\SolidWorksEdit40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Folder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Accept.png" />
+    <Resource Include="Icons\Add.png" />
+    <Resource Include="Icons\Go.png" />
+    <Resource Include="Icons\Cancel.png" />
+    <Resource Include="Icons\Options.png" />
+    <Resource Include="Icons\Delete.png" />
+    <Resource Include="Icons\AddFolder.png" />
+    <Resource Include="Icons\FolderGo.png" />
+    <Resource Include="Icons\Next.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Part.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Assembly.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\SolidWorks20.png" />
+    <Resource Include="Icons\SolidWorks16.png" />
+    <Resource Include="Icons\SolidWorks32.png" />
+    <Resource Include="Icons\SolidWorks40.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Toolbox.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Configuration32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\AssemblyMissing.png" />
+    <Resource Include="Icons\PartMissing.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\AssemblySuppressedMissing.png" />
+    <Resource Include="Icons\PartSuppressedMissing.png" />
+    <Resource Include="Icons\ToolboxMissing.png" />
+    <Resource Include="Icons\ToolboxSuppressedMissing.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\AssemblySuppressed.png" />
+    <Resource Include="Icons\PartSuppressed.png" />
+    <Resource Include="Icons\ToolboxSuppressed.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\SpeedPak.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\PartLocked.png" />
+    <Resource Include="Icons\PartOk.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\PartSuppressedLocked.png" />
+    <Resource Include="Icons\PartSuppressedOk.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\AssemblyLocked.png" />
+    <Resource Include="Icons\AssemblyOk.png" />
+    <Resource Include="Icons\AssemblyReadOnly.png" />
+    <Resource Include="Icons\AssemblySuppressedLocked.png" />
+    <Resource Include="Icons\AssemblySuppressedOk.png" />
+    <Resource Include="Icons\AssemblySuppressedReadOnly.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\SpeedPakLocked.png" />
+    <Resource Include="Icons\SpeedPakMissing.png" />
+    <Resource Include="Icons\SpeedPakOk.png" />
+    <Resource Include="Icons\SpeedPakSuppressed.png" />
+    <Resource Include="Icons\SpeedPakSuppressedLocked.png" />
+    <Resource Include="Icons\SpeedPakSuppressedMissing.png" />
+    <Resource Include="Icons\SpeedPakSuppressedOk.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\ToolboxLocked.png" />
+    <Resource Include="Icons\ToolboxOk.png" />
+    <Resource Include="Icons\ToolboxSuppressedLocked.png" />
+    <Resource Include="Icons\ToolboxSuppressedOk.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\AssemblySuppressedWarning.png" />
+    <Resource Include="Icons\AssemblyWarning.png" />
+    <Resource Include="Icons\PartSuppressedWarning.png" />
+    <Resource Include="Icons\PartWarning.png" />
+    <Resource Include="Icons\SpeedPakSuppressedWarning.png" />
+    <Resource Include="Icons\SpeedPakWarning.png" />
+    <Resource Include="Icons\ToolboxSuppressedWarning.png" />
+    <Resource Include="Icons\ToolboxWarning.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Open.png" />
+    <Resource Include="Icons\OpenSolidWorks.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\Refresh.png" />
+    <Resource Include="Icons\Save.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icons\LaunchSolidWorks.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
