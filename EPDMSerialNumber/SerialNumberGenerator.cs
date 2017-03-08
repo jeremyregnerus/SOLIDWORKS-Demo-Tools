@@ -5,9 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using EPDM.Interop.epdm;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 namespace EPDMSerialNumber
 {
+    [Guid("657D8783-5055-43C4-A365-AD1BD00AEB02"), ComVisible(true)]
     public class SerialNumberGenerator : IEdmAddIn5
     {
         const int secondsInAMinute = 60;
@@ -45,32 +47,5 @@ namespace EPDMSerialNumber
                 }
             }
         }
-
-        //private string GetNumber(DateTime date)
-        //{
-        //    long number = GetYear(date) + GetDays(date) + GetSeconds(date);
-        //    string returnValue = number.ToString();
-
-        //    return returnValue.Insert(returnValue.Length - 5, "-");
-        //}
-
-        //private long GetYear(DateTime date)
-        //{
-        //    long year = date.Year % 1000;
-        //    return year * 100000000;
-        //}
-
-        //private long GetDays(DateTime date)
-        //{
-        //    long day = date.DayOfYear - 1;
-        //    return day * secondsInADay;
-        //}
-
-        //private long GetSeconds(DateTime date)
-        //{
-        //    long hours = date.Hour * secondsInAnHour;
-        //    long minutes = date.Minute * secondsInAMinute;
-        //    return hours + minutes + date.Second;
-        //}
     }
 }

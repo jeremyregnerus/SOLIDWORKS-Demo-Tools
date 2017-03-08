@@ -69,12 +69,12 @@ namespace UpdateDocumentsAddIn
             catch (NullReferenceException n)
             {
                 Console.WriteLine("There was a problem registering this dll: swAddinAttr is null. \n\"" + n.Message + "\"");
-                System.Windows.MessageBox.Show("There was a problem registering this dll: swAddinAttr is null.\n\"" + n.Message + "\"");
+                MessageBox.Show("There was a problem registering this dll: swAddinAttr is null.\n\"" + n.Message + "\"");
             }
             catch (Exception e)
             {
                 Console.WriteLine(e.Message);
-                System.Windows.MessageBox.Show("There was a problem registering the function: \n\"" + e.Message + "\"");
+                MessageBox.Show("There was a problem registering the function: \n\"" + e.Message + "\"");
             }
         }
 
@@ -95,12 +95,12 @@ namespace UpdateDocumentsAddIn
             catch (NullReferenceException nl)
             {
                 Console.WriteLine("There was a problem unregistering this dll: " + nl.Message);
-                System.Windows.MessageBox.Show("There was a problem unregistering this dll: \n\"" + nl.Message + "\"");
+                MessageBox.Show("There was a problem unregistering this dll: \n\"" + nl.Message + "\"");
             }
             catch (Exception e)
             {
                 Console.WriteLine("There was a problem unregistering this dll: " + e.Message);
-                System.Windows.MessageBox.Show("There was a problem unregistering this dll: \n\"" + e.Message + "\"");
+                MessageBox.Show("There was a problem unregistering this dll: \n\"" + e.Message + "\"");
             }
         }
 
