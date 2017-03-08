@@ -80,12 +80,12 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::System.Collections.Specialized.StringCollection StateList {
+        public global::System.Collections.Specialized.StringCollection StatusList {
             get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["StateList"]));
+                return ((global::System.Collections.Specialized.StringCollection)(this["StatusList"]));
             }
             set {
-                this["StateList"] = value;
+                this["StatusList"] = value;
             }
         }
         
@@ -163,12 +163,12 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string DefaultState {
+        public string DefaultStatus {
             get {
-                return ((string)(this["DefaultState"]));
+                return ((string)(this["DefaultStatus"]));
             }
             set {
-                this["DefaultState"] = value;
+                this["DefaultStatus"] = value;
             }
         }
         

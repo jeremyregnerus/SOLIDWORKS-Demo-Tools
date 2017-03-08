@@ -281,13 +281,13 @@
 
                 <DockPanel KeyboardNavigation.TabNavigation="Local">
                     <ComboBox DockPanel.Dock="Bottom"
-                              ItemsSource="{Binding Default.StateList, Source={StaticResource property}}"
-                              Text="{Binding Default.DefaultState, Source={StaticResource property}}"/>
+                              ItemsSource="{Binding Default.StatusList, Source={StaticResource property}}"
+                              Text="{Binding Default.DefaultStatus, Source={StaticResource property}}"/>
 
                     <TextBlock Text="Default Value" DockPanel.Dock="Bottom"/>
 
                     <TextBox KeyboardNavigation.TabIndex="0"
-                             Text="{Binding Default.StateList, Source={StaticResource property}, Converter={StaticResource StringCollectionToStringConverter}}"/>
+                             Text="{Binding Default.StatusList, Source={StaticResource property}, Converter={StaticResource StringCollectionToStringConverter}}"/>
                 </DockPanel>
             </TabItem>
 

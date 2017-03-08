@@ -28,7 +28,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
             SwModelDoc = swModelDoc;
         }
 
-        #endregion Constructors
+        #endregion
 
         #region Fields
 
@@ -361,20 +361,20 @@ namespace SOLIDWORKS_Property_Manager_Addin
             get { return !string.IsNullOrEmpty(ChildRevision) && ChildRevision != Revision; }
         }
 
-        public string State
+        public string Status
         {
-            get { return GetCustomPropertyValue(PropertyNames.STATE); }
-            set { if (SetCustomPropertyValue(value, PropertyNames.STATE)) NotifyPropertyChanged(nameof(ChildStateExists)); }
+            get { return GetCustomPropertyValue(PropertyNames.STATUS); }
+            set { if (SetCustomPropertyValue(value, PropertyNames.STATUS)) NotifyPropertyChanged(nameof(ChildStatusExists)); }
         }
 
-        public string ChildState
+        public string ChildStatus
         {
-            get { return swChildDoc == null ? string.Empty : GetCustomPropertyValueFromReference(PropertyNames.STATE); }
+            get { return swChildDoc == null ? string.Empty : GetCustomPropertyValueFromReference(PropertyNames.STATUS); }
         }
 
-        public bool ChildStateExists
+        public bool ChildStatusExists
         {
-            get { return !string.IsNullOrEmpty(ChildState) && ChildState != State; }
+            get { return !string.IsNullOrEmpty(ChildStatus) && ChildStatus != Status; }
         }
 
         public string Project
@@ -441,7 +441,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
         public DelegateCommand GetChildProjectCommand { get { return getChildProjectCommand ?? (getChildProjectCommand = new DelegateCommand(() => Project = ChildProject)); } }
 
         DelegateCommand getChildStateCommand;
-        public DelegateCommand GetChildStateCommand { get { return getChildStateCommand ?? (getChildStateCommand = new DelegateCommand(() => State = ChildState)); } }
+        public DelegateCommand GetChildStateCommand { get { return getChildStateCommand ?? (getChildStateCommand = new DelegateCommand(() => Status = ChildStatus)); } }
 
         DelegateCommand getChildCustomerCommand;
         public DelegateCommand GetChildCustomerCommand { get { return getChildCustomerCommand ?? (getChildCustomerCommand = new DelegateCommand(() => Customer = ChildCustomer)); } }
@@ -573,8 +573,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
             if (string.IsNullOrEmpty(CreatedBy)) CreatedBy = Properties.Settings.Default.DefaultUser;
             if (string.IsNullOrEmpty(DateCreated) && Properties.Settings.Default.SetDateCreated) DateCreated = DateTime.Now.ToString("d");
             if (string.IsNullOrEmpty(Revision) && Properties.Settings.Default.GetRevisionFromChild) Revision = ChildRevision;
-            if (string.IsNullOrEmpty(State) && Properties.Settings.Default.GetStatusFromChild) State = ChildState;
-            if (string.IsNullOrEmpty(State)) State = Properties.Settings.Default.DefaultState;
+            if (string.IsNullOrEmpty(Status) && Properties.Settings.Default.GetStatusFromChild) Status = ChildStatus;
+            if (string.IsNullOrEmpty(Status)) Status = Properties.Settings.Default.DefaultStatus;
             if (string.IsNullOrEmpty(Project) && Properties.Settings.Default.GetProjectFromChild) Project = ChildProject;
             if (string.IsNullOrEmpty(Customer) && Properties.Settings.Default.GetCustomerFromChild) Customer = ChildCustomer;
             if (string.IsNullOrEmpty(Customer)) Customer = Properties.Settings.Default.DefaultCustomer;
@@ -590,7 +590,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
             if (Properties.Settings.Default.DisablePDMProperties) return;
 
             Revision = ChildRevision;
-            State = ChildState;
+            Status = ChildStatus;
             Project = ChildProject;
             Customer = ChildCustomer;
         }
