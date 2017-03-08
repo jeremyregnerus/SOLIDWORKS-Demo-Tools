@@ -80,12 +80,12 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::System.Collections.Specialized.StringCollection StatusList {
+        public global::System.Collections.Specialized.StringCollection StateList {
             get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["StatusList"]));
+                return ((global::System.Collections.Specialized.StringCollection)(this["StateList"]));
             }
             set {
-                this["StatusList"] = value;
+                this["StateList"] = value;
             }
         }
         
@@ -163,12 +163,12 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string DefaultStatus {
+        public string DefaultState {
             get {
-                return ((string)(this["DefaultStatus"]));
+                return ((string)(this["DefaultState"]));
             }
             set {
-                this["DefaultStatus"] = value;
+                this["DefaultState"] = value;
             }
         }
         
@@ -385,6 +385,18 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
             }
             set {
                 this["GetRevisionFromChild"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DisablePDMProperties {
+            get {
+                return ((bool)(this["DisablePDMProperties"]));
+            }
+            set {
+                this["DisablePDMProperties"] = value;
             }
         }
     }

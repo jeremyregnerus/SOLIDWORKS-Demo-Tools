@@ -19,6 +19,8 @@
         <converters:StringExistsToVisibilityConverter x:Key="StringExistsToVisbilityConverter"/>
         <converters:StringDoesNotExistsToVisibilityConverter x:Key="StringDoesNotExistsToVisibilityConverter"/>
 
+        <properties:Settings x:Key="property"/>
+
         <Style TargetType="Button">
             <Setter Property="Padding" Value="3"/>
             <Setter Property="Margin" Value="3"/>
@@ -180,6 +182,7 @@
 
                         <TextBox TabIndex="0"
                                  Text="{Binding Number, UpdateSourceTrigger=PropertyChanged}" />
+
                     </DockPanel>
 
                     <TextBlock Text="Description"/>
@@ -225,7 +228,7 @@
                                 ToolTip="Edit the Material list"
                                 Command="{Binding ShowOptionsCommand}"
                                 CommandParameter="MaterialList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
                             <Image Source="Icons/table_edit.png" />
                         </Button>
 
@@ -253,12 +256,12 @@
                                 ToolTip="Edit the Process list"
                                 Command="{Binding ShowOptionsCommand}"
                                 CommandParameter="ProcessList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
                             <Image Source="Icons/table_edit.png" />
                         </Button>
 
                         <ComboBox Text="{Binding Process, UpdateSourceTrigger=PropertyChanged}"
-                                  ItemsSource="{Binding ProcessList, Source={x:Static properties:Settings.Default}}"  />
+                                  ItemsSource="{Binding Default.ProcessList, Source={StaticResource property}}"  />
 
                     </DockPanel>
 
@@ -271,12 +274,12 @@
                                 ToolTip="Edit the Finish list"
                                 Command="{Binding ShowOptionsCommand}"
                                 CommandParameter="FinishList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
                             <Image Source="Icons/table_edit.png" />
                         </Button>
 
                         <ComboBox Text="{Binding Finish, UpdateSourceTrigger=PropertyChanged}"
-                                  ItemsSource="{Binding FinishList, Source={x:Static properties:Settings.Default}}"/>
+                                  ItemsSource="{Binding Default.FinishList, Source={StaticResource property}}"/>
 
                     </DockPanel>
 
@@ -314,12 +317,12 @@
                                 ToolTip="Edit the Vendor list"
                                 Command="{Binding ShowOptionsCommand}"
                                 CommandParameter="VendorList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
                             <Image Source="Icons/table_edit.png"/>
                         </Button>
 
                         <ComboBox Text="{Binding Vendor, UpdateSourceTrigger=PropertyChanged}" 
-                                  ItemsSource="{Binding VendorList, Source={x:Static properties:Settings.Default}}"/>
+                                  ItemsSource="{Binding Default.VendorList, Source={StaticResource property}}"/>
 
                     </DockPanel>
 
@@ -347,35 +350,14 @@
 
             </GroupBox>
 
-            <GroupBox Header="Document Control"
-                      Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=1|2|3}">
+            <StackPanel Visibility="{Binding Default.DisablePDMProperties, Source={StaticResource property}, Converter={StaticResource BooleanInverseToVisibilityConverter}}">
 
-                <StackPanel>
+                <GroupBox Header="Document Control"
+                          Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=1|2|3}">
 
-                    <TextBlock Text="Created By"/>
+                    <StackPanel>
 
-                    <DockPanel>
-
-                        <Button DockPanel.Dock="Right"
-                                IsTabStop="False"
-                                Command="{Binding ShowOptionsCommand}"
-                                CommandParameter="UserList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
-                            <Image Source="Icons/table_edit.png" />
-                        </Button>
-
-                        <ComboBox ItemsSource="{Binding UserList, Source={x:Static properties:Settings.Default}}"
-                                  Text="{Binding CreatedBy, UpdateSourceTrigger=PropertyChanged}"/>
-
-                    </DockPanel>
-
-                    <TextBlock Text="Date Created"/>
-
-                    <DatePicker SelectedDate="{Binding DateCreated, Converter={StaticResource StringToDateConverter}, UpdateSourceTrigger=PropertyChanged}"/>
-
-                    <StackPanel Visibility="{Binding DocumentType, ConverterParameter=3, Converter={StaticResource DocumentTypeToVisibilityConverter}, Mode=OneWay}">
-
-                        <TextBlock Text="Approved By"/>
+                        <TextBlock Text="Created By"/>
 
                         <DockPanel>
 
@@ -383,107 +365,133 @@
                                     IsTabStop="False"
                                     Command="{Binding ShowOptionsCommand}"
                                     CommandParameter="UserList"
-                                    Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                    Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
                                 <Image Source="Icons/table_edit.png" />
                             </Button>
 
-                            <ComboBox ItemsSource="{Binding UserList, Source={x:Static properties:Settings.Default}}"
-                                      Text="{Binding ApprovedBy, UpdateSourceTrigger=PropertyChanged}"/>
+                            <ComboBox ItemsSource="{Binding Default.UserList, Source={StaticResource property}}"
+                                      Text="{Binding CreatedBy, UpdateSourceTrigger=PropertyChanged}"/>
 
                         </DockPanel>
 
-                        <TextBlock Text="Date Approved"/>
+                        <TextBlock Text="Date Created"/>
 
-                        <DatePicker SelectedDate="{Binding DateApproved, Converter={StaticResource StringToDateConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DatePicker SelectedDate="{Binding DateCreated, Converter={StaticResource StringToDateConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <StackPanel Visibility="{Binding DocumentType, ConverterParameter=3, Converter={StaticResource DocumentTypeToVisibilityConverter}, Mode=OneWay}">
+
+                            <TextBlock Text="Approved By"/>
+
+                            <DockPanel>
+
+                                <Button DockPanel.Dock="Right"
+                                        IsTabStop="False"
+                                        Command="{Binding ShowOptionsCommand}"
+                                        CommandParameter="UserList"
+                                        Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                    <Image Source="Icons/table_edit.png" />
+                                </Button>
+
+                                <ComboBox ItemsSource="{Binding Default.UserList, Source={StaticResource property}}"
+                                          Text="{Binding ApprovedBy, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            </DockPanel>
+
+                            <TextBlock Text="Date Approved"/>
+
+                            <DatePicker SelectedDate="{Binding DateApproved, Converter={StaticResource StringToDateConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </StackPanel>
+
+                        <TextBlock Text="Revision"/>
+
+                        <DockPanel>
+
+                            <Button DockPanel.Dock="Right"
+                                    TabIndex="1"
+                                    ToolTip="Get the Revision from the Component in the Drawing" 
+                                    Command="{Binding GetChildRevisionCommand}" 
+                                    Visibility="{Binding ChildRevisionExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
+                                <Image Source="Icons/link_go.png"/>
+                            </Button>
+
+                            <TextBox TabIndex="0"
+                                     Text="{Binding Revision, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </DockPanel>
+
+                        <TextBlock Text="Design State"/>
+
+                        <DockPanel>
+
+                            <Button DockPanel.Dock="Right"
+                                    IsTabStop="False"
+                                    Command="{Binding ShowOptionsCommand}"
+                                    CommandParameter="StateList"
+                                    Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                <Image Source="Icons/table_edit.png" />
+                            </Button>
+
+                            <Button DockPanel.Dock="Right"
+                                    TabIndex="1"
+                                    ToolTip="Get the Status from the Component in the Drawing" 
+                                    Command="{Binding GetChildStateCommand}" 
+                                    Visibility="{Binding ChildStateExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
+                                <Image Source="Icons/link_go.png"/>
+                            </Button>
+
+                            <ComboBox TabIndex="0"
+                                      ItemsSource="{Binding Default.StateList, Source={StaticResource property}}"
+                                      Text="{Binding State, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </DockPanel>
+
+                        <TextBlock Text="Project"/>
+
+                        <DockPanel>
+
+                            <Button DockPanel.Dock="Right" 
+                                    ToolTip="Get the Project Name from the Component in the Drawing" 
+                                    Command="{Binding GetChildProjectCommand}" 
+                                    Visibility="{Binding ChildProjectExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
+                                <Image Source="Icons/link_go.png"/>
+                            </Button>
+
+                            <TextBox Text="{Binding Project, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </DockPanel>
+
+                        <TextBlock Text="Customer"/>
+
+                        <DockPanel>
+
+                            <Button DockPanel.Dock="Right"
+                                    IsTabStop="False"
+                                    Command="{Binding ShowOptionsCommand}"
+                                    CommandParameter="CustomerList"
+                                    Visibility="{Binding Default.ShowListEditButtons, Source={StaticResource property}, Converter={StaticResource BooleanToVisbilityConverter}}">
+                                <Image Source="Icons/table_edit.png" />
+                            </Button>
+
+                            <Button DockPanel.Dock="Right"
+                                    TabIndex="1"
+                                    ToolTip="Get the Customer from the Component in the Drawing" 
+                                    Command="{Binding GetChildCustomerCommand}" 
+                                    Visibility="{Binding ChildCustomerExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
+                                <Image Source="Icons/link_go.png"/>
+                            </Button>
+
+                            <ComboBox ItemsSource="{Binding Default.CustomerList, Source={StaticResource property}}"
+                                      Text="{Binding Customer, UpdateSourceTrigger=PropertyChanged}"
+                                      TabIndex="0"/>
+
+                        </DockPanel>
 
                     </StackPanel>
 
-                    <TextBlock Text="Revision"/>
+                </GroupBox>
 
-                    <DockPanel>
-
-                        <Button DockPanel.Dock="Right"
-                                TabIndex="1"
-                                ToolTip="Get the Revision from the Component in the Drawing" 
-                                Command="{Binding GetChildRevisionCommand}" 
-                                Visibility="{Binding ChildRevisionExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
-                            <Image Source="Icons/link_go.png"/>
-                        </Button>
-
-                        <TextBox TabIndex="0"
-                                 Text="{Binding Revision, UpdateSourceTrigger=PropertyChanged}"/>
-
-                    </DockPanel>
-
-                    <TextBlock Text="Status"/>
-
-                    <DockPanel>
-
-                        <Button DockPanel.Dock="Right"
-                                IsTabStop="False"
-                                Command="{Binding ShowOptionsCommand}"
-                                CommandParameter="StatusList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
-                            <Image Source="Icons/table_edit.png" />
-                        </Button>
-
-                        <Button DockPanel.Dock="Right"
-                                TabIndex="1"
-                                ToolTip="Get the Status from the Component in the Drawing" 
-                                Command="{Binding GetChildStatusCommand}" 
-                                Visibility="{Binding ChildStatusExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
-                            <Image Source="Icons/link_go.png"/>
-                        </Button>
-
-                        <ComboBox TabIndex="0"
-                                  ItemsSource="{Binding StatusList, Source={x:Static properties:Settings.Default}}"
-                                  Text="{Binding Status, UpdateSourceTrigger=PropertyChanged}"/>
-
-                    </DockPanel>
-
-                    <TextBlock Text="Project"/>
-
-                    <DockPanel>
-
-                        <Button DockPanel.Dock="Right" 
-                                ToolTip="Get the Project Name from the Component in the Drawing" 
-                                Command="{Binding GetChildProjectCommand}" 
-                                Visibility="{Binding ChildProjectExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
-                            <Image Source="Icons/link_go.png"/>
-                        </Button>
-
-                        <TextBox Text="{Binding Project, UpdateSourceTrigger=PropertyChanged}"/>
-
-                    </DockPanel>
-
-                    <TextBlock Text="Customer"/>
-
-                    <DockPanel>
-
-                        <Button DockPanel.Dock="Right"
-                                IsTabStop="False"
-                                Command="{Binding ShowOptionsCommand}"
-                                CommandParameter="CustomerList"
-                                Visibility="{Binding ShowListEditButtons, Source={x:Static properties:Settings.Default}, Converter={StaticResource BooleanToVisbilityConverter}}">
-                            <Image Source="Icons/table_edit.png" />
-                        </Button>
-
-                        <Button DockPanel.Dock="Right" 
-                                ToolTip="Get the Customer from the Component in the Drawing" 
-                                Command="{Binding GetChildCustomerCommand}" 
-                                Visibility="{Binding ChildCustomerExists, Converter={StaticResource BooleanToVisbilityConverter}, Mode=OneWay}">
-                            <Image Source="Icons/link_go.png"/>
-                        </Button>
-
-                        <ComboBox ItemsSource="{Binding Source={x:Static properties:Settings.Default}, Path=CustomerList}"
-                                  Text="{Binding Customer, UpdateSourceTrigger=PropertyChanged}"
-                                  KeyboardNavigation.TabIndex="0"/>
-
-                    </DockPanel>
-
-                </StackPanel>
-
-            </GroupBox>
+            </StackPanel>
 
             <DockPanel>
 

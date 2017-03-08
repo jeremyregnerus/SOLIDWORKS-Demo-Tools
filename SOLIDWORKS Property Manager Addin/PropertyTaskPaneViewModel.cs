@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -39,6 +40,95 @@ namespace SOLIDWORKS_Property_Manager_Addin
         #endregion
 
         #region Properties
+
+        string activeConfigurationName;
+        public string ActiveConfigurationName
+        {
+            get { return activeConfigurationName == "" ? DOCUMENTPROPERTIES : activeConfigurationName; }
+            set
+            {
+                if (value == DOCUMENTPROPERTIES) value = "";
+                activeConfigurationName = value;
+
+                if (!string.IsNullOrEmpty(activeConfigurationName) && Properties.Settings.Default.SwitchConfigurationsAutomatically && swModelDoc.ConfigurationManager.ActiveConfiguration.Name != activeConfigurationName) swModelDoc.ShowConfiguration2(activeConfigurationName);
+
+                NotifyAllPropertiesChanged();
+
+                if (SolidWorksType != swDocumentTypes_e.swDocDRAWING || swChildDoc != null) SetDefaultValues();
+            }
+        }
+
+        public bool ConfigurationIsRenamable
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(activeConfigurationName)) return false;
+
+                Configuration swConfig = swModelDoc.GetConfigurationByName(activeConfigurationName);
+                if (swConfig == null) return false;
+
+                return swConfig.Name != Number;
+            }
+        }
+
+        public bool ConfigurationIsSwitchable
+        {
+            get
+            {
+                if (swModelDoc == null || string.IsNullOrEmpty(activeConfigurationName)) return false;
+                return activeConfigurationName != swModelDoc.ConfigurationManager.ActiveConfiguration.Name;
+            }
+        }
+
+        ObservableCollection<string> configurationNames;
+        public ObservableCollection<string> ConfigurationNames
+        {
+            get { return configurationNames; }
+            set { SetValue(value, ref configurationNames); }
+        }
+
+        public bool DescriptionIsRenamable
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(activeConfigurationName)) return false;
+
+                Configuration swConfig = swModelDoc.GetConfigurationByName(activeConfigurationName);
+                if (swConfig == null) return false;
+
+                return swConfig.Description != Description;
+            }
+        }
+
+        public string DocumentTitle
+        {
+            get { return swModelDoc == null ? "No Document Loaded" : swModelDoc.GetTitle(); }
+            private set
+            {
+                swModelDoc.SetTitle2(value);
+                swModelDoc.SetSaveFlag();
+                NotifyPropertyChanged(nameof(DocumentTitle));
+            }
+        }
+
+        public int DocumentType
+        {
+            get { return swModelDoc == null ? 0 : swModelDoc.GetType(); }
+        }
+
+        public bool IsActiveConfiguration
+        {
+            get
+            {
+                if (swModelDoc == null || SolidWorksType == swDocumentTypes_e.swDocDRAWING || SolidWorksType == swDocumentTypes_e.swDocNONE) return true;
+                return activeConfigurationName == swModelDoc.ConfigurationManager.ActiveConfiguration.Name;
+            }
+        }
+
+        public swDocumentTypes_e SolidWorksType
+        {
+            get { return (swDocumentTypes_e)swModelDoc.GetType(); }
+        }
 
         ModelDoc2 swModelDoc;
         public ModelDoc2 SwModelDoc
@@ -80,94 +170,6 @@ namespace SOLIDWORKS_Property_Manager_Addin
                         ActiveConfigurationName = DOCUMENTPROPERTIES;
                     }
                 }
-            }
-        }
-
-        public int DocumentType
-        {
-            get { return swModelDoc == null ? 0 : swModelDoc.GetType(); }
-        }
-
-        public swDocumentTypes_e SolidWorksType
-        {
-            get { return (swDocumentTypes_e)swModelDoc.GetType(); }
-        }
-
-        public string DocumentTitle
-        {
-            get { return swModelDoc == null ? "No Document Loaded" : swModelDoc.GetTitle(); }
-            private set
-            {
-                swModelDoc.SetTitle2(value);
-                NotifyPropertyChanged(nameof(DocumentTitle));
-            }
-        }
-
-        ObservableCollection<string> configurationNames;
-        public ObservableCollection<string> ConfigurationNames
-        {
-            get { return configurationNames; }
-            set { SetValue(value, ref configurationNames); }
-        }
-
-        string activeConfigurationName;
-        public string ActiveConfigurationName
-        {
-            get { return activeConfigurationName == "" ? DOCUMENTPROPERTIES : activeConfigurationName; }
-            set
-            {
-                if (value == DOCUMENTPROPERTIES) value = "";
-                activeConfigurationName = value;
-
-                if (!string.IsNullOrEmpty(activeConfigurationName) && Properties.Settings.Default.SwitchConfigurationsAutomatically && swModelDoc.ConfigurationManager.ActiveConfiguration.Name != activeConfigurationName) swModelDoc.ShowConfiguration2(activeConfigurationName);
-
-                NotifyAllPropertiesChanged();
-
-                if (SolidWorksType != swDocumentTypes_e.swDocDRAWING || swChildDoc != null) SetDefaultValues();
-            }
-        }
-
-        public bool ConfigurationIsRenamable
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(activeConfigurationName)) return false;
-
-                Configuration swConfig = swModelDoc.GetConfigurationByName(activeConfigurationName);
-                if (swConfig == null) return false;
-
-                return swConfig.Name != Number;
-            }
-        }
-
-        public bool DescriptionIsRenamable
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(activeConfigurationName)) return false;
-
-                Configuration swConfig = swModelDoc.GetConfigurationByName(activeConfigurationName);
-                if (swConfig == null) return false;
-
-                return swConfig.Description != Description;
-            }
-        }
-
-        public bool ConfigurationIsSwitchable
-        {
-            get
-            {
-                if (swModelDoc == null || string.IsNullOrEmpty(activeConfigurationName)) return false;
-                return activeConfigurationName != swModelDoc.ConfigurationManager.ActiveConfiguration.Name;
-            }
-        }
-
-        public bool IsActiveConfiguration
-        {
-            get
-            {
-                if (swModelDoc == null || SolidWorksType == swDocumentTypes_e.swDocDRAWING || SolidWorksType == swDocumentTypes_e.swDocNONE) return true;
-                return activeConfigurationName == swModelDoc.ConfigurationManager.ActiveConfiguration.Name;
             }
         }
 
@@ -346,7 +348,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
         public string Revision
         {
             get { return GetCustomPropertyValue(PropertyNames.REVISION); }
-            set { if(SetCustomPropertyValue(value, PropertyNames.REVISION)) NotifyPropertyChanged(nameof(ChildRevisionExists)); }
+            set { if (SetCustomPropertyValue(value, PropertyNames.REVISION)) NotifyPropertyChanged(nameof(ChildRevisionExists)); }
         }
 
         public string ChildRevision
@@ -359,20 +361,20 @@ namespace SOLIDWORKS_Property_Manager_Addin
             get { return !string.IsNullOrEmpty(ChildRevision) && ChildRevision != Revision; }
         }
 
-        public string Status
+        public string State
         {
-            get { return GetCustomPropertyValue(PropertyNames.STATUS); }
-            set { if (SetCustomPropertyValue(value, PropertyNames.STATUS)) NotifyPropertyChanged(nameof(ChildStatusExists)); }
+            get { return GetCustomPropertyValue(PropertyNames.STATE); }
+            set { if (SetCustomPropertyValue(value, PropertyNames.STATE)) NotifyPropertyChanged(nameof(ChildStateExists)); }
         }
 
-        public string ChildStatus
+        public string ChildState
         {
-            get { return swChildDoc == null ? string.Empty : GetCustomPropertyValueFromReference(PropertyNames.STATUS); }
+            get { return swChildDoc == null ? string.Empty : GetCustomPropertyValueFromReference(PropertyNames.STATE); }
         }
 
-        public bool ChildStatusExists
+        public bool ChildStateExists
         {
-            get { return !string.IsNullOrEmpty(ChildStatus) && ChildStatus != Status; }
+            get { return !string.IsNullOrEmpty(ChildState) && ChildState != State; }
         }
 
         public string Project
@@ -438,8 +440,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
         DelegateCommand getChildProjectCommand;
         public DelegateCommand GetChildProjectCommand { get { return getChildProjectCommand ?? (getChildProjectCommand = new DelegateCommand(() => Project = ChildProject)); } }
 
-        DelegateCommand getChildStatusCommand;
-        public DelegateCommand GetChildStatusCommand { get { return getChildStatusCommand ?? (getChildStatusCommand = new DelegateCommand(() => Status = ChildStatus)); } }
+        DelegateCommand getChildStateCommand;
+        public DelegateCommand GetChildStateCommand { get { return getChildStateCommand ?? (getChildStateCommand = new DelegateCommand(() => State = ChildState)); } }
 
         DelegateCommand getChildCustomerCommand;
         public DelegateCommand GetChildCustomerCommand { get { return getChildCustomerCommand ?? (getChildCustomerCommand = new DelegateCommand(() => Customer = ChildCustomer)); } }
@@ -564,11 +566,15 @@ namespace SOLIDWORKS_Property_Manager_Addin
             if (string.IsNullOrEmpty(Weight) && Properties.Settings.Default.LinkWeight && SolidWorksType != swDocumentTypes_e.swDocDRAWING) IsWeightLinked = true;
             if (string.IsNullOrEmpty(Vendor) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Vendor = Properties.Settings.Default.DefaultVendor;
             if (string.IsNullOrEmpty(Cost) && Properties.Settings.Default.LinkCost && SolidWorksType != swDocumentTypes_e.swDocDRAWING) IsCostLinked = true;
+
+            //The following properties can be turned off if PDM is in use
+            if (Properties.Settings.Default.DisablePDMProperties) return;
+
             if (string.IsNullOrEmpty(CreatedBy)) CreatedBy = Properties.Settings.Default.DefaultUser;
             if (string.IsNullOrEmpty(DateCreated) && Properties.Settings.Default.SetDateCreated) DateCreated = DateTime.Now.ToString("d");
             if (string.IsNullOrEmpty(Revision) && Properties.Settings.Default.GetRevisionFromChild) Revision = ChildRevision;
-            if (string.IsNullOrEmpty(Status) && Properties.Settings.Default.GetStatusFromChild) Status = ChildStatus;
-            if (string.IsNullOrEmpty(Status)) Status = Properties.Settings.Default.DefaultStatus;
+            if (string.IsNullOrEmpty(State) && Properties.Settings.Default.GetStatusFromChild) State = ChildState;
+            if (string.IsNullOrEmpty(State)) State = Properties.Settings.Default.DefaultState;
             if (string.IsNullOrEmpty(Project) && Properties.Settings.Default.GetProjectFromChild) Project = ChildProject;
             if (string.IsNullOrEmpty(Customer) && Properties.Settings.Default.GetCustomerFromChild) Customer = ChildCustomer;
             if (string.IsNullOrEmpty(Customer)) Customer = Properties.Settings.Default.DefaultCustomer;
@@ -580,8 +586,11 @@ namespace SOLIDWORKS_Property_Manager_Addin
 
             Number = ChildNumber;
             Description = ChildDescription;
+
+            if (Properties.Settings.Default.DisablePDMProperties) return;
+
             Revision = ChildRevision;
-            Status = ChildStatus;
+            State = ChildState;
             Project = ChildProject;
             Customer = ChildCustomer;
         }
@@ -597,29 +606,41 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 case swDocumentTypes_e.swDocPART:
                     PartDoc swPartDoc = (PartDoc)swModelDoc;
 
-                    swPartDoc.DestroyNotify2 += SwDoc_DestroyNotify2;
-                    swPartDoc.AddItemNotify += SwDoc_AddItemNotify;
-                    swPartDoc.DeleteItemNotify += SwDoc_DeleteItemNotify;
-                    swPartDoc.RenameItemNotify += SwDoc_RenameItemNotify;
-                    swPartDoc.ActiveConfigChangePostNotify += SwDoc_ActiveConfigChangePostNotify;
-                    swPartDoc.FileSavePostNotify += SwDoc_FileSavePostNotify;
+                    swPartDoc.DestroyNotify2 += DocumentDestroyedNotification;
+                    swPartDoc.AddItemNotify += ItemAddedNotification;
+                    swPartDoc.DeleteItemNotify += ItemDeletedNotification;
+                    swPartDoc.RenameItemNotify += ItemRenamedNotification;
+                    swPartDoc.ActiveConfigChangePostNotify += ConfigurationChangedNotification;
+                    swPartDoc.FileSavePostNotify += FileSavedNotification;
+                    swPartDoc.ChangeCustomPropertyNotify += CustomPropertyChangedNotification;
+                    swPartDoc.AddCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+                    swPartDoc.DeleteCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+
                     break;
                 case swDocumentTypes_e.swDocASSEMBLY:
                     AssemblyDoc swAssemblyDoc = (AssemblyDoc)swModelDoc;
 
-                    swAssemblyDoc.DestroyNotify2 += SwDoc_DestroyNotify2;
-                    swAssemblyDoc.AddItemNotify += SwDoc_AddItemNotify;
-                    swAssemblyDoc.DeleteItemNotify += SwDoc_DeleteItemNotify;
-                    swAssemblyDoc.RenameItemNotify += SwDoc_RenameItemNotify;
-                    swAssemblyDoc.ActiveConfigChangePostNotify += SwDoc_ActiveConfigChangePostNotify;
-                    swAssemblyDoc.FileSavePostNotify += SwDoc_FileSavePostNotify;
+                    swAssemblyDoc.DestroyNotify2 += DocumentDestroyedNotification;
+                    swAssemblyDoc.AddItemNotify += ItemAddedNotification;
+                    swAssemblyDoc.DeleteItemNotify += ItemDeletedNotification;
+                    swAssemblyDoc.RenameItemNotify += ItemRenamedNotification;
+                    swAssemblyDoc.ActiveConfigChangePostNotify += ConfigurationChangedNotification;
+                    swAssemblyDoc.FileSavePostNotify += FileSavedNotification;
+                    swAssemblyDoc.ChangeCustomPropertyNotify += CustomPropertyChangedNotification;
+                    swAssemblyDoc.AddCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+                    swAssemblyDoc.DeleteCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+
                     break;
                 case swDocumentTypes_e.swDocDRAWING:
                     DrawingDoc swDrawingDoc = (DrawingDoc)swModelDoc;
 
-                    swDrawingDoc.DestroyNotify2 += SwDoc_DestroyNotify2;
-                    swDrawingDoc.AddItemNotify += SwDoc_AddItemNotify;
-                    swDrawingDoc.FileSavePostNotify += SwDoc_FileSavePostNotify;
+                    swDrawingDoc.DestroyNotify2 += DocumentDestroyedNotification;
+                    swDrawingDoc.AddItemNotify += ItemAddedNotification;
+                    swDrawingDoc.FileSavePostNotify += FileSavedNotification;
+                    swDrawingDoc.ChangeCustomPropertyNotify += CustomPropertyChangedNotification;
+                    swDrawingDoc.AddCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+                    swDrawingDoc.DeleteCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+
                     break;
                 default:
                     break;
@@ -633,46 +654,101 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 case swDocumentTypes_e.swDocPART:
                     PartDoc swPartDoc = (PartDoc)swModelDoc;
 
-                    swPartDoc.DestroyNotify2 -= SwDoc_DestroyNotify2;
-                    swPartDoc.AddItemNotify -= SwDoc_AddItemNotify;
-                    swPartDoc.DeleteItemNotify -= SwDoc_DeleteItemNotify;
-                    swPartDoc.RenameItemNotify -= SwDoc_RenameItemNotify;
-                    swPartDoc.ActiveConfigChangeNotify -= SwDoc_ActiveConfigChangePostNotify;
-                    swPartDoc.FileSavePostNotify -= SwDoc_FileSavePostNotify;
+                    swPartDoc.DestroyNotify2 -= DocumentDestroyedNotification;
+                    swPartDoc.AddItemNotify -= ItemAddedNotification;
+                    swPartDoc.DeleteItemNotify -= ItemDeletedNotification;
+                    swPartDoc.RenameItemNotify -= ItemRenamedNotification;
+                    swPartDoc.ActiveConfigChangeNotify -= ConfigurationChangedNotification;
+                    swPartDoc.FileSavePostNotify -= FileSavedNotification;
+                    swPartDoc.ChangeCustomPropertyNotify -= CustomPropertyChangedNotification;
+                    swPartDoc.AddCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+                    swPartDoc.DeleteCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+
                     break;
                 case swDocumentTypes_e.swDocASSEMBLY:
                     AssemblyDoc swAssemblyDoc = (AssemblyDoc)swModelDoc;
 
-                    swAssemblyDoc.DestroyNotify2 -= SwDoc_DestroyNotify2;
-                    swAssemblyDoc.AddItemNotify -= SwDoc_AddItemNotify;
-                    swAssemblyDoc.DeleteItemNotify -= SwDoc_DeleteItemNotify;
-                    swAssemblyDoc.RenameItemNotify -= SwDoc_RenameItemNotify;
-                    swAssemblyDoc.ActiveConfigChangePostNotify -= SwDoc_ActiveConfigChangePostNotify;
-                    swAssemblyDoc.FileSavePostNotify -= SwDoc_FileSavePostNotify;
+                    swAssemblyDoc.DestroyNotify2 -= DocumentDestroyedNotification;
+                    swAssemblyDoc.AddItemNotify -= ItemAddedNotification;
+                    swAssemblyDoc.DeleteItemNotify -= ItemDeletedNotification;
+                    swAssemblyDoc.RenameItemNotify -= ItemRenamedNotification;
+                    swAssemblyDoc.ActiveConfigChangePostNotify -= ConfigurationChangedNotification;
+                    swAssemblyDoc.FileSavePostNotify -= FileSavedNotification;
+                    swAssemblyDoc.ChangeCustomPropertyNotify -= CustomPropertyChangedNotification;
+                    swAssemblyDoc.AddCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+                    swAssemblyDoc.DeleteCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+
                     break;
                 case swDocumentTypes_e.swDocDRAWING:
                     DrawingDoc swDrawingDoc = (DrawingDoc)swModelDoc;
 
-                    swDrawingDoc.DestroyNotify2 -= SwDoc_DestroyNotify2;
-                    swDrawingDoc.AddItemNotify -= SwDoc_AddItemNotify;
-                    swDrawingDoc.FileSavePostNotify -= SwDoc_FileSavePostNotify;
+                    swDrawingDoc.DestroyNotify2 -= DocumentDestroyedNotification;
+                    swDrawingDoc.AddItemNotify -= ItemAddedNotification;
+                    swDrawingDoc.FileSavePostNotify -= FileSavedNotification;
+                    swDrawingDoc.ChangeCustomPropertyNotify -= CustomPropertyChangedNotification;
+                    swDrawingDoc.AddCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+                    swDrawingDoc.DeleteCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+
                     break;
                 default:
                     break;
             }
         }
 
-        private int SwDoc_DestroyNotify2(int DestroyType)
+        private int ConfigurationChangedNotification()
         {
+            Debug.Print(string.Format("Method: {0}", nameof(ConfigurationChangedNotification)));
+
+            if (Properties.Settings.Default.SwitchConfigurationsAutomatically)
+            {
+                ActiveConfigurationName = swModelDoc.ConfigurationManager.ActiveConfiguration.Name;
+            }
+
+            return 1;
+        }
+
+        private int CustomPropertyAddedOrDeletedNotification(string propName, string Configuration, string Value, int valueType)
+        {
+            Debug.Print(string.Format("Method: {0} | propName: {1} | Configuration: {2} | Value: {3} | valueType {4}", nameof(CustomPropertyAddedOrDeletedNotification), propName, Configuration, Value, valueType));
+
+            NotifyAllPropertiesChanged();
+
+            return 1;
+        }
+
+        private int CustomPropertyChangedNotification(string propName, string Configuration, string oldValue, string NewValue, int valueType)
+        {
+            Debug.Print(string.Format("Method: {0} | propName: {1} | Configuration: {2} | oldValue: {3} | NewValue: {4} | valueType: {5}", nameof(CustomPropertyChangedNotification), propName, Configuration, oldValue, NewValue, valueType));
+
+            NotifyAllPropertiesChanged();
+
+            return 1;
+        }
+
+        private int DocumentDestroyedNotification(int DestroyType)
+        {
+            Debug.Print(string.Format("Method: {0} | DestroyType: {1}", nameof(DocumentDestroyedNotification), DestroyType));
+
             RemoveHandlers();
             SwModelDoc = null;
             swChildDoc = null;
 
-            return 0;
+            return 1;
         }
 
-        private int SwDoc_AddItemNotify(int EntityType, string itemName)
+        private int FileSavedNotification(int saveType, string FileName)
         {
+            Debug.Print(string.Format("Method: {0} | saveType: {1} | FileName: {2}", nameof(FileSavedNotification), saveType, FileName));
+
+            NotifyPropertyChanged(nameof(DocumentTitle));
+
+            return 1;
+        }
+
+        private int ItemAddedNotification(int EntityType, string itemName)
+        {
+            Debug.Print(string.Format("Method: {0} | EntityType: {1} | itemName: {2}", nameof(ItemAddedNotification), EntityType, itemName));
+
             if (EntityType == (int)swNotifyEntityType_e.swNotifyConfiguration || EntityType == (int)swNotifyEntityType_e.swNotifyDerivedConfiguration)
             {
                 AddConfigurationToList(itemName);
@@ -687,11 +763,13 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 if (swChildDoc != null) SetDefaultValues();
             }
 
-            return 0;
+            return 1;
         }
 
-        private int SwDoc_DeleteItemNotify(int EntityType, string itemName)
+        private int ItemDeletedNotification(int EntityType, string itemName)
         {
+            Debug.Print(string.Format("Method: {0} | EntityType: {1} | itemName: {2}", nameof(ItemDeletedNotification), EntityType, itemName));
+
             if (EntityType == (int)swNotifyEntityType_e.swNotifyConfiguration || EntityType == (int)swNotifyEntityType_e.swNotifyDerivedConfiguration)
             {
                 if (itemName == activeConfigurationName) ActiveConfigurationName = DOCUMENTPROPERTIES;
@@ -699,11 +777,13 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 configurationNames.Remove(itemName);
             }
 
-            return 0;
+            return 1;
         }
 
-        private int SwDoc_RenameItemNotify(int EntityType, string oldName, string NewName)
+        private int ItemRenamedNotification(int EntityType, string oldName, string NewName)
         {
+            Debug.Print(string.Format("Method: {0} | EntityType: {1} | oldName: {2} | NewName: {3}", nameof(ItemRenamedNotification), EntityType, oldName, NewName));
+
             if (EntityType == (int)swNotifyEntityType_e.swNotifyConfiguration || EntityType == (int)swNotifyEntityType_e.swNotifyDerivedConfiguration)
             {
                 AddConfigurationToList(NewName);
@@ -711,22 +791,6 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 configurationNames.Remove(oldName);
             }
 
-            return 0;
-        }
-
-        private int SwDoc_ActiveConfigChangePostNotify()
-        {
-            if (Properties.Settings.Default.SwitchConfigurationsAutomatically)
-            {
-                ActiveConfigurationName = swModelDoc.ConfigurationManager.ActiveConfiguration.Name;
-            }
-
-            return 0;
-        }
-
-        private int SwDoc_FileSavePostNotify(int saveType, string FileName)
-        {
-            NotifyPropertyChanged(nameof(DocumentTitle));
             return 1;
         }
 

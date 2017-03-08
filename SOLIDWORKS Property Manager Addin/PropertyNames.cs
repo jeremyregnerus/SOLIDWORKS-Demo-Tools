@@ -22,7 +22,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
         public const string APPROVEDBY = "Approved By";
         public const string DATEAPPROVED = "Date Approved";
         public const string REVISION = "Revision";
-        public const string STATUS = "Status";
+        public const string STATE = "State";
         public const string PROJECT = "Project";
         public const string CUSTOMER = "Customer";
 

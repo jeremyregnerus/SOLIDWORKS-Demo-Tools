@@ -17,7 +17,7 @@
     <Setting Name="VendorList" Type="System.Collections.Specialized.StringCollection" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="StatusList" Type="System.Collections.Specialized.StringCollection" Scope="User">
+    <Setting Name="StateList" Type="System.Collections.Specialized.StringCollection" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="CustomerList" Type="System.Collections.Specialized.StringCollection" Scope="User">
@@ -38,7 +38,7 @@
     <Setting Name="DefaultVendor" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="DefaultStatus" Type="System.String" Scope="User">
+    <Setting Name="DefaultState" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="DefaultCustomer" Type="System.String" Scope="User">
@@ -93,6 +93,9 @@
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="GetRevisionFromChild" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="DisablePDMProperties" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
   </Settings>
