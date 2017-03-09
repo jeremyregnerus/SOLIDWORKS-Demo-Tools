@@ -26,6 +26,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
         public const string PROJECT = "Project";
         public const string CUSTOMER = "Customer";
 
+        public const string UNITOFMEASURE = "Unit of Measure";
+
         public const string LINKEDMATERIAL = "SW-Material";
         public const string LINKEDWEIGHT = "SW-Mass";
         public const string LINKEDCOST = "SW-Cost-TotalCost";

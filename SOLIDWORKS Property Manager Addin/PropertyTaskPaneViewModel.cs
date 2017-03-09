@@ -548,7 +548,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 swModelDoc.Extension.CustomPropertyManager[activeConfigurationName].Add3(customPropertyName, (int)swCustomInfoType_e.swCustomInfoText, value, (int)swCustomPropertyAddOption_e.swCustomPropertyDeleteAndAdd);
             }
 
-            NotifyPropertyChanged(propertyName);
+            if (!string.IsNullOrEmpty(propertyName)) NotifyPropertyChanged(propertyName);
+
             swModelDoc.SetSaveFlag();
 
             return true;
@@ -566,6 +567,9 @@ namespace SOLIDWORKS_Property_Manager_Addin
             if (string.IsNullOrEmpty(Weight) && Properties.Settings.Default.LinkWeight && SolidWorksType != swDocumentTypes_e.swDocDRAWING) IsWeightLinked = true;
             if (string.IsNullOrEmpty(Vendor) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Vendor = Properties.Settings.Default.DefaultVendor;
             if (string.IsNullOrEmpty(Cost) && Properties.Settings.Default.LinkCost && SolidWorksType != swDocumentTypes_e.swDocDRAWING) IsCostLinked = true;
+
+            //set the unit of measure in a drawing
+            if (DocumentType == (int)swDocumentTypes_e.swDocDRAWING) SetCustomPropertyValue(GetUnitOfMeasure(), PropertyNames.UNITOFMEASURE, string.Empty);
 
             //The following properties can be turned off if PDM is in use
             if (Properties.Settings.Default.DisablePDMProperties) return;
@@ -864,6 +868,27 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 case swUnitsMassPropMass_e.swUnitsMassPropMass_Kilograms: return "kg.";
                 case swUnitsMassPropMass_e.swUnitsMassPropMass_Milligrams: return "mg.";
                 case swUnitsMassPropMass_e.swUnitsMassPropMass_Pounds: return "lbs.";
+                default: return string.Empty;
+            }
+        }
+
+        private string GetUnitOfMeasure()
+        {
+            if (swModelDoc == null) return string.Empty;
+
+            switch ((swLengthUnit_e)swModelDoc.Extension.GetUserPreferenceInteger((int)swUserPreferenceIntegerValue_e.swUnitsLinear, (int)swUserPreferenceOption_e.swDetailingNoOptionSpecified))
+            {
+                case swLengthUnit_e.swMM: return "Millimeters";
+                case swLengthUnit_e.swCM: return "Centimeters";
+                case swLengthUnit_e.swMETER: return "Meters";
+                case swLengthUnit_e.swINCHES: return "Inches";
+                case swLengthUnit_e.swFEET: return "Feet";
+                case swLengthUnit_e.swFEETINCHES: return "Feet & Inches";
+                case swLengthUnit_e.swANGSTROM: return "Angstroms";
+                case swLengthUnit_e.swNANOMETER: return "Nanometers";
+                case swLengthUnit_e.swMICRON: return "Microns";
+                case swLengthUnit_e.swMIL: return "Mils";
+                case swLengthUnit_e.swUIN: return "Microinches";
                 default: return string.Empty;
             }
         }
