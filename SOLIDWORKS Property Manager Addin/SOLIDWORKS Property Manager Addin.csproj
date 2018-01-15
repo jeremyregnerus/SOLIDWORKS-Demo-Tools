@@ -128,6 +128,8 @@
     <Resource Include="Icons\lock.png" />
     <Resource Include="Icons\link_go.png" />
     <Resource Include="Icons\arrow_refresh.png" />
+    <Content Include="Icons\connect.png" />
+    <Content Include="Icons\disconnect.png" />
     <Content Include="Icons\page_edit.bmp">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

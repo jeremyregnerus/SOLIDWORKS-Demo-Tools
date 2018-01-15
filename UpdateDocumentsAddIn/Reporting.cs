@@ -9,7 +9,7 @@ using System.Windows;
 
 namespace UpdateDocumentsAddIn
 {
-    public static class ReportingManager
+    public static class Reporting
     {
         public static string SaveReport(string reportName, List<string> filePaths)
         {

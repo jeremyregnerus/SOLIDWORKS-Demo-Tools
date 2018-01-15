@@ -8,7 +8,7 @@ using Microsoft.Win32;
 using System.Windows;
 using System.Security.Cryptography;
 
-namespace Prepare_Documents
+namespace PrepareDocuments
 {
     public static class Reporting
     {

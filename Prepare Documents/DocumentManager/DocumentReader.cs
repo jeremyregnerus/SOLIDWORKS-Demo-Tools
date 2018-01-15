@@ -1,13 +1,13 @@
-﻿using Prepare_Documents.Base;
-using Prepare_Documents.SolidWorksTools;
-using Prepare_Documents.Views;
+﻿using BaseObjects;
+using PrepareDocuments.SolidWorksTools;
+using PrepareDocuments.Views;
 using SolidWorks.Interop.swdocumentmgr;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace Prepare_Documents.DocumentManager
+namespace PrepareDocuments.DocumentManager
 {
     /// <summary>
     /// Document Reader can read References and Create Component Nodes from SolidWorks Files

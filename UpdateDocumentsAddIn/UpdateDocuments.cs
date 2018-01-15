@@ -3,14 +3,10 @@ using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swpublished;
 using SolidWorksTools;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace UpdateDocumentsAddIn
@@ -108,19 +104,28 @@ namespace UpdateDocumentsAddIn
 
         #region SolidWorks Connectors
 
+        /// <summary>
+        /// This connects the Addin to SolidWorks
+        /// </summary>
+        /// <param name="ThisSW">SolidWorks Object for the addin to use</param>
+        /// <param name="Cookie">Unique Integer assinged to the addin by SolidWorks for Callback info</param>
+        /// <returns>True if connected to SolidWorks, False otherwise</returns>
         public bool ConnectToSW(object ThisSW, int Cookie)
         {
-            if (Properties.Settings.Default.Options == null) Properties.Settings.Default.Options = new SolidWorksUpdater.UpdateOptions();
-
             swApp = (SldWorks)ThisSW;
-
             swCookie = Cookie;
-
             if (!swApp.SetAddinCallbackInfo2(0, this, swCookie)) return false;
+
+            UpdateDocumentsViewModel.SetDefaultFilePaths();
 
             return CreateTaskPane();
         }
 
+        /// <summary>
+        /// Disconnects this addin from SolidWorks
+        /// Required for when the user wishes to disable the addin
+        /// </summary>
+        /// <returns>True if disconnected, false otherwise</returns>
         public bool DisconnectFromSW()
         {
             bool allPassed = RemoveTaskPane();
@@ -138,19 +143,15 @@ namespace UpdateDocumentsAddIn
 
         #region User Interface
 
+        /// <summary>
+        /// Creates a TaskPane to host the addin in SolidWorks
+        /// </summary>
+        /// <returns>True if the Task Pane is created</returns>
         private bool CreateTaskPane()
         {
             try
             {
-                string version;
-
-#if DEBUG
-                version = "Debug";
-#else
-                version = "Release";
-#endif
-
-                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", "Update Assemblies - " + version);
+                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", "Update Documents");
                 taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, "");
 
                 taskPaneHost.View = new UpdateDocumentsTaskPaneView(swApp);
@@ -165,6 +166,10 @@ namespace UpdateDocumentsAddIn
             }
         }
 
+        /// <summary>
+        /// Removes this addins host Task Pane from SolidWorks
+        /// </summary>
+        /// <returns>True if the Task Pane was removed</returns>
         private bool RemoveTaskPane()
         {
             try

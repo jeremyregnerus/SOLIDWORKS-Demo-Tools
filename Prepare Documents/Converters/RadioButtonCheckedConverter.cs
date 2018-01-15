@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
 
-namespace Prepare_Documents.Converters
+namespace PrepareDocuments.Converters
 {
     public class RadioButtonCheckedConverter : IValueConverter
     {

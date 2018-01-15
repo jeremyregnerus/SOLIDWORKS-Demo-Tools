@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using EPDM.Interop.epdm;
-using System.Windows.Forms;
+﻿using EPDM.Interop.epdm;
+using System;
 using System.Runtime.InteropServices;
 
 namespace EPDMSerialNumber
@@ -41,11 +36,27 @@ namespace EPDMSerialNumber
 
                 while (index <= last)
                 {
-                    ppoData[index].mbsStrData1 = NumberGenerator.SerialNumberGenerator.GetSerialNumberFromSecondOfYear(date);
+                    ppoData[index].mbsStrData1 = GetSerialNumber(date);
                     date.AddSeconds(1);
                     index++;
                 }
             }
+        }
+
+        private static string GetSerialNumber(DateTime date)
+        {
+            long year = (date.Year % 1000) * 100000000;
+            long day = (date.DayOfYear - 1) * secondsInADay;
+            long hour = date.Hour * secondsInAnHour;
+            long minute = date.Minute * secondsInAMinute;
+            long second = date.Second;
+
+            long secondOfYear = year + day + hour + minute + second;
+
+            string serialnumber = secondOfYear.ToString();
+            serialnumber = serialnumber.Insert(serialnumber.Length - 5, "-");
+
+            return serialnumber;
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using Microsoft.Win32;
-using Prepare_Documents.Base;
+using PrepareDocuments.Base;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,7 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace Prepare_Documents.Views
+namespace PrepareDocuments.Views
 {
     /// <summary>
     /// Interaction logic for OptionsView.xaml

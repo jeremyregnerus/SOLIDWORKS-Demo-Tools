@@ -1,15 +1,17 @@
-﻿using Prepare_Documents.Base;
-using Prepare_Documents.DocumentManager;
-using Prepare_Documents.SolidWorksTools;
-using Prepare_Documents.Views;
+﻿using BaseObjects;
+using PrepareDocuments.DocumentManager;
+using PrepareDocuments.SolidWorksTools;
+using PrepareDocuments.Views;
+using SolidWorksConnectionTools;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using UpdateDocumentsAddIn;
 
-namespace Prepare_Documents
+namespace PrepareDocuments
 {
     class MainWindowViewModel : NotifyableObject
     {

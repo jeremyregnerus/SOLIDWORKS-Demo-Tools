@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Prepare_Documents.SolidWorksTools
+namespace PrepareDocuments.SolidWorksTools
 {
     public class SolidWorksConnector : NotifyableObject
     {

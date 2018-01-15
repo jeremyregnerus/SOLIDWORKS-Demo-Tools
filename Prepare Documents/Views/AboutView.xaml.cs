@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace Prepare_Documents.Views
+namespace PrepareDocuments.Views
 {
     /// <summary>
     /// Interaction logic for AboutView.xaml

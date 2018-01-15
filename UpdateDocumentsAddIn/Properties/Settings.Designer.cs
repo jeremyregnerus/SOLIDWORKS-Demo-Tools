@@ -25,12 +25,721 @@ namespace UpdateDocumentsAddIn.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::SolidWorksUpdater.UpdateOptions Options {
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool UpdateComponents {
             get {
-                return ((global::SolidWorksUpdater.UpdateOptions)(this["Options"]));
+                return ((bool)(this["UpdateComponents"]));
             }
             set {
-                this["Options"] = value;
+                this["UpdateComponents"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UpdateAllFiles {
+            get {
+                return ((bool)(this["UpdateAllFiles"]));
+            }
+            set {
+                this["UpdateAllFiles"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UpdateSuppressedComponents {
+            get {
+                return ((bool)(this["UpdateSuppressedComponents"]));
+            }
+            set {
+                this["UpdateSuppressedComponents"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UpdateSpeedPakComponents {
+            get {
+                return ((bool)(this["UpdateSpeedPakComponents"]));
+            }
+            set {
+                this["UpdateSpeedPakComponents"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayOrigins {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayOrigins"]));
+            }
+            set {
+                this["DisplayOrigins"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowOrigins {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowOrigins"]));
+            }
+            set {
+                this["ShowOrigins"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayPlanes {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayPlanes"]));
+            }
+            set {
+                this["DisplayPlanes"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowPlanes {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowPlanes"]));
+            }
+            set {
+                this["ShowPlanes"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayAxis {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayAxis"]));
+            }
+            set {
+                this["DisplayAxis"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowAxis {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowAxis"]));
+            }
+            set {
+                this["ShowAxis"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayTemporaryAxis {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayTemporaryAxis"]));
+            }
+            set {
+                this["DisplayTemporaryAxis"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayCoordinateSystems {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayCoordinateSystems"]));
+            }
+            set {
+                this["DisplayCoordinateSystems"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowCoordinateSystems {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowCoordinateSystems"]));
+            }
+            set {
+                this["ShowCoordinateSystems"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayReferencePoints {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayReferencePoints"]));
+            }
+            set {
+                this["DisplayReferencePoints"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowReferencePoints {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowReferencePoints"]));
+            }
+            set {
+                this["ShowReferencePoints"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayRoutingPoints {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayRoutingPoints"]));
+            }
+            set {
+                this["DisplayRoutingPoints"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowRoutingPoints {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowRoutingPoints"]));
+            }
+            set {
+                this["ShowRoutingPoints"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplaySketches {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplaySketches"]));
+            }
+            set {
+                this["DisplaySketches"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowSketches {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowSketches"]));
+            }
+            set {
+                this["ShowSketches"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplaySketchRelations {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplaySketchRelations"]));
+            }
+            set {
+                this["DisplaySketchRelations"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayCurves {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayCurves"]));
+            }
+            set {
+                this["DisplayCurves"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowCurves {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowCurves"]));
+            }
+            set {
+                this["ShowCurves"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayLiveSectionPlanes {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayLiveSectionPlanes"]));
+            }
+            set {
+                this["DisplayLiveSectionPlanes"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ChangeFeatureManagerWidth {
+            get {
+                return ((bool)(this["ChangeFeatureManagerWidth"]));
+            }
+            set {
+                this["ChangeFeatureManagerWidth"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int FeatureManagerWidth {
+            get {
+                return ((int)(this["FeatureManagerWidth"]));
+            }
+            set {
+                this["FeatureManagerWidth"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool CollapseFlyoutFeatureManagerTree {
+            get {
+                return ((bool)(this["CollapseFlyoutFeatureManagerTree"]));
+            }
+            set {
+                this["CollapseFlyoutFeatureManagerTree"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowDisplayStateNames {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowDisplayStateNames"]));
+            }
+            set {
+                this["ShowDisplayStateNames"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowFeatureNames {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowFeatureNames"]));
+            }
+            set {
+                this["ShowFeatureNames"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowFeatureDescriptions {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowFeatureDescriptions"]));
+            }
+            set {
+                this["ShowFeatureDescriptions"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowComponentNames {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowComponentNames"]));
+            }
+            set {
+                this["ShowComponentNames"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowComponentDescriptions {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowComponentDescriptions"]));
+            }
+            set {
+                this["ShowComponentDescriptions"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowComponentConfigurationNames {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowComponentConfigurationNames"]));
+            }
+            set {
+                this["ShowComponentConfigurationNames"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowComponentConfigurationDescriptions {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowComponentConfigurationDescriptions"]));
+            }
+            set {
+                this["ShowComponentConfigurationDescriptions"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum GroupComponentsInAssemblyTree {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["GroupComponentsInAssemblyTree"]));
+            }
+            set {
+                this["GroupComponentsInAssemblyTree"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum AlwaysDisplayTextSameSize {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["AlwaysDisplayTextSameSize"]));
+            }
+            set {
+                this["AlwaysDisplayTextSameSize"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum AnnotationsUseAssemblySettings {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["AnnotationsUseAssemblySettings"]));
+            }
+            set {
+                this["AnnotationsUseAssemblySettings"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowDimensionNames {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowDimensionNames"]));
+            }
+            set {
+                this["ShowDimensionNames"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowFeatureDimensions {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowFeatureDimensions"]));
+            }
+            set {
+                this["ShowFeatureDimensions"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowDimXpertDimensions {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowDimXpertDimensions"]));
+            }
+            set {
+                this["ShowDimXpertDimensions"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayCosmeticThreads {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayCosmeticThreads"]));
+            }
+            set {
+                this["DisplayCosmeticThreads"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowCosmeticThreads {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowCosmeticThreads"]));
+            }
+            set {
+                this["ShowCosmeticThreads"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayShadedCosmeticThreads {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayShadedCosmeticThreads"]));
+            }
+            set {
+                this["DisplayShadedCosmeticThreads"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ChangeDraftingStandard {
+            get {
+                return ((bool)(this["ChangeDraftingStandard"]));
+            }
+            set {
+                this["ChangeDraftingStandard"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string DraftingStandardFile {
+            get {
+                return ((string)(this["DraftingStandardFile"]));
+            }
+            set {
+                this["DraftingStandardFile"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RemoveAppearancesFromDocument {
+            get {
+                return ((bool)(this["RemoveAppearancesFromDocument"]));
+            }
+            set {
+                this["RemoveAppearancesFromDocument"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RemoveAppearancesFromAssemblyComponents {
+            get {
+                return ((bool)(this["RemoveAppearancesFromAssemblyComponents"]));
+            }
+            set {
+                this["RemoveAppearancesFromAssemblyComponents"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RemoveAppearancesFromFeatures {
+            get {
+                return ((bool)(this["RemoveAppearancesFromFeatures"]));
+            }
+            set {
+                this["RemoveAppearancesFromFeatures"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RemoveAppearancesFromBodies {
+            get {
+                return ((bool)(this["RemoveAppearancesFromBodies"]));
+            }
+            set {
+                this["RemoveAppearancesFromBodies"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RemoveAppearancesFromFaces {
+            get {
+                return ((bool)(this["RemoveAppearancesFromFaces"]));
+            }
+            set {
+                this["RemoveAppearancesFromFaces"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayLights {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayLights"]));
+            }
+            set {
+                this["DisplayLights"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayCameras {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayCameras"]));
+            }
+            set {
+                this["DisplayCameras"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ChangeDisplayStyle {
+            get {
+                return ((bool)(this["ChangeDisplayStyle"]));
+            }
+            set {
+                this["ChangeDisplayStyle"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        public int DisplayStyle {
+            get {
+                return ((int)(this["DisplayStyle"]));
+            }
+            set {
+                this["DisplayStyle"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum PerspectiveView {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["PerspectiveView"]));
+            }
+            set {
+                this["PerspectiveView"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ChangeScene {
+            get {
+                return ((bool)(this["ChangeScene"]));
+            }
+            set {
+                this["ChangeScene"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SceneFile {
+            get {
+                return ((string)(this["SceneFile"]));
+            }
+            set {
+                this["SceneFile"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RebuildAllConfigurations {
+            get {
+                return ((bool)(this["RebuildAllConfigurations"]));
+            }
+            set {
+                this["RebuildAllConfigurations"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ChangeConfigurationSorting {
+            get {
+                return ((bool)(this["ChangeConfigurationSorting"]));
+            }
+            set {
+                this["ChangeConfigurationSorting"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int ConfigurationSorting {
+            get {
+                return ((int)(this["ConfigurationSorting"]));
+            }
+            set {
+                this["ConfigurationSorting"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum ShowFlatTreeView {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["ShowFlatTreeView"]));
+            }
+            set {
+                this["ShowFlatTreeView"] = value;
             }
         }
     }

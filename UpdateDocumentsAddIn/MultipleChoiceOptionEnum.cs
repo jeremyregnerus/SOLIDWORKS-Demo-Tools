@@ -1,4 +1,4 @@
-﻿namespace SolidWorksUpdater
+﻿namespace UpdateDocumentsAddIn
 {
     public enum MultipleChoiceOptionEnum
     {

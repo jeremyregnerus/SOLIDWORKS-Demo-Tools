@@ -21,11 +21,9 @@ namespace SOLIDWORKS_Property_Manager_Addin
 
         #region Constructors
 
-        public PropertyTaskPaneViewModel() { }
-
-        public PropertyTaskPaneViewModel(ModelDoc2 swModelDoc)
+        public PropertyTaskPaneViewModel()
         {
-            SwModelDoc = swModelDoc;
+            if (Properties.Settings.Default.ActiveProperties) EnableDocChangeNotification();
         }
 
         #endregion
@@ -116,6 +114,30 @@ namespace SOLIDWORKS_Property_Manager_Addin
             get { return swModelDoc == null ? 0 : swModelDoc.GetType(); }
         }
 
+        public bool IsEnabled
+        {
+            get { return Properties.Settings.Default.ActiveProperties; }
+            set
+            {
+                if (value != Properties.Settings.Default.ActiveProperties)
+                {
+                    Properties.Settings.Default.ActiveProperties = value;
+                    NotifyPropertyChanged();
+
+                    if (value)
+                    {
+                        EnableDocChangeNotification();
+                    }
+                    else
+                    {
+                        DisableDocChangeNotification();
+                    }
+
+                    Properties.Settings.Default.Save();
+                }
+            }
+        }
+
         public bool IsActiveConfiguration
         {
             get
@@ -125,13 +147,18 @@ namespace SOLIDWORKS_Property_Manager_Addin
             }
         }
 
+        public bool IsReadOnly
+        {
+            get { return swModelDoc != null ? swModelDoc.IsOpenedReadOnly() : true; }
+        }
+
         public swDocumentTypes_e SolidWorksType
         {
             get { return (swDocumentTypes_e)swModelDoc.GetType(); }
         }
 
         ModelDoc2 swModelDoc;
-        public ModelDoc2 SwModelDoc
+        ModelDoc2 SwModelDoc
         {
             set
             {
@@ -142,6 +169,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
 
                 NotifyPropertyChanged(nameof(DocumentType));
                 NotifyPropertyChanged(nameof(DocumentTitle));
+                NotifyPropertyChanged(nameof(IsReadOnly));
 
                 if (swModelDoc == null) return;
 
@@ -186,7 +214,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 NotifyPropertyChanged(nameof(ConfigurationIsRenamable));
                 NotifyPropertyChanged(nameof(ChildNumberExists));
 
-                if (Properties.Settings.Default.SetTitleOnGenerateNumber && string.IsNullOrEmpty(activeConfigurationName)) DocumentTitle = value;
+                if (Properties.Settings.Default.RenameDocumentToNumber && string.IsNullOrEmpty(activeConfigurationName)) DocumentTitle = value;
+                if (Properties.Settings.Default.RenameDocumentToNumberDescription && string.IsNullOrEmpty(activeConfigurationName)) DocumentTitle = string.Format("{0} - {1}", value, Description);
             }
 
         }
@@ -209,6 +238,9 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 SetCustomPropertyValue(value, PropertyNames.DESCRIPTION);
                 NotifyPropertyChanged(nameof(DescriptionIsRenamable));
                 NotifyPropertyChanged(nameof(ChildDescriptionExists));
+
+                if (Properties.Settings.Default.RenameDocumentToDescripion && string.IsNullOrEmpty(activeConfigurationName)) DocumentTitle = value;
+                if (Properties.Settings.Default.RenameDocumentToNumberDescription && string.IsNullOrEmpty(activeConfigurationName)) DocumentTitle = string.Format("{0} - {1}", Number, value);
             }
         }
 
@@ -270,17 +302,15 @@ namespace SOLIDWORKS_Property_Manager_Addin
             get { return GetCustomPropertyValue(PropertyNames.WEIGHT) == string.Format("{0} {1}", GetLinkedValueExpression(PropertyNames.LINKEDWEIGHT), GetMassSuffix()); }
             set
             {
-                if (value != IsWeightLinked)
+                if (value)
                 {
-                    if (value)
-                    {
-                        Weight = string.Format("{0} {1}", GetLinkedValueExpression(PropertyNames.LINKEDWEIGHT), GetMassSuffix());
-                    }
-                    else
-                    {
-                        Weight = Weight;
-                    }
+                    Weight = string.Format("{0} {1}", GetLinkedValueExpression(PropertyNames.LINKEDWEIGHT), GetMassSuffix());
                 }
+                else
+                {
+                    Weight = Weight;
+                }
+                NotifyPropertyChanged();
             }
         }
 
@@ -557,13 +587,17 @@ namespace SOLIDWORKS_Property_Manager_Addin
 
         private void SetDefaultValues()
         {
+            if (IsReadOnly) return;
+
             if (string.IsNullOrEmpty(Number) && Properties.Settings.Default.GetNumberFromChild) Number = ChildNumber;
             if (string.IsNullOrEmpty(Number) && Properties.Settings.Default.GenerateNewNumber) Number = SerialNumberGenerator.GetSerialNumberFromSecondOfYear();
             if (string.IsNullOrEmpty(Description) && Properties.Settings.Default.GetDescriptionFromChild) Description = ChildDescription;
             if (string.IsNullOrEmpty(Material) && Properties.Settings.Default.LinkMaterial && SolidWorksType == swDocumentTypes_e.swDocPART) IsMaterialLinked = true;
             if (string.IsNullOrEmpty(Material) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Material = Properties.Settings.Default.DefaultMaterial;
+
             if (string.IsNullOrEmpty(Process) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Process = Properties.Settings.Default.DefaultProcess;
-            if (string.IsNullOrEmpty(Finish) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Process = Properties.Settings.Default.DefaultFinish;
+            if (string.IsNullOrEmpty(Finish) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Finish = Properties.Settings.Default.DefaultFinish;
+
             if (string.IsNullOrEmpty(Weight) && Properties.Settings.Default.LinkWeight && SolidWorksType != swDocumentTypes_e.swDocDRAWING) IsWeightLinked = true;
             if (string.IsNullOrEmpty(Vendor) && SolidWorksType != swDocumentTypes_e.swDocDRAWING) Vendor = Properties.Settings.Default.DefaultVendor;
             if (string.IsNullOrEmpty(Cost) && Properties.Settings.Default.LinkCost && SolidWorksType != swDocumentTypes_e.swDocDRAWING) IsCostLinked = true;
@@ -619,6 +653,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
                     swPartDoc.ChangeCustomPropertyNotify += CustomPropertyChangedNotification;
                     swPartDoc.AddCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
                     swPartDoc.DeleteCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+                    swPartDoc.UnitsChangeNotify += UnitsChangedNotification;
+                    swPartDoc.RegenPostNotify2 += DocumentRegenNotification;
 
                     break;
                 case swDocumentTypes_e.swDocASSEMBLY:
@@ -633,6 +669,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
                     swAssemblyDoc.ChangeCustomPropertyNotify += CustomPropertyChangedNotification;
                     swAssemblyDoc.AddCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
                     swAssemblyDoc.DeleteCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+                    swAssemblyDoc.UnitsChangeNotify += UnitsChangedNotification;
+                    swAssemblyDoc.RegenPostNotify2 += DocumentRegenNotification;
 
                     break;
                 case swDocumentTypes_e.swDocDRAWING:
@@ -644,6 +682,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
                     swDrawingDoc.ChangeCustomPropertyNotify += CustomPropertyChangedNotification;
                     swDrawingDoc.AddCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
                     swDrawingDoc.DeleteCustomPropertyNotify += CustomPropertyAddedOrDeletedNotification;
+                    swDrawingDoc.UnitsChangeNotify += UnitsChangedNotification;
 
                     break;
                 default:
@@ -667,6 +706,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
                     swPartDoc.ChangeCustomPropertyNotify -= CustomPropertyChangedNotification;
                     swPartDoc.AddCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
                     swPartDoc.DeleteCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+                    swPartDoc.UnitsChangeNotify -= UnitsChangedNotification;
+                    swPartDoc.RegenPostNotify2 -= DocumentRegenNotification;
 
                     break;
                 case swDocumentTypes_e.swDocASSEMBLY:
@@ -681,6 +722,8 @@ namespace SOLIDWORKS_Property_Manager_Addin
                     swAssemblyDoc.ChangeCustomPropertyNotify -= CustomPropertyChangedNotification;
                     swAssemblyDoc.AddCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
                     swAssemblyDoc.DeleteCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+                    swAssemblyDoc.UnitsChangeNotify -= UnitsChangedNotification;
+                    swAssemblyDoc.RegenPostNotify2 -= DocumentRegenNotification;
 
                     break;
                 case swDocumentTypes_e.swDocDRAWING:
@@ -692,6 +735,7 @@ namespace SOLIDWORKS_Property_Manager_Addin
                     swDrawingDoc.ChangeCustomPropertyNotify -= CustomPropertyChangedNotification;
                     swDrawingDoc.AddCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
                     swDrawingDoc.DeleteCustomPropertyNotify -= CustomPropertyAddedOrDeletedNotification;
+                    swDrawingDoc.UnitsChangeNotify -= UnitsChangedNotification;
 
                     break;
                 default:
@@ -737,6 +781,15 @@ namespace SOLIDWORKS_Property_Manager_Addin
             SwModelDoc = null;
             swChildDoc = null;
 
+            return 1;
+        }
+
+        private int DocumentRegenNotification(object stopFeature)
+        {
+            NotifyPropertyChanged(nameof(Weight));
+            NotifyPropertyChanged(nameof(Material));
+            NotifyPropertyChanged(nameof(Cost));
+            NotifyPropertyChanged(nameof(IsReadOnly));
             return 1;
         }
 
@@ -795,6 +848,28 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 configurationNames.Remove(oldName);
             }
 
+            return 1;
+        }
+
+        private int UnitsChangedNotification()
+        {
+            switch ((swDocumentTypes_e)DocumentType)
+            {
+                case swDocumentTypes_e.swDocPART:
+                case swDocumentTypes_e.swDocASSEMBLY:
+                    if (GetCustomPropertyValue(PropertyNames.WEIGHT).Contains(GetLinkedValueExpression(PropertyNames.LINKEDWEIGHT))) IsWeightLinked = true;
+                    break;
+                case swDocumentTypes_e.swDocDRAWING:
+                    SetCustomPropertyValue(GetUnitOfMeasure(), PropertyNames.UNITOFMEASURE, string.Empty);
+                    break;
+            }
+
+            return 1;
+        }
+
+        private int ActiveModelDocChangedNotification()
+        {
+            SwModelDoc = (ModelDoc2)SolidWorksPropertyManagerAddin.swApp.ActiveDoc;
             return 1;
         }
 
@@ -927,6 +1002,18 @@ namespace SOLIDWORKS_Property_Manager_Addin
             swChildDoc = swView.ReferencedDocument;
             childConfigurationName = swView.ReferencedConfiguration;
             NotifyAllPropertiesChanged();
+        }
+
+        private void EnableDocChangeNotification()
+        {
+            SolidWorksPropertyManagerAddin.swApp.ActiveModelDocChangeNotify += ActiveModelDocChangedNotification;
+            ActiveModelDocChangedNotification();
+        }
+
+        private void DisableDocChangeNotification()
+        {
+            SwModelDoc = null;
+            SolidWorksPropertyManagerAddin.swApp.ActiveModelDocChangeNotify -= ActiveModelDocChangedNotification;
         }
 
         #endregion

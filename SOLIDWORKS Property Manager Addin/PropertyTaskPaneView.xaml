@@ -134,7 +134,8 @@
 
             <GroupBox Header="Document Information"
                       ToolTip="Component Information is common to all Documents and is used by PDM"
-                      Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=1|2|3}">
+                      Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=1|2|3}"
+                      IsEnabled="{Binding IsReadOnly, Converter={StaticResource BooleanToBooleanInverseConverter}}">
 
                 <StackPanel>
 
@@ -215,7 +216,8 @@
             </GroupBox>
 
             <GroupBox Header="Component Information"
-                      Visibility="{Binding DocumentType, ConverterParameter=1|2, Converter={StaticResource DocumentTypeToVisibilityConverter}, Mode=OneWay}">
+                      Visibility="{Binding DocumentType, ConverterParameter=1|2, Converter={StaticResource DocumentTypeToVisibilityConverter}, Mode=OneWay}"
+                      IsEnabled="{Binding IsReadOnly, Converter={StaticResource BooleanToBooleanInverseConverter}}">
 
                 <StackPanel>
 
@@ -304,7 +306,8 @@
             </GroupBox>
 
             <GroupBox Header="Purchasing Information" 
-                      Visibility="{Binding DocumentType, ConverterParameter=1|2, Converter={StaticResource DocumentTypeToVisibilityConverter}, Mode=OneWay}">
+                      Visibility="{Binding DocumentType, ConverterParameter=1|2, Converter={StaticResource DocumentTypeToVisibilityConverter}, Mode=OneWay}"
+                      IsEnabled="{Binding IsReadOnly, Converter={StaticResource BooleanToBooleanInverseConverter}}">
 
                 <StackPanel>
 
@@ -353,7 +356,8 @@
             <StackPanel Visibility="{Binding Default.DisablePDMProperties, Source={StaticResource property}, Converter={StaticResource BooleanInverseToVisibilityConverter}}">
 
                 <GroupBox Header="Document Control"
-                          Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=1|2|3}">
+                          Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=1|2|3}"
+                          IsEnabled="{Binding IsReadOnly, Converter={StaticResource BooleanToBooleanInverseConverter}}">
 
                     <StackPanel>
 
@@ -517,6 +521,7 @@
                         DockPanel.Dock="Right"
                         HorizontalAlignment="Right"
                         Visibility="{Binding DocumentType, Converter={StaticResource DocumentTypeToVisibilityConverter}, ConverterParameter=3}"
+                        IsEnabled="{Binding IsReadOnly, Converter={StaticResource BooleanToBooleanInverseConverter}}"
                         ToolTip="Get the matching Properties from the Drawing">
                     <Image Source="Icons/link_go.png" Style="{StaticResource largeImage}"/>
                 </Button>
@@ -529,6 +534,8 @@
                         <Image Source="Icons/add.png" Style="{StaticResource largeImage}"/>
                     </StackPanel>
                 </Button>
+
+                <CheckBox Content="Enabled" IsChecked="{Binding IsEnabled}"/>
 
             </DockPanel>
 

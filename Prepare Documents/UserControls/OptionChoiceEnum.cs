@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Prepare_Documents
+namespace PrepareDocuments
 {
     public enum OptionChoiceEnum
     {

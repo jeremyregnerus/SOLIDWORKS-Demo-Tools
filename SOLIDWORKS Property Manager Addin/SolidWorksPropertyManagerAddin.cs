@@ -24,13 +24,13 @@ namespace SOLIDWORKS_Property_Manager_Addin
 
         #region Fields
 
-        SldWorks swApp;
+        public static SldWorks swApp;
         int swCookie;
 
         TaskpaneView swTaskPaneView;
         TaskPaneHost taskPaneHost;
-        PropertyTaskPaneView view;
-        PropertyTaskPaneViewModel viewModel;
+        //PropertyTaskPaneView view;
+        //PropertyTaskPaneViewModel viewModel;
 
         #endregion Fields
 
@@ -141,19 +141,17 @@ namespace SOLIDWORKS_Property_Manager_Addin
                 string title = "Custom Properties";
 
 #if DEBUG
-                title = "***" +  title + " DEBUG BUILD***";
+                title = "***" + title + " DEBUG BUILD***";
 #endif
 
                 swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\page_edit.bmp", title);
                 taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, "");
 
-                viewModel = new PropertyTaskPaneViewModel();
-                view = new PropertyTaskPaneView();
-                view.DataContext = viewModel;
-                taskPaneHost.View = view;
-
-                swApp.ActiveModelDocChangeNotify += SwApp_ActiveModelDocChangeNotify;
-                SwApp_ActiveModelDocChangeNotify();
+                //viewModel = new PropertyTaskPaneViewModel();
+                //view = new PropertyTaskPaneView();
+                //view.DataContext = viewModel;
+                //taskPaneHost.View = view;
+                taskPaneHost.View = new PropertyTaskPaneView();
 
                 return true;
             }
@@ -169,14 +167,12 @@ namespace SOLIDWORKS_Property_Manager_Addin
         {
             try
             {
-                swApp.ActiveModelDocChangeNotify -= SwApp_ActiveModelDocChangeNotify;
+                //viewModel.SwModelDoc = null;
+                //viewModel = null;
+                //view = null;
 
+                taskPaneHost.View = null;
                 taskPaneHost = null;
-
-                viewModel.SwModelDoc = null;
-                viewModel = null;
-                view = null;
-
                 swTaskPaneView.DeleteView();
                 Marshal.ReleaseComObject(swTaskPaneView);
                 swTaskPaneView = null;
@@ -192,17 +188,6 @@ namespace SOLIDWORKS_Property_Manager_Addin
         }
 
         #endregion User Interface
-
-        #region Event Handling
-
-        private int SwApp_ActiveModelDocChangeNotify()
-        {
-            viewModel.SwModelDoc = (ModelDoc2)swApp.ActiveDoc;
-
-            return 1;
-        }
-
-        #endregion Event Handling
 
     }
 }

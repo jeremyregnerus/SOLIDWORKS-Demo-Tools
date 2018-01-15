@@ -7,8 +7,8 @@
     <ProjectGuid>{E0550CE2-B9B6-476F-9752-9230F0514D8A}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Prepare_Documents</RootNamespace>
-    <AssemblyName>Prepare Documents</AssemblyName>
+    <RootNamespace>PrepareDocuments</RootNamespace>
+    <AssemblyName>PrepareDocuments</AssemblyName>
     <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -81,7 +81,6 @@
     <Compile Include="DocumentManager\ExternalReference.cs" />
     <Compile Include="DocumentManager\ExternalReferenceInformation.cs" />
     <Compile Include="DocumentManager\DocumentReader.cs" />
-    <Compile Include="ComponentNode.cs" />
     <Compile Include="Reporting.cs" />
     <Compile Include="SolidWorksTools\SolidWorksConnector.cs" />
     <Compile Include="SolidWorksTools\SolidWorksDocumentInfo.cs" />
@@ -268,6 +267,24 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Icons\LaunchSolidWorks.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BaseObjects\BaseObjects.csproj">
+      <Project>{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}</Project>
+      <Name>BaseObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SolidWorksConnectionTools\SolidWorksConnectionTools.csproj">
+      <Project>{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}</Project>
+      <Name>SolidWorksConnectionTools</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SolidWorksUpdater\SolidWorksUpdater.csproj">
+      <Project>{06360add-4d05-447b-8a6c-132fec860eea}</Project>
+      <Name>SolidWorksUpdater</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UpdateDocumentsAddIn\UpdateDocumentsAddIn.csproj">
+      <Project>{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}</Project>
+      <Name>UpdateDocumentsAddIn</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

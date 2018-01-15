@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Prepare_Documents.DocumentManager
+namespace PrepareDocuments.DocumentManager
 {
     /// <summary>
     /// External References Information contains detailed information regarding External References

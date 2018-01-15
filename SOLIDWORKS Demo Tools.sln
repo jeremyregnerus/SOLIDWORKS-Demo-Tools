@@ -3,15 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Prepare Documents", "Prepare Documents\Prepare Documents.csproj", "{E0550CE2-B9B6-476F-9752-9230F0514D8A}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseObjects", "BaseObjects\BaseObjects.csproj", "{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SOLIDWORKS Property Manager", "SOLIDWORKS Property Manager\SOLIDWORKS Property Manager.csproj", "{966F0ACD-03DF-41D9-A900-D5321AFA4398}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SOLIDWORKS Property Manager Addin", "SOLIDWORKS Property Manager Addin\SOLIDWORKS Property Manager Addin.csproj", "{B3BF5A0C-06EB-4BA8-9F2D-266432EC3AEA}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolidWorksUpdater", "SolidWorksUpdater\SolidWorksUpdater.csproj", "{06360ADD-4D05-447B-8A6C-132FEC860EEA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolidWorksConnectionTools", "SolidWorksConnectionTools\SolidWorksConnectionTools.csproj", "{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}"
 EndProject
@@ -19,15 +13,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPDMSerialNumber", "EPDMSer
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NumberGenerator", "NumberGenerator\NumberGenerator.csproj", "{FF7AE562-538E-40A3-A8C5-1D394EC51DCD}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Utility and Base Classes", "Utility and Base Classes", "{84DC658F-F581-4EC8-BB2F-C0F226A5327F}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inactive Projects", "Inactive Projects", "{EBB72502-D321-4B51-87E4-D4C874422DB0}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Setup and Deployment", "Setup and Deployment", "{4FCCAE53-F488-4B27-B7D4-AAFD2EFAC345}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UpdateDocumentsAddIn", "UpdateDocumentsAddIn\UpdateDocumentsAddIn.csproj", "{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}"
 EndProject
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Update Documents Addin Setup", "Update Documents Addin Setup\Update Documents Addin Setup.vdproj", "{8083113C-85F9-434D-8894-62EB2AFF1FEC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GetNumber", "GetNumber\GetNumber.csproj", "{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,26 +23,14 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E0550CE2-B9B6-476F-9752-9230F0514D8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E0550CE2-B9B6-476F-9752-9230F0514D8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E0550CE2-B9B6-476F-9752-9230F0514D8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E0550CE2-B9B6-476F-9752-9230F0514D8A}.Release|Any CPU.Build.0 = Release|Any CPU
 		{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{966F0ACD-03DF-41D9-A900-D5321AFA4398}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{966F0ACD-03DF-41D9-A900-D5321AFA4398}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{966F0ACD-03DF-41D9-A900-D5321AFA4398}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{966F0ACD-03DF-41D9-A900-D5321AFA4398}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B3BF5A0C-06EB-4BA8-9F2D-266432EC3AEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B3BF5A0C-06EB-4BA8-9F2D-266432EC3AEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B3BF5A0C-06EB-4BA8-9F2D-266432EC3AEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B3BF5A0C-06EB-4BA8-9F2D-266432EC3AEA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{06360ADD-4D05-447B-8A6C-132FEC860EEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{06360ADD-4D05-447B-8A6C-132FEC860EEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{06360ADD-4D05-447B-8A6C-132FEC860EEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{06360ADD-4D05-447B-8A6C-132FEC860EEA}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -71,19 +47,12 @@ Global
 		{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8083113C-85F9-434D-8894-62EB2AFF1FEC}.Debug|Any CPU.ActiveCfg = Debug
-		{8083113C-85F9-434D-8894-62EB2AFF1FEC}.Release|Any CPU.ActiveCfg = Release
+		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{E0550CE2-B9B6-476F-9752-9230F0514D8A} = {EBB72502-D321-4B51-87E4-D4C874422DB0}
-		{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3} = {84DC658F-F581-4EC8-BB2F-C0F226A5327F}
-		{966F0ACD-03DF-41D9-A900-D5321AFA4398} = {EBB72502-D321-4B51-87E4-D4C874422DB0}
-		{06360ADD-4D05-447B-8A6C-132FEC860EEA} = {84DC658F-F581-4EC8-BB2F-C0F226A5327F}
-		{2BA4C11A-C981-499C-BD8A-C14A3FC370BE} = {84DC658F-F581-4EC8-BB2F-C0F226A5327F}
-		{FF7AE562-538E-40A3-A8C5-1D394EC51DCD} = {84DC658F-F581-4EC8-BB2F-C0F226A5327F}
-		{8083113C-85F9-434D-8894-62EB2AFF1FEC} = {4FCCAE53-F488-4B27-B7D4-AAFD2EFAC345}
 	EndGlobalSection
 EndGlobal

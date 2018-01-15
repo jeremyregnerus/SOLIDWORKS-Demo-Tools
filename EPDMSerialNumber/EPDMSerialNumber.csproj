@@ -48,12 +48,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SerialNumberGenerator.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\NumberGenerator\NumberGenerator.csproj">
-      <Project>{ff7ae562-538e-40a3-a8c5-1d394ec51dcd}</Project>
-      <Name>NumberGenerator</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

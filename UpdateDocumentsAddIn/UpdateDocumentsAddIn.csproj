@@ -41,6 +41,10 @@
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swconst.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
+    <Reference Include="SolidWorks.Interop.swdocumentmgr">
+      <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swdocumentmgr.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
     <Reference Include="SolidWorks.Interop.swpublished">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swpublished.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -69,16 +73,19 @@
     <Compile Include="Converters\IntegerToVisibilityConverter.cs" />
     <Compile Include="Converters\MultipleChoiceOptionToBooleanConverter.cs" />
     <Compile Include="Converters\StringToVisibilityConverter.cs" />
+    <Compile Include="MultipleChoiceOptionEnum.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="ReportingManager.cs" />
+    <Compile Include="Reporting.cs" />
     <Compile Include="SelectConfiguration.xaml.cs">
       <DependentUpon>SelectConfiguration.xaml</DependentUpon>
     </Compile>
+    <Compile Include="SettingsControls.cs" />
+    <Compile Include="SolidWorksDocumentTypes.cs" />
     <Compile Include="TaskPaneHost.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -89,7 +96,8 @@
     <Compile Include="UpdateDocumentsTaskPaneView.xaml.cs">
       <DependentUpon>UpdateDocumentsTaskPaneView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\MultipleChoiceOption.xaml.cs">
+    <Compile Include="UpdateDocumentsViewModel.cs" />
+    <Compile Include="MultipleChoiceOption.xaml.cs">
       <DependentUpon>MultipleChoiceOption.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -107,7 +115,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\MultipleChoiceOption.xaml">
+    <Page Include="MultipleChoiceOption.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -135,7 +143,13 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ANSI Modified - Metric.sldstd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="app.config" />
+    <Content Include="Demo.p2s">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -146,15 +160,8 @@
       <Project>{174d5a2a-a476-45d4-a69a-ebe55c0fe1b3}</Project>
       <Name>BaseObjects</Name>
     </ProjectReference>
-    <ProjectReference Include="..\SolidWorksConnectionTools\SolidWorksConnectionTools.csproj">
-      <Project>{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}</Project>
-      <Name>SolidWorksConnectionTools</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SolidWorksUpdater\SolidWorksUpdater.csproj">
-      <Project>{06360ADD-4D05-447B-8A6C-132FEC860EEA}</Project>
-      <Name>SolidWorksUpdater</Name>
-    </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>set FMWK="v4.0.30319"

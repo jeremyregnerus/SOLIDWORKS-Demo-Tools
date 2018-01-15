@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Forms;
 
-namespace Prepare_Documents.Converters
+namespace PrepareDocuments.Converters
 {
     public class CheckByValueConverter : IValueConverter
     {

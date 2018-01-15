@@ -5,11 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
-using Prepare_Documents.Base;
-using Prepare_Documents.Interfaces;
+using PrepareDocuments.Base;
+using PrepareDocuments.Interfaces;
 using System.IO;
 
-namespace Prepare_Documents.SolidWorksTools
+namespace PrepareDocuments.SolidWorksTools
 {
     public class SolidWorksUpdater : NotifyableObject
     {

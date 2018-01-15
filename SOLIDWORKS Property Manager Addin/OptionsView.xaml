@@ -39,6 +39,10 @@
             <Setter Property="IsEditable" Value="True"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
+
+        <Style TargetType="RadioButton">
+            <Setter Property="Margin" Value="3"/>
+        </Style>
     </Window.Resources>
 
     <DockPanel KeyboardNavigation.TabNavigation="Local">
@@ -74,10 +78,6 @@
                               ToolTip="Generates a new Part Number for the Number value if no value is found in the Document."
                               IsChecked="{Binding Default.GenerateNewNumber, Source={StaticResource property}}"/>
 
-                    <CheckBox Content="Try to rename Document on Number change"
-                              ToolTip="Attempts to change the Title / Rename the document. Only works if the document is a new unsaved file"
-                              IsChecked="{Binding Default.SetTitleOnGenerateNumber, Source={StaticResource property}}"/>
-
                     <CheckBox Content="Use today's date for Date Created default value"
                               ToolTip="Use today's date for the default Date Created value if no value is found in the Document"
                               IsChecked="{Binding Default.SetDateCreated, Source={StaticResource property}}"/>
@@ -89,6 +89,19 @@
                     <CheckBox Content="Disable PDM controlled Properties"
                               ToolTip="Disables or grays out PDM controlled Properties. Also disables automatic population of those Properties"
                               IsChecked="{Binding Default.DisablePDMProperties, Source={StaticResource property}}"/>
+
+                    <GroupBox Header="Rename Document on Property Change">
+                        
+                        <StackPanel>
+
+                            <RadioButton Content="Do Not Rename" IsChecked="{Binding Default.DoNotRenameDocument, Source={StaticResource property}}"/>
+                            <RadioButton Content="Use Number" IsChecked="{Binding Default.RenameDocumentToNumber, Source={StaticResource property}}"/>
+                            <RadioButton Content="Use Description" IsChecked="{Binding Default.RenameDocumentToDescripion, Source={StaticResource property}}"/>
+                            <RadioButton Content="Use Number - Description" IsChecked="{Binding Default.RenameDocumentToNumberDescription, Source={StaticResource property}}"/>
+
+                        </StackPanel>
+
+                    </GroupBox>
 
                 </StackPanel>
 

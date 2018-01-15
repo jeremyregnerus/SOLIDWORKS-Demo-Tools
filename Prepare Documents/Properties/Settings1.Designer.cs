@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Prepare_Documents.Properties {
+namespace PrepareDocuments.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
@@ -74,9 +74,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayOrigins {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayOrigins {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayOrigins"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayOrigins"]));
             }
             set {
                 this["DisplayOrigins"] = value;
@@ -86,9 +86,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowOrigins {
+        public global::PrepareDocuments.OptionChoiceEnum ShowOrigins {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowOrigins"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowOrigins"]));
             }
             set {
                 this["ShowOrigins"] = value;
@@ -98,9 +98,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayPlanes {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayPlanes {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayPlanes"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayPlanes"]));
             }
             set {
                 this["DisplayPlanes"] = value;
@@ -110,9 +110,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowPlanes {
+        public global::PrepareDocuments.OptionChoiceEnum ShowPlanes {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowPlanes"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowPlanes"]));
             }
             set {
                 this["ShowPlanes"] = value;
@@ -122,9 +122,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayAxis {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayAxis {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayAxis"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayAxis"]));
             }
             set {
                 this["DisplayAxis"] = value;
@@ -134,9 +134,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowAxis {
+        public global::PrepareDocuments.OptionChoiceEnum ShowAxis {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowAxis"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowAxis"]));
             }
             set {
                 this["ShowAxis"] = value;
@@ -146,9 +146,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayTemporaryAxis {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayTemporaryAxis {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayTemporaryAxis"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayTemporaryAxis"]));
             }
             set {
                 this["DisplayTemporaryAxis"] = value;
@@ -158,9 +158,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayCoordinateSystems {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayCoordinateSystems {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayCoordinateSystems"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayCoordinateSystems"]));
             }
             set {
                 this["DisplayCoordinateSystems"] = value;
@@ -170,9 +170,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowCoordinateSystems {
+        public global::PrepareDocuments.OptionChoiceEnum ShowCoordinateSystems {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowCoordinateSystems"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowCoordinateSystems"]));
             }
             set {
                 this["ShowCoordinateSystems"] = value;
@@ -182,9 +182,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayReferencePoints {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayReferencePoints {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayReferencePoints"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayReferencePoints"]));
             }
             set {
                 this["DisplayReferencePoints"] = value;
@@ -194,9 +194,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowReferencePoints {
+        public global::PrepareDocuments.OptionChoiceEnum ShowReferencePoints {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowReferencePoints"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowReferencePoints"]));
             }
             set {
                 this["ShowReferencePoints"] = value;
@@ -206,9 +206,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplaySketches {
+        public global::PrepareDocuments.OptionChoiceEnum DisplaySketches {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplaySketches"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplaySketches"]));
             }
             set {
                 this["DisplaySketches"] = value;
@@ -218,9 +218,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowSketches {
+        public global::PrepareDocuments.OptionChoiceEnum ShowSketches {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowSketches"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowSketches"]));
             }
             set {
                 this["ShowSketches"] = value;
@@ -230,9 +230,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplaySketchRelationships {
+        public global::PrepareDocuments.OptionChoiceEnum DisplaySketchRelationships {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplaySketchRelationships"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplaySketchRelationships"]));
             }
             set {
                 this["DisplaySketchRelationships"] = value;
@@ -242,9 +242,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayCurves {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayCurves {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayCurves"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayCurves"]));
             }
             set {
                 this["DisplayCurves"] = value;
@@ -254,9 +254,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowCurves {
+        public global::PrepareDocuments.OptionChoiceEnum ShowCurves {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowCurves"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowCurves"]));
             }
             set {
                 this["ShowCurves"] = value;
@@ -266,9 +266,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayLiveSectionPlanes {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayLiveSectionPlanes {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayLiveSectionPlanes"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayLiveSectionPlanes"]));
             }
             set {
                 this["DisplayLiveSectionPlanes"] = value;
@@ -314,9 +314,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowFeatureNames {
+        public global::PrepareDocuments.OptionChoiceEnum ShowFeatureNames {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowFeatureNames"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowFeatureNames"]));
             }
             set {
                 this["ShowFeatureNames"] = value;
@@ -326,9 +326,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowFeatureDescription {
+        public global::PrepareDocuments.OptionChoiceEnum ShowFeatureDescription {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowFeatureDescription"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowFeatureDescription"]));
             }
             set {
                 this["ShowFeatureDescription"] = value;
@@ -338,9 +338,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowComponentNames {
+        public global::PrepareDocuments.OptionChoiceEnum ShowComponentNames {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowComponentNames"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowComponentNames"]));
             }
             set {
                 this["ShowComponentNames"] = value;
@@ -350,9 +350,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowComponentDescriptions {
+        public global::PrepareDocuments.OptionChoiceEnum ShowComponentDescriptions {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowComponentDescriptions"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowComponentDescriptions"]));
             }
             set {
                 this["ShowComponentDescriptions"] = value;
@@ -362,9 +362,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowComponentConfigurationNames {
+        public global::PrepareDocuments.OptionChoiceEnum ShowComponentConfigurationNames {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowComponentConfigurationNames"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowComponentConfigurationNames"]));
             }
             set {
                 this["ShowComponentConfigurationNames"] = value;
@@ -374,9 +374,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowComponentConfigurationDescriptions {
+        public global::PrepareDocuments.OptionChoiceEnum ShowComponentConfigurationDescriptions {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowComponentConfigurationDescriptions"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowComponentConfigurationDescriptions"]));
             }
             set {
                 this["ShowComponentConfigurationDescriptions"] = value;
@@ -386,9 +386,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowDisplayStateNames {
+        public global::PrepareDocuments.OptionChoiceEnum ShowDisplayStateNames {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowDisplayStateNames"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowDisplayStateNames"]));
             }
             set {
                 this["ShowDisplayStateNames"] = value;
@@ -398,9 +398,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum AlwaysDisplayTextSameSize {
+        public global::PrepareDocuments.OptionChoiceEnum AlwaysDisplayTextSameSize {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["AlwaysDisplayTextSameSize"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["AlwaysDisplayTextSameSize"]));
             }
             set {
                 this["AlwaysDisplayTextSameSize"] = value;
@@ -410,9 +410,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum AnnotationsUseAssemblySettings {
+        public global::PrepareDocuments.OptionChoiceEnum AnnotationsUseAssemblySettings {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["AnnotationsUseAssemblySettings"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["AnnotationsUseAssemblySettings"]));
             }
             set {
                 this["AnnotationsUseAssemblySettings"] = value;
@@ -422,9 +422,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowDimensionNames {
+        public global::PrepareDocuments.OptionChoiceEnum ShowDimensionNames {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowDimensionNames"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowDimensionNames"]));
             }
             set {
                 this["ShowDimensionNames"] = value;
@@ -434,9 +434,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowFeatureDimensions {
+        public global::PrepareDocuments.OptionChoiceEnum ShowFeatureDimensions {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowFeatureDimensions"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowFeatureDimensions"]));
             }
             set {
                 this["ShowFeatureDimensions"] = value;
@@ -446,9 +446,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowDimXpertDimensions {
+        public global::PrepareDocuments.OptionChoiceEnum ShowDimXpertDimensions {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowDimXpertDimensions"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowDimXpertDimensions"]));
             }
             set {
                 this["ShowDimXpertDimensions"] = value;
@@ -458,9 +458,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayCosmeticThreads {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayCosmeticThreads {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayCosmeticThreads"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayCosmeticThreads"]));
             }
             set {
                 this["DisplayCosmeticThreads"] = value;
@@ -470,9 +470,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowCosmeticThreads {
+        public global::PrepareDocuments.OptionChoiceEnum ShowCosmeticThreads {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowCosmeticThreads"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowCosmeticThreads"]));
             }
             set {
                 this["ShowCosmeticThreads"] = value;
@@ -482,9 +482,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShadedCosmeticThreads {
+        public global::PrepareDocuments.OptionChoiceEnum ShadedCosmeticThreads {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShadedCosmeticThreads"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShadedCosmeticThreads"]));
             }
             set {
                 this["ShadedCosmeticThreads"] = value;
@@ -578,9 +578,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayLights {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayLights {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayLights"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayLights"]));
             }
             set {
                 this["DisplayLights"] = value;
@@ -590,9 +590,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayCameras {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayCameras {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayCameras"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayCameras"]));
             }
             set {
                 this["DisplayCameras"] = value;
@@ -687,9 +687,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum GroupComponentInstances {
+        public global::PrepareDocuments.OptionChoiceEnum GroupComponentInstances {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["GroupComponentInstances"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["GroupComponentInstances"]));
             }
             set {
                 this["GroupComponentInstances"] = value;
@@ -879,9 +879,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowConfigurationDescriptions {
+        public global::PrepareDocuments.OptionChoiceEnum ShowConfigurationDescriptions {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowConfigurationDescriptions"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowConfigurationDescriptions"]));
             }
             set {
                 this["ShowConfigurationDescriptions"] = value;
@@ -903,9 +903,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum DisplayRoutingPoints {
+        public global::PrepareDocuments.OptionChoiceEnum DisplayRoutingPoints {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["DisplayRoutingPoints"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["DisplayRoutingPoints"]));
             }
             set {
                 this["DisplayRoutingPoints"] = value;
@@ -915,9 +915,9 @@ namespace Prepare_Documents.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("NoChange")]
-        public global::Prepare_Documents.OptionChoiceEnum ShowRoutingPoints {
+        public global::PrepareDocuments.OptionChoiceEnum ShowRoutingPoints {
             get {
-                return ((global::Prepare_Documents.OptionChoiceEnum)(this["ShowRoutingPoints"]));
+                return ((global::PrepareDocuments.OptionChoiceEnum)(this["ShowRoutingPoints"]));
             }
             set {
                 this["ShowRoutingPoints"] = value;

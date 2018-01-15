@@ -16,7 +16,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Prepare_Documents
+namespace PrepareDocuments
 {
     /// <summary>
     /// Interaction logic for DisplayChoices.xaml

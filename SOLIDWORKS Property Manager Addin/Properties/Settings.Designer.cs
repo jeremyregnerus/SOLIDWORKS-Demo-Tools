@@ -318,18 +318,6 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool SetTitleOnGenerateNumber {
-            get {
-                return ((bool)(this["SetTitleOnGenerateNumber"]));
-            }
-            set {
-                this["SetTitleOnGenerateNumber"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("0, 0")]
         public global::System.Drawing.Point OptionsViewLocation {
             get {
@@ -397,6 +385,78 @@ namespace SOLIDWORKS_Property_Manager_Addin.Properties {
             }
             set {
                 this["DisablePDMProperties"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ChangeDocumentName {
+            get {
+                return ((bool)(this["ChangeDocumentName"]));
+            }
+            set {
+                this["ChangeDocumentName"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RenameDocumentToNumber {
+            get {
+                return ((bool)(this["RenameDocumentToNumber"]));
+            }
+            set {
+                this["RenameDocumentToNumber"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RenameDocumentToDescripion {
+            get {
+                return ((bool)(this["RenameDocumentToDescripion"]));
+            }
+            set {
+                this["RenameDocumentToDescripion"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RenameDocumentToNumberDescription {
+            get {
+                return ((bool)(this["RenameDocumentToNumberDescription"]));
+            }
+            set {
+                this["RenameDocumentToNumberDescription"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool DoNotRenameDocument {
+            get {
+                return ((bool)(this["DoNotRenameDocument"]));
+            }
+            set {
+                this["DoNotRenameDocument"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ActiveProperties {
+            get {
+                return ((bool)(this["ActiveProperties"]));
+            }
+            set {
+                this["ActiveProperties"] = value;
             }
         }
     }
