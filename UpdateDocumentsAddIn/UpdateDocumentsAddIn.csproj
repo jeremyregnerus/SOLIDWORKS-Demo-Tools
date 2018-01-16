@@ -30,6 +30,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -69,6 +72,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Converters\BooleanToVisibilityConverter.cs" />
+    <Compile Include="Converters\BooleanToVisibilityInverseConverter.cs" />
     <Compile Include="Converters\IntegerToBooleanConverter.cs" />
     <Compile Include="Converters\IntegerToVisibilityConverter.cs" />
     <Compile Include="Converters\MultipleChoiceOptionToBooleanConverter.cs" />
@@ -96,6 +100,9 @@
     <Compile Include="UpdateDocumentsTaskPaneView.xaml.cs">
       <DependentUpon>UpdateDocumentsTaskPaneView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UpdateDocumentsTaskPaneView2.xaml.cs">
+      <DependentUpon>UpdateDocumentsTaskPaneView2.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UpdateDocumentsViewModel.cs" />
     <Compile Include="MultipleChoiceOption.xaml.cs">
       <DependentUpon>MultipleChoiceOption.xaml</DependentUpon>
@@ -116,6 +123,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="MultipleChoiceOption.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UpdateDocumentsTaskPaneView2.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

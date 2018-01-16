@@ -13,7 +13,7 @@ namespace UpdateDocumentsAddIn
 {
     [Guid("CB29CAD4-8B80-43C0-A7E7-CB774B25E3B7")]
     [ComVisible(true)]
-    [SwAddin(Description = "Update SOLIDWORKS Documents", Title = "Update SOLIDWORKS Documents", LoadAtStartup = true)]
+    [SwAddin(Description = "Update SolidWorks Documents", Title = "Update SolidWorks Documents", LoadAtStartup = true)]
     public class UpdateDocuments : ISwAddin
     {
 
@@ -116,7 +116,7 @@ namespace UpdateDocumentsAddIn
             swCookie = Cookie;
             if (!swApp.SetAddinCallbackInfo2(0, this, swCookie)) return false;
 
-            UpdateDocumentsViewModel.SetDefaultFilePaths();
+            SettingsControls.SetDefaultFilePaths();
 
             return CreateTaskPane();
         }

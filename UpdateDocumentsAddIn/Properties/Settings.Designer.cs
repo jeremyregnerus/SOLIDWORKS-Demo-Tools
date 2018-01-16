@@ -313,7 +313,7 @@ namespace UpdateDocumentsAddIn.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        [global::System.Configuration.DefaultSettingValueAttribute("227")]
         public int FeatureManagerWidth {
             get {
                 return ((int)(this["FeatureManagerWidth"]));
@@ -740,6 +740,18 @@ namespace UpdateDocumentsAddIn.Properties {
             }
             set {
                 this["ShowFlatTreeView"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UseTabbedInterface {
+            get {
+                return ((bool)(this["UseTabbedInterface"]));
+            }
+            set {
+                this["UseTabbedInterface"] = value;
             }
         }
     }

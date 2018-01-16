@@ -75,7 +75,7 @@
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="FeatureManagerWidth" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">0</Value>
+      <Value Profile="(Default)">227</Value>
     </Setting>
     <Setting Name="CollapseFlyoutFeatureManagerTree" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
@@ -181,6 +181,9 @@
     </Setting>
     <Setting Name="ShowFlatTreeView" Type="UpdateDocumentsAddIn.MultipleChoiceOptionEnum" Scope="User">
       <Value Profile="(Default)">No</Value>
+    </Setting>
+    <Setting Name="UseTabbedInterface" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
     </Setting>
   </Settings>
 </SettingsFile>

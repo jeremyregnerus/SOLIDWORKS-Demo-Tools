@@ -571,21 +571,6 @@ namespace UpdateDocumentsAddIn
                     swFeatureManager.ShowDisplayStateNames = false;
                     break;
             }
-
-            //switch (Properties.Settings.Default.ShowFlatTreeView)
-            //{
-            //    case MultipleChoiceOptionEnum.Yes:
-            //        swFeatureManager.ShowFeatureDetails = true;
-            //        swFeatureManager.ViewDependencies = true;
-            //        break;
-            //    case MultipleChoiceOptionEnum.No:
-            //        swFeatureManager.ShowHierarchyOnly = true;
-            //        swFeatureManager.ViewFeatures = true;
-            //        break;
-            //    default:
-            //        break;
-            //}
-
         }
 
         private void UpdateFeatures(ModelDoc2 swModel)
@@ -622,7 +607,7 @@ namespace UpdateDocumentsAddIn
 
             swDocumentTypes_e docType = (swDocumentTypes_e)swModel.GetType();
 
-            if (docType != swDocumentTypes_e.swDocPART || docType != swDocumentTypes_e.swDocASSEMBLY) return;
+            if (docType != swDocumentTypes_e.swDocPART && docType != swDocumentTypes_e.swDocASSEMBLY) return;
 
             if (docType == swDocumentTypes_e.swDocASSEMBLY) UpdateComponents((AssemblyDoc)swModel);
 
