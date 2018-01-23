@@ -61,18 +61,6 @@ namespace UpdateDocumentsAddIn.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool UpdateSpeedPakComponents {
-            get {
-                return ((bool)(this["UpdateSpeedPakComponents"]));
-            }
-            set {
-                this["UpdateSpeedPakComponents"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("No")]
         public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayOrigins {
             get {
@@ -697,18 +685,6 @@ namespace UpdateDocumentsAddIn.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool RebuildAllConfigurations {
-            get {
-                return ((bool)(this["RebuildAllConfigurations"]));
-            }
-            set {
-                this["RebuildAllConfigurations"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool ChangeConfigurationSorting {
             get {
@@ -745,13 +721,49 @@ namespace UpdateDocumentsAddIn.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool UseTabbedInterface {
             get {
                 return ((bool)(this["UseTabbedInterface"]));
             }
             set {
                 this["UseTabbedInterface"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool AddNumberProperty {
+            get {
+                return ((bool)(this["AddNumberProperty"]));
+            }
+            set {
+                this["AddNumberProperty"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Number")]
+        public string NumberPropertyField {
+            get {
+                return ((string)(this["NumberPropertyField"]));
+            }
+            set {
+                this["NumberPropertyField"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("No")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum HideAllTypes {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["HideAllTypes"]));
+            }
+            set {
+                this["HideAllTypes"] = value;
             }
         }
     }

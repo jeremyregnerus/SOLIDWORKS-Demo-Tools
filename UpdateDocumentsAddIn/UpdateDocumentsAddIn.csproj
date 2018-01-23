@@ -97,11 +97,8 @@
       <DependentUpon>TaskPaneHost.cs</DependentUpon>
     </Compile>
     <Compile Include="UpdateDocuments.cs" />
-    <Compile Include="UpdateDocumentsTaskPaneView.xaml.cs">
-      <DependentUpon>UpdateDocumentsTaskPaneView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UpdateDocumentsTaskPaneView2.xaml.cs">
-      <DependentUpon>UpdateDocumentsTaskPaneView2.xaml</DependentUpon>
+    <Compile Include="UpdateDocumentsView.xaml.cs">
+      <DependentUpon>UpdateDocumentsView.xaml</DependentUpon>
     </Compile>
     <Compile Include="UpdateDocumentsViewModel.cs" />
     <Compile Include="MultipleChoiceOption.xaml.cs">
@@ -118,15 +115,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UpdateDocumentsTaskPaneView.xaml">
+    <Page Include="UpdateDocumentsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="MultipleChoiceOption.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UpdateDocumentsTaskPaneView2.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -170,6 +163,10 @@
     <ProjectReference Include="..\BaseObjects\BaseObjects.csproj">
       <Project>{174d5a2a-a476-45d4-a69a-ebe55c0fe1b3}</Project>
       <Name>BaseObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NumberGenerator\NumberGenerator.csproj">
+      <Project>{ff7ae562-538e-40a3-a8c5-1d394ec51dcd}</Project>
+      <Name>NumberGenerator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

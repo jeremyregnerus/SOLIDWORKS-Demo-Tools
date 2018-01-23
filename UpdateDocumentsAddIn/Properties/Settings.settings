@@ -11,9 +11,6 @@
     <Setting Name="UpdateSuppressedComponents" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
-    <Setting Name="UpdateSpeedPakComponents" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
-    </Setting>
     <Setting Name="DisplayOrigins" Type="UpdateDocumentsAddIn.MultipleChoiceOptionEnum" Scope="User">
       <Value Profile="(Default)">No</Value>
     </Setting>
@@ -170,9 +167,6 @@
     <Setting Name="SceneFile" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="RebuildAllConfigurations" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
-    </Setting>
     <Setting Name="ChangeConfigurationSorting" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
@@ -183,7 +177,16 @@
       <Value Profile="(Default)">No</Value>
     </Setting>
     <Setting Name="UseTabbedInterface" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="AddNumberProperty" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="NumberPropertyField" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Number</Value>
+    </Setting>
+    <Setting Name="HideAllTypes" Type="UpdateDocumentsAddIn.MultipleChoiceOptionEnum" Scope="User">
+      <Value Profile="(Default)">No</Value>
     </Setting>
   </Settings>
 </SettingsFile>

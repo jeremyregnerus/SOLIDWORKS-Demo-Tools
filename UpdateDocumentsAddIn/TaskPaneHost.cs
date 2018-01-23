@@ -22,14 +22,14 @@ namespace UpdateDocumentsAddIn
             InitializeComponent();
         }
 
-        public TaskPaneHost(UpdateDocumentsTaskPaneView view)
+        public TaskPaneHost(UpdateDocumentsView view)
         {
             View = view;
         }
 
-        public UpdateDocumentsTaskPaneView View
+        public UpdateDocumentsView View
         {
-            get { return (UpdateDocumentsTaskPaneView)elementHost.Child; }
+            get { return (UpdateDocumentsView)elementHost.Child; }
             set { elementHost.Child = value; }
         }
 

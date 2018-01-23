@@ -8,9 +8,9 @@ namespace UpdateDocumentsAddIn
     /// <summary>
     /// Interaction logic for UpdateDocumentsTaskPaneView.xaml
     /// </summary>
-    public partial class UpdateDocumentsTaskPaneView : UserControl
+    public partial class UpdateDocumentsView : UserControl
     {
-        public UpdateDocumentsTaskPaneView(SldWorks swApp)
+        public UpdateDocumentsView(SldWorks swApp)
         {
             DataContext = new UpdateDocumentsViewModel(swApp);
             InitializeComponent();

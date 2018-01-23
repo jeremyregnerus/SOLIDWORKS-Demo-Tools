@@ -11,9 +11,9 @@ namespace UpdateDocumentsAddIn
 {
     public static class SettingsControls
     {
-        static readonly string currentDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        static readonly string configurationFile = Path.Combine(currentDirectory, "UpdateDocumentsAddIn.dll.config");
-        static readonly string configurationFilter = "Configuration File (*.config)|*.config";
+        private static readonly string currentDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+        private static readonly string configurationFile = Path.Combine(currentDirectory, "UpdateDocumentsAddIn.dll.config");
+        private static readonly string configurationFilter = "Configuration File (*.config)|*.config";
 
 
         public static void ImportSettings()
@@ -56,7 +56,7 @@ namespace UpdateDocumentsAddIn
         {
             try
             {
-                if (MessageBox.Show("Are you sure you want to reset the default settings?","Reset Default Settings",MessageBoxButton.YesNo,MessageBoxImage.Question) == MessageBoxResult.Yes)
+                if (MessageBox.Show("Are you sure you want to reset the default settings?", "Reset Default Settings", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
                     Properties.Settings.Default.Reset();
                     SetDefaultFilePaths();
@@ -75,34 +75,30 @@ namespace UpdateDocumentsAddIn
             if (string.IsNullOrEmpty(Properties.Settings.Default.DraftingStandardFile) || !File.Exists(Properties.Settings.Default.DraftingStandardFile)) Properties.Settings.Default.DraftingStandardFile = Path.Combine(currentDirectory, "ANSI Modified - Metric.sldstd");
         }
 
-        public static string GetVersionKey(int SolidWorksVersion)
+        /// <summary>
+        /// Generates an MD5 hash based on setting unique to each document
+        /// </summary>
+        /// <param name="solidWorksVersion">SolidWorks application version</param>
+        /// <returns>MD5 Hash representing the document specific settings</returns>
+        public static string GetUpdateKey(int solidWorksVersion)
         {
             List<object> options = new List<object>();
-
-            options.Add(SolidWorksVersion);
-            options.Add(System.Reflection.Assembly.GetExecutingAssembly().GetName().Version);
+            options.Add(solidWorksVersion);
+            options.Add(Assembly.GetExecutingAssembly().GetName().Version);
 
             //Reference Geometry Settings
             options.Add(Properties.Settings.Default.DisplayOrigins);
-            options.Add(Properties.Settings.Default.ShowOrigins);
             options.Add(Properties.Settings.Default.DisplayPlanes);
-            options.Add(Properties.Settings.Default.ShowPlanes);
             options.Add(Properties.Settings.Default.DisplayAxis);
-            options.Add(Properties.Settings.Default.ShowAxis);
             options.Add(Properties.Settings.Default.DisplayTemporaryAxis);
             options.Add(Properties.Settings.Default.DisplayCoordinateSystems);
-            options.Add(Properties.Settings.Default.ShowCoordinateSystems);
             options.Add(Properties.Settings.Default.DisplayReferencePoints);
-            options.Add(Properties.Settings.Default.ShowReferencePoints);
             options.Add(Properties.Settings.Default.DisplayRoutingPoints);
-            options.Add(Properties.Settings.Default.ShowRoutingPoints);
 
             //Model Geometry Settings
             options.Add(Properties.Settings.Default.DisplaySketches);
-            options.Add(Properties.Settings.Default.ShowSketches);
             options.Add(Properties.Settings.Default.DisplaySketchRelations);
             options.Add(Properties.Settings.Default.DisplayCurves);
-            options.Add(Properties.Settings.Default.ShowCurves);
             options.Add(Properties.Settings.Default.DisplayLiveSectionPlanes);
 
             //Feature Manager Settings
@@ -130,6 +126,29 @@ namespace UpdateDocumentsAddIn
             options.Add(Properties.Settings.Default.ChangeDraftingStandard);
             options.Add(Properties.Settings.Default.DraftingStandardFile);
 
+            //Scene Settings
+            options.Add(Properties.Settings.Default.DisplayLights);
+            options.Add(Properties.Settings.Default.DisplayCameras);
+            options.Add(Properties.Settings.Default.ChangeDisplayStyle);
+            options.Add(Properties.Settings.Default.DisplayStyle);
+            options.Add(Properties.Settings.Default.PerspectiveView);
+
+            //Copnfiguration Settings
+            options.Add(Properties.Settings.Default.ChangeConfigurationSorting);
+            options.Add(Properties.Settings.Default.ConfigurationSorting);
+
+            //Reference Geometry Settings
+            options.Add(Properties.Settings.Default.ShowOrigins);
+            options.Add(Properties.Settings.Default.ShowPlanes);
+            options.Add(Properties.Settings.Default.ShowAxis);
+            options.Add(Properties.Settings.Default.ShowCoordinateSystems);
+            options.Add(Properties.Settings.Default.ShowReferencePoints);
+            options.Add(Properties.Settings.Default.ShowRoutingPoints);
+
+            //Model Geometry Settings
+            options.Add(Properties.Settings.Default.ShowSketches);
+            options.Add(Properties.Settings.Default.ShowCurves);
+
             //Appearance Settings
             options.Add(Properties.Settings.Default.RemoveAppearancesFromDocument);
             options.Add(Properties.Settings.Default.RemoveAppearancesFromAssemblyComponents);
@@ -138,21 +157,10 @@ namespace UpdateDocumentsAddIn
             options.Add(Properties.Settings.Default.RemoveAppearancesFromFaces);
 
             //Scene Settings
-            options.Add(Properties.Settings.Default.DisplayLights);
-            options.Add(Properties.Settings.Default.DisplayCameras);
-            options.Add(Properties.Settings.Default.ChangeDisplayStyle);
-            options.Add(Properties.Settings.Default.DisplayStyle);
-            options.Add(Properties.Settings.Default.PerspectiveView);
             options.Add(Properties.Settings.Default.ChangeScene);
             options.Add(Properties.Settings.Default.SceneFile);
 
-            //Copnfiguration Settings
-            options.Add(Properties.Settings.Default.ChangeConfigurationSorting);
-            options.Add(Properties.Settings.Default.ConfigurationSorting);
-
-            string optionsString = CompressOptionInformation(options);
-
-            return GetMd5(optionsString);
+            return GetMd5(CompressOptionInformation(options));
         }
 
         private static string CompressOptionInformation(List<object> options)

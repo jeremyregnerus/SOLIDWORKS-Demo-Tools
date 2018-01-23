@@ -151,10 +151,10 @@ namespace UpdateDocumentsAddIn
         {
             try
             {
-                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", "Update Documents");
+                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", string.Format("Update SolidWorks Documents - {0}", Assembly.GetExecutingAssembly().GetName().Version));
                 taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, "");
 
-                taskPaneHost.View = new UpdateDocumentsTaskPaneView(swApp);
+                taskPaneHost.View = new UpdateDocumentsView(swApp);
 
                 return true;
             }
