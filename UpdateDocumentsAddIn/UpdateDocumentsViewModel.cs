@@ -403,7 +403,7 @@ namespace UpdateDocumentsAddIn
         {
             swModel.ShowConfiguration2(configurationName);
 
-            if (swModel.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY) UpdateAssemblyComponents((AssemblyDoc)swModel, configurationName);
+            if (swModel.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY && Properties.Settings.Default.UpdateComponents) UpdateAssemblyComponents((AssemblyDoc)swModel, configurationName);
 
             UpdateFeatures(swModel);
             UpdateSceneFile(swModel);

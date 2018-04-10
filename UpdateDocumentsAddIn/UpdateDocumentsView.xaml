@@ -73,14 +73,14 @@
                 </StackPanel>
             </Button>
 
-            <Button Command="{Binding ImportSettingsCommand}">
+            <Button Command="{Binding ImportSettingsCommand}" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="Icons/Open.png" />
                     <Label Content="Import Settings"/>
                 </StackPanel>
             </Button>
 
-            <Button Command="{Binding ExportSettingsCommand}">
+            <Button Command="{Binding ExportSettingsCommand}" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="Icons/Save.png" />
                     <Label Content="Export Settings"/>

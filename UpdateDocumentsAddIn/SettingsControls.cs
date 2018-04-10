@@ -48,7 +48,7 @@ namespace UpdateDocumentsAddIn
             }
             catch (Exception)
             {
-                MessageBox.Show("Failed to Export Settings", "Export Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Failed to Export Settings" + System.Environment.NewLine + configurationFile, "Export Failed", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -78,12 +78,12 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Generates an MD5 hash based on setting unique to each document
         /// </summary>
-        /// <param name="solidWorksVersion">SolidWorks application version</param>
+        /// <param name="SolidWorksVersion">SolidWorks application version</param>
         /// <returns>MD5 Hash representing the document specific settings</returns>
-        public static string GetUpdateKey(int solidWorksVersion)
+        public static string GetUpdateKey(int SolidWorksVersion)
         {
             List<object> options = new List<object>();
-            options.Add(solidWorksVersion);
+            options.Add(SolidWorksVersion);
             options.Add(Assembly.GetExecutingAssembly().GetName().Version);
 
             //Reference Geometry Settings
@@ -125,6 +125,98 @@ namespace UpdateDocumentsAddIn
             options.Add(Properties.Settings.Default.DisplayShadedCosmeticThreads);
             options.Add(Properties.Settings.Default.ChangeDraftingStandard);
             options.Add(Properties.Settings.Default.DraftingStandardFile);
+
+            //Scene Settings
+            options.Add(Properties.Settings.Default.DisplayLights);
+            options.Add(Properties.Settings.Default.DisplayCameras);
+            options.Add(Properties.Settings.Default.ChangeDisplayStyle);
+            options.Add(Properties.Settings.Default.DisplayStyle);
+            options.Add(Properties.Settings.Default.PerspectiveView);
+
+            //Copnfiguration Settings
+            options.Add(Properties.Settings.Default.ChangeConfigurationSorting);
+            options.Add(Properties.Settings.Default.ConfigurationSorting);
+
+            //Reference Geometry Settings
+            options.Add(Properties.Settings.Default.ShowOrigins);
+            options.Add(Properties.Settings.Default.ShowPlanes);
+            options.Add(Properties.Settings.Default.ShowAxis);
+            options.Add(Properties.Settings.Default.ShowCoordinateSystems);
+            options.Add(Properties.Settings.Default.ShowReferencePoints);
+            options.Add(Properties.Settings.Default.ShowRoutingPoints);
+
+            //Model Geometry Settings
+            options.Add(Properties.Settings.Default.ShowSketches);
+            options.Add(Properties.Settings.Default.ShowCurves);
+
+            //Appearance Settings
+            options.Add(Properties.Settings.Default.RemoveAppearancesFromDocument);
+            options.Add(Properties.Settings.Default.RemoveAppearancesFromAssemblyComponents);
+            options.Add(Properties.Settings.Default.RemoveAppearancesFromFeatures);
+            options.Add(Properties.Settings.Default.RemoveAppearancesFromBodies);
+            options.Add(Properties.Settings.Default.RemoveAppearancesFromFaces);
+
+            //Scene Settings
+            options.Add(Properties.Settings.Default.ChangeScene);
+            options.Add(Properties.Settings.Default.SceneFile);
+
+            return GetMd5(CompressOptionInformation(options));
+        }
+
+        public static string GetDocumentUpdateKey(int SolidWorksVersion)
+        {
+            List<object> options = new List<object>();
+            options.Add(SolidWorksVersion);
+            options.Add(Assembly.GetExecutingAssembly().GetName().Version);
+
+            //Reference Geometry Settings
+            options.Add(Properties.Settings.Default.DisplayOrigins);
+            options.Add(Properties.Settings.Default.DisplayPlanes);
+            options.Add(Properties.Settings.Default.DisplayAxis);
+            options.Add(Properties.Settings.Default.DisplayTemporaryAxis);
+            options.Add(Properties.Settings.Default.DisplayCoordinateSystems);
+            options.Add(Properties.Settings.Default.DisplayReferencePoints);
+            options.Add(Properties.Settings.Default.DisplayRoutingPoints);
+
+            //Model Geometry Settings
+            options.Add(Properties.Settings.Default.DisplaySketches);
+            options.Add(Properties.Settings.Default.DisplaySketchRelations);
+            options.Add(Properties.Settings.Default.DisplayCurves);
+            options.Add(Properties.Settings.Default.DisplayLiveSectionPlanes);
+
+            //Feature Manager Settings
+            options.Add(Properties.Settings.Default.ChangeFeatureManagerWidth);
+            options.Add(Properties.Settings.Default.FeatureManagerWidth);
+            options.Add(Properties.Settings.Default.ShowFeatureNames);
+            options.Add(Properties.Settings.Default.ShowFeatureDescriptions);
+            options.Add(Properties.Settings.Default.GroupComponentsInAssemblyTree);
+            options.Add(Properties.Settings.Default.ShowComponentNames);
+            options.Add(Properties.Settings.Default.ShowComponentDescriptions);
+            options.Add(Properties.Settings.Default.ShowComponentConfigurationNames);
+            options.Add(Properties.Settings.Default.ShowComponentConfigurationDescriptions);
+            options.Add(Properties.Settings.Default.ShowDisplayStateNames);
+            options.Add(Properties.Settings.Default.ShowFlatTreeView);
+
+            //Annotation Settings
+            options.Add(Properties.Settings.Default.AlwaysDisplayTextSameSize);
+            options.Add(Properties.Settings.Default.AnnotationsUseAssemblySettings);
+            options.Add(Properties.Settings.Default.ShowDimensionNames);
+            options.Add(Properties.Settings.Default.ShowFeatureDimensions);
+            options.Add(Properties.Settings.Default.ShowDimXpertDimensions);
+            options.Add(Properties.Settings.Default.DisplayCosmeticThreads);
+            options.Add(Properties.Settings.Default.ShowCosmeticThreads);
+            options.Add(Properties.Settings.Default.DisplayShadedCosmeticThreads);
+            options.Add(Properties.Settings.Default.ChangeDraftingStandard);
+            options.Add(Properties.Settings.Default.DraftingStandardFile);
+
+            return GetMd5(CompressOptionInformation(options));
+        }
+
+        public static string GetConfigurationVersionKey(int SolidWorksVersion)
+        {
+            List<object> options = new List<object>();
+            options.Add(SolidWorksVersion);
+            options.Add(Assembly.GetExecutingAssembly().GetName().Version);
 
             //Scene Settings
             options.Add(Properties.Settings.Default.DisplayLights);

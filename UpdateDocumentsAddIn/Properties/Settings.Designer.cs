@@ -766,5 +766,17 @@ namespace UpdateDocumentsAddIn.Properties {
                 this["HideAllTypes"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UpdateAllConfigurations {
+            get {
+                return ((bool)(this["UpdateAllConfigurations"]));
+            }
+            set {
+                this["UpdateAllConfigurations"] = value;
+            }
+        }
     }
 }
