@@ -116,8 +116,6 @@ namespace UpdateDocumentsAddIn
             swCookie = Cookie;
             if (!swApp.SetAddinCallbackInfo2(0, this, swCookie)) return false;
 
-            SettingsControls.SetDefaultFilePaths();
-
             return CreateTaskPane();
         }
 

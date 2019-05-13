@@ -1,167 +1,85 @@
-﻿using BaseObjects;
-using BaseObjects.Interfaces;
-using SolidWorks.Interop.swconst;
-using SolidWorks.Interop.swdocumentmgr;
+﻿// <copyright file="DocumentManagerConnector.cs" company="Dassault Systemes, SOLIDWORKS">
+// Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
+// </copyright>
+
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using BaseObjects;
+using BaseObjects.Interfaces;
+using SolidWorks.Interop.swconst;
+using SolidWorks.Interop.swdocumentmgr;
 
 namespace SolidWorksConnectionTools
 {
+    /// <summary>
+    /// Provides connection to the SOLIDWORKS Document Manager API.
+    /// </summary>
     public class DocumentManagerConnector : NotifyableMessenger, IApplicationConnector
     {
+        private const string DOCMANAGERLICENSE = "DSSOLIDWORKS:swdocmgr_general-11785-02051-00064-33793-08504-34307-00007-09968-22652-49825-39292-24451-06690-53884-61442-00819-03241-32119-37790-03110-41092-23936-19728-15693-09521-23825-18749-19757-14337-26722-56410-60638-25690-25184-1087";
 
-        #region Constructors
+        private SwDMApplication4 dmApp;
+        private readonly List<string> searchPaths = new List<string>();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentManagerConnector"/> class.
+        /// </summary>
         public DocumentManagerConnector()
         {
             Load();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentManagerConnector"/> class.
+        /// </summary>
+        /// <param name="dmApp">A <see cref="SwDMApplication4"/> provided by the Document Manager API.</param>
         public DocumentManagerConnector(SwDMApplication4 dmApp)
         {
             DmApp = dmApp;
         }
 
-        #endregion
+        /// <summary>
+        /// Gets the Document Manager object.
+        /// </summary>
+        public SwDMApplication4 DmApp { get => dmApp; private set => SetValue(value, ref dmApp); }
 
-        #region Fields
+        /// <summary>
+        /// Gets a value indicating whether the Document Manager is loaded.
+        /// </summary>
+        public bool IsLoaded => dmApp != null;
 
-        SwDMApplication4 dmApp;
-        List<string> searchPaths = new List<string>();
+        /// <summary>
+        /// Gets the version of SolidWorks files this class suppports.
+        /// </summary>
+        public int Version => IsLoaded ? dmApp.GetLatestSupportedFileVersion() : 0;
 
-        const string DOCMANAGERLICENSE = "DSSOLIDWORKS:swdocmgr_general-11785-02051-00064-33793-08504-34307-00007-09968-22652-49825-39292-24451-06690-53884-61442-00819-03241-32119-37790-03110-41092-23936-19728-15693-09521-23825-18749-19757-14337-26722-56410-60638-25690-25184-1087";
-
-        public const string partExtension = ".sldprt";
-        public const string assemblyExtension = ".sldasm";
-        public const string drawingExtension = ".slddrw";
-
-        #endregion
-
-        #region Properties
-
-        public SwDMApplication4 DmApp
-        {
-            get { return dmApp; }
-            private set { SetValue(value, ref dmApp); }
-        }
-
-        public bool IsLoaded
-        {
-            get { return dmApp != null; }
-        }
-
-        public int Version
-        {
-            get { return IsLoaded ? dmApp.GetLatestSupportedFileVersion() : 0; }
-        }
-
-        #endregion
-
-        public bool Load()
-        {
-            if (IsLoaded)
-            {
-                Message = "Document Manager loaded";
-                return true;
-            }
-
-            try
-            {
-                SwDMClassFactory factory = new SwDMClassFactory();
-                if (factory == null) throw new NullReferenceException(nameof(SwDMClassFactory));
-
-                DmApp = (SwDMApplication4)factory.GetApplication(DOCMANAGERLICENSE);
-                if (dmApp == null) throw new NullReferenceException(nameof(SwDMApplication4));
-
-                Message = "Document Manager loaded";
-                return true;
-            }
-            catch (Exception)
-            {
-                Message = "Document Manager failed to load";
-                return false;
-            }
-        }
-
-        #region Document Access
-
-        public SwDMDocument21 GetDocument(string fileName)
-        {
-            SwDmDocumentOpenError result = SwDmDocumentOpenError.swDmDocumentOpenErrorNone;
-            SwDMDocument21 dmDocument = (SwDMDocument21)dmApp.GetDocument(fileName, GetDocumentType(fileName), true, out result);
-            return dmDocument;
-        }
-
-        public SwDMDocument21 GetDocumentFromComponent(SwDMComponent9 dmComponent)
-        {
-            if (dmComponent == null) return null;
-
-            if (!dmComponent.IsVirtual) return GetDocument(dmComponent.PathName);
-
-            SwDmDocumentOpenError result = SwDmDocumentOpenError.swDmDocumentOpenErrorNone;
-            SwDMDocument21 dmDocument = (SwDMDocument21)dmComponent.GetDocument2(true, GetSearchOption(), out result);
-
-            return dmDocument;
-        }
-
-        public SwDMExternalReferenceOption2 GetExternalReferenceOption(string configurationName)
-        {
-            SwDMExternalReferenceOption2 dmExtRefOpt = dmApp.GetExternalReferenceOptionObject2();
-            dmExtRefOpt.SearchOption = GetSearchOption();
-            dmExtRefOpt.NeedSuppress = true;
-            dmExtRefOpt.Configuration = configurationName;
-
-            return dmExtRefOpt;
-        }
-
-        public SwDMSearchOption GetSearchOption()
-        {
-            SwDMSearchOption dmSearchOption = dmApp.GetSearchOptionObject();
-
-            foreach (string path in searchPaths)
-            {
-                dmSearchOption.AddSearchPath(path);
-            }
-
-            return dmSearchOption;
-        }
-
-        #endregion
-
-        #region Utilities
-
-        public void AddSearchPath(string path)
-        {
-            if (!searchPaths.Contains(path)) searchPaths.Add(path);
-        }
-
-        public void AddSearchPaths(IEnumerable<string> paths)
-        {
-            foreach (string path in paths)
-            {
-                AddSearchPath(path);
-            }
-        }
-
+        /// <summary>
+        /// Gets a <see cref="SwDmDocumentType"/> <see cref="Enum"/> from a filename.
+        /// </summary>
+        /// <param name="filePath">Filepath to evaluate.</param>
+        /// <returns>A <see cref="SwDmDocumentType"/> for the filename provided.</returns>
         public static SwDmDocumentType GetDocumentType(string filePath)
         {
             switch (Path.GetExtension(filePath).ToLower())
             {
-                case partExtension:
+                case SolidWorksConnector.PartExtension:
                     return SwDmDocumentType.swDmDocumentPart;
-                case assemblyExtension:
+                case SolidWorksConnector.AssemblyExtension:
                     return SwDmDocumentType.swDmDocumentAssembly;
-                case drawingExtension:
+                case SolidWorksConnector.DrawingExtension:
                     return SwDmDocumentType.swDmDocumentDrawing;
                 default:
                     return SwDmDocumentType.swDmDocumentUnknown;
             }
         }
 
+        /// <summary>
+        /// Gets a <see cref="SwDmDocumentType"/> <see cref="Enum"/> from a SolidWorks <see cref="swDocumentTypes_e"/> <see cref="Enum"/>.
+        /// </summary>
+        /// <param name="docType">A SolidWorks <see cref="swDocumentTypes_e"/> <see cref="Enum"/>.</param>
+        /// <returns>A <see cref="SwDmDocumentType"/> <see cref="Enum"/> for the provided SolidWorks type.</returns>
         public static SwDmDocumentType GetDocumentType(swDocumentTypes_e docType)
         {
             switch (docType)
@@ -177,7 +95,117 @@ namespace SolidWorksConnectionTools
             }
         }
 
-        #endregion
+        /// <summary>
+        /// Loads the Document Manager.
+        /// </summary>
+        /// <returns>True if the Document Manager was loaded, otherwise false.</returns>
+        public bool Load()
+        {
+            if (IsLoaded)
+            {
+                Message = "Document Manager loaded";
+                return true;
+            }
 
+            try
+            {
+                SwDMClassFactory factory = new SwDMClassFactory();
+                if (factory == null)
+                {
+                    throw new NullReferenceException(nameof(SwDMClassFactory));
+                }
+
+                DmApp = (SwDMApplication4)factory.GetApplication(DOCMANAGERLICENSE);
+
+                if (dmApp == null)
+                {
+                    throw new NullReferenceException(nameof(SwDMApplication4));
+                }
+
+                Message = "Document Manager loaded";
+                return true;
+            }
+            catch (Exception)
+            {
+                Message = "Document Manager failed to load";
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Gets a SolidWorks document from a filepath.
+        /// </summary>
+        /// <param name="fileName">File path of the SolidWorks document to open.</param>
+        /// <returns>A <see cref="SwDMDocument23"/> reference to the SolidWorks file.</returns>
+        public SwDMDocument23 GetDocument(string fileName)
+        {
+            return (SwDMDocument23)dmApp.GetDocument(fileName, GetDocumentType(fileName), true, out _);
+        }
+
+        /// <summary>
+        /// Gets a SolidWorks document from a Component.
+        /// </summary>
+        /// <param name="dmComponent">Document Manager Component to get the Document object from.</param>
+        /// <returns>A <see cref="SwDMDocument23"/> reference to a SolidWorks file.</returns>
+        public SwDMDocument23 GetDocumentFromComponent(SwDMComponent10 dmComponent)
+        {
+            if (dmComponent == null)
+            {
+                return null;
+            }
+
+            if (!dmComponent.IsVirtual)
+            {
+                return GetDocument(dmComponent.PathName);
+            }
+
+            return (SwDMDocument23)dmComponent.GetDocument2(true, GetSearchOption(), out _);
+        }
+
+        /// <summary>
+        /// Gets a specification for evaluating external references.
+        /// </summary>
+        /// <param name="configurationName">The Configuration Name to get the External reference options.</param>
+        /// <returns>A specification for evaluating external references.</returns>
+        public SwDMExternalReferenceOption2 GetExternalReferenceOption(string configurationName)
+        {
+            SwDMExternalReferenceOption2 dmExtRefOpt = dmApp.GetExternalReferenceOptionObject2();
+            dmExtRefOpt.SearchOption = GetSearchOption();
+            dmExtRefOpt.NeedSuppress = true;
+            dmExtRefOpt.Configuration = configurationName;
+
+            return dmExtRefOpt;
+        }
+
+        /// <summary>
+        /// Gets search options for the Document Manager.
+        /// </summary>
+        /// <returns>A Document Manager Search Path option specification.</returns>
+        public SwDMSearchOption GetSearchOption()
+        {
+            SwDMSearchOption dmSearchOption = dmApp.GetSearchOptionObject();
+
+            foreach (string path in searchPaths)
+            {
+                dmSearchOption.AddSearchPath(path);
+            }
+
+            return dmSearchOption;
+        }
+
+        /// <summary>
+        /// Adds search paths to the list of Document Manager search paths.
+        /// </summary>
+        /// <param name="paths">A List of paths to add.</param>
+        public void AddSearchPaths(IEnumerable<string> paths)
+        {
+            foreach (string path in paths)
+            {
+                if (!searchPaths.Contains(path))
+                {
+                    searchPaths.Add(path);
+                }
+            }
+        }
     }
 }

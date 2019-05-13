@@ -100,6 +100,10 @@ namespace UpdateDocumentsAddIn
             }
         }
 
+        /// <summary>
+        /// Adds a version key based on the settings to the Model Document
+        /// </summary>
+        /// <param name="swModel">Model Document to add version key to</param>
         private void AddVersionkey(ModelDoc2 swModel)
         {
             CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[""];
@@ -129,6 +133,11 @@ namespace UpdateDocumentsAddIn
             return value == SettingsControls.GetUpdateKey(swApp.GetLatestSupportedFileVersion());
         }
 
+        /// <summary>
+        /// Removes Appearances from the Bodies and Faces of the Part Document
+        /// </summary>
+        /// <param name="swPart">Part Document to remove the appearances from</param>
+        /// <param name="configurationName">Name of the configuration to remove the appearances from</param>
         private void RemoveAppearancesFromBodiesAndFaces(PartDoc swPart, string configurationName)
         {
             if (swPart == null) return;
@@ -334,6 +343,16 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
+            switch (Properties.Settings.Default.DisplayAnnotations)
+            {
+                case MultipleChoiceOptionEnum.Yes:
+                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotations, 0, true);
+                    break;
+                case MultipleChoiceOptionEnum.No:
+                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotations, 0, false);
+                    break;
+            }
+
             switch (Properties.Settings.Default.AnnotationsUseAssemblySettings)
             {
                 case MultipleChoiceOptionEnum.Yes:
@@ -399,6 +418,11 @@ namespace UpdateDocumentsAddIn
             if (Properties.Settings.Default.ChangeDraftingStandard && File.Exists(Properties.Settings.Default.DraftingStandardFile)) swModel.Extension.LoadDraftingStandard(Properties.Settings.Default.DraftingStandardFile);
         }
 
+        /// <summary>
+        /// Update a Configuration from a Model Document
+        /// </summary>
+        /// <param name="swModel">Model Document that contains the Configuration to update</param>
+        /// <param name="configurationName">Name of the Configuration to update</param>
         private void UpdateConfiguration(ModelDoc2 swModel, string configurationName)
         {
             swModel.ShowConfiguration2(configurationName);
@@ -421,6 +445,10 @@ namespace UpdateDocumentsAddIn
             swModel.EditRebuild3();
         }
 
+        /// <summary>
+        /// Update all of the Configurations within a Model Document
+        /// </summary>
+        /// <param name="swModel">Model Document to update configuration from</param>
         private void UpdateConfigurations(ModelDoc2 swModel)
         {
             if (swModel.GetConfigurationCount() == 0) return;
@@ -677,6 +705,10 @@ namespace UpdateDocumentsAddIn
             UpdateModel(OpenDocument(fileName));
         }
 
+        /// <summary>
+        /// Update the Model specific items in a Model Document
+        /// </summary>
+        /// <param name="swModel">Model Document to update Model Items</param>
         private void UpdateModelItems(ModelDoc2 swModel)
         {
             switch (Properties.Settings.Default.HideAllTypes)
@@ -857,6 +889,11 @@ namespace UpdateDocumentsAddIn
 
         }
 
+        /// <summary>
+        /// Update a SpeedPak Configuration
+        /// </summary>
+        /// <param name="swModel">Model Document containing the SpeedPak configuration</param>
+        /// <param name="configuration">Name of the SpeedPak configuration</param>
         private void UpdateSpeedPakConfiguration(ModelDoc2 swModel, string configuration)
         {
             Configuration swConfiguration = swModel.GetConfigurationByName(configuration);
@@ -878,7 +915,7 @@ namespace UpdateDocumentsAddIn
         {
             if (swTreeItem == null) return;
 
-            string featureType = swTreeItem.Text;
+            string featureName = swTreeItem.Text;
 
             switch ((swTreeControlItemType_e)swTreeItem.ObjectType)
             {

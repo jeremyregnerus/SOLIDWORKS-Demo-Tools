@@ -147,13 +147,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="ANSI Modified - Metric.sldstd">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <None Include="app.config" />
-    <Content Include="Demo.p2s">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

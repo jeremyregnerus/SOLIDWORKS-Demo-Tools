@@ -778,5 +778,17 @@ namespace UpdateDocumentsAddIn.Properties {
                 this["UpdateAllConfigurations"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Yes")]
+        public global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum DisplayAnnotations {
+            get {
+                return ((global::UpdateDocumentsAddIn.MultipleChoiceOptionEnum)(this["DisplayAnnotations"]));
+            }
+            set {
+                this["DisplayAnnotations"] = value;
+            }
+        }
     }
 }

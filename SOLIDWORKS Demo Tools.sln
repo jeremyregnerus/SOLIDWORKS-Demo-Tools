@@ -1,23 +1,25 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28803.156
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseObjects", "BaseObjects\BaseObjects.csproj", "{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BaseObjects", "BaseObjects\BaseObjects.csproj", "{174D5A2A-A476-45D4-A69A-EBE55C0FE1B3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SOLIDWORKS Property Manager Addin", "SOLIDWORKS Property Manager Addin\SOLIDWORKS Property Manager Addin.csproj", "{B3BF5A0C-06EB-4BA8-9F2D-266432EC3AEA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolidWorksConnectionTools", "SolidWorksConnectionTools\SolidWorksConnectionTools.csproj", "{2BA4C11A-C981-499C-BD8A-C14A3FC370BE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPDMSerialNumber", "EPDMSerialNumber\EPDMSerialNumber.csproj", "{3605770B-037A-4788-B945-06B95FE7D7A2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EPDMSerialNumber", "EPDMSerialNumber\EPDMSerialNumber.csproj", "{3605770B-037A-4788-B945-06B95FE7D7A2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NumberGenerator", "NumberGenerator\NumberGenerator.csproj", "{FF7AE562-538E-40A3-A8C5-1D394EC51DCD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NumberGenerator", "NumberGenerator\NumberGenerator.csproj", "{FF7AE562-538E-40A3-A8C5-1D394EC51DCD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UpdateDocumentsAddIn", "UpdateDocumentsAddIn\UpdateDocumentsAddIn.csproj", "{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GetNumber", "GetNumber\GetNumber.csproj", "{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}"
-EndProject
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "UpdateDocumentsSetup", "UpdateDocumentsSetup\UpdateDocumentsSetup.vdproj", "{1E161452-1F12-4FE5-B77D-1AE8D3C9AF81}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{B22B3536-1664-41D9-88A0-17CB81EB0649}"
+	ProjectSection(SolutionItems) = preProject
+		stylecop.json = stylecop.json
+		SWDemoTools.ruleset = SWDemoTools.ruleset
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -49,14 +51,11 @@ Global
 		{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4DF4FCC4-F4FD-42AF-B2D6-AAB3958C6FDF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E1F794C5-388E-4FF7-82B5-5A1BC5D47CDF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{1E161452-1F12-4FE5-B77D-1AE8D3C9AF81}.Debug|Any CPU.ActiveCfg = Debug
-		{1E161452-1F12-4FE5-B77D-1AE8D3C9AF81}.Release|Any CPU.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E3985418-009C-4549-BC7A-F661310780A3}
 	EndGlobalSection
 EndGlobal

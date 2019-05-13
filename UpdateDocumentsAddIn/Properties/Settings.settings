@@ -191,5 +191,8 @@
     <Setting Name="UpdateAllConfigurations" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="DisplayAnnotations" Type="UpdateDocumentsAddIn.MultipleChoiceOptionEnum" Scope="User">
+      <Value Profile="(Default)">Yes</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

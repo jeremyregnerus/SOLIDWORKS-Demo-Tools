@@ -59,7 +59,6 @@ namespace UpdateDocumentsAddIn
                 if (MessageBox.Show("Are you sure you want to reset the default settings?", "Reset Default Settings", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
                     Properties.Settings.Default.Reset();
-                    SetDefaultFilePaths();
                     Properties.Settings.Default.Save();
                 }
             }
@@ -67,12 +66,6 @@ namespace UpdateDocumentsAddIn
             {
                 MessageBox.Show("Failed to restore default settings", "Reset Failed", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-        }
-
-        public static void SetDefaultFilePaths()
-        {
-            if (string.IsNullOrEmpty(Properties.Settings.Default.SceneFile) || !File.Exists(Properties.Settings.Default.SceneFile)) Properties.Settings.Default.SceneFile = Path.Combine(currentDirectory, "Demo.p2s");
-            if (string.IsNullOrEmpty(Properties.Settings.Default.DraftingStandardFile) || !File.Exists(Properties.Settings.Default.DraftingStandardFile)) Properties.Settings.Default.DraftingStandardFile = Path.Combine(currentDirectory, "ANSI Modified - Metric.sldstd");
         }
 
         /// <summary>
@@ -115,6 +108,7 @@ namespace UpdateDocumentsAddIn
             options.Add(Properties.Settings.Default.ShowFlatTreeView);
 
             //Annotation Settings
+            options.Add(Properties.Settings.Default.DisplayAnnotations);
             options.Add(Properties.Settings.Default.AlwaysDisplayTextSameSize);
             options.Add(Properties.Settings.Default.AnnotationsUseAssemblySettings);
             options.Add(Properties.Settings.Default.ShowDimensionNames);
@@ -198,6 +192,7 @@ namespace UpdateDocumentsAddIn
             options.Add(Properties.Settings.Default.ShowFlatTreeView);
 
             //Annotation Settings
+            options.Add(Properties.Settings.Default.DisplayAnnotations);
             options.Add(Properties.Settings.Default.AlwaysDisplayTextSameSize);
             options.Add(Properties.Settings.Default.AnnotationsUseAssemblySettings);
             options.Add(Properties.Settings.Default.ShowDimensionNames);
