@@ -4,32 +4,130 @@
 
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.IO;
 using System.Runtime.Serialization;
 using System.Windows;
-using System.Windows.Documents;
 using JSR.BaseClassLibrary;
 using JSR.Serialization;
-using SolidWorks.Interop.swconst;
 
 namespace PropertyManager
 {
     /// <summary>
     /// Defines the options the property manager uses.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.OrderingRules", "SA1201:Elements should appear in the correct order", Justification = "Fields stored with Properties for simplicity.")]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Replacing Lists for this project.")]
     [DataContract]
     public class Settings : BaseClass, ISettings
     {
+        [DataMember]
+        private bool propertyEditingEnabled = true;
+
+        [DataMember]
+        private string defaultUser;
+
+        [DataMember]
+        private List<string> userList = new List<string>();
+
+        [DataMember]
+        private string defaultMaterial;
+
+        [DataMember]
+        private List<string> materialList = new List<string>();
+
+        [DataMember]
+        private string defaultProcess;
+
+        [DataMember]
+        private List<string> processList = new List<string>();
+
+        [DataMember]
+        private string defaultFinish;
+
+        [DataMember]
+        private List<string> finishList = new List<string>();
+
+        [DataMember]
+        private string defaultVendor;
+
+        [DataMember]
+        private List<string> vendorList = new List<string>();
+
+        [DataMember]
+        private string defaultStatus;
+
+        [DataMember]
+        private List<string> statusList = new List<string>();
+
+        [DataMember]
+        private string defaultCustomer;
+
+        [DataMember]
+        private List<string> customerList = new List<string>();
+
+        [DataMember]
+        private bool editLists = true;
+
+        [DataMember]
+        private bool linkMaterial = true;
+
+        [DataMember]
+        private bool linkWeight = true;
+
+        [DataMember]
+        private bool linkCost = true;
+
+        [DataMember]
+        private bool getNumberFromReference = true;
+
+        [DataMember]
+        private bool getDescriptionFromReference = true;
+
+        [DataMember]
+        private bool getStatusFromReference = true;
+
+        [DataMember]
+        private bool getCustomerFromReference = true;
+
+        [DataMember]
+        private bool getProjectFromReference = true;
+
+        [DataMember]
+        private bool getRevisionFromReference = true;
+
+        [DataMember]
+        private bool useConfigurationSpecificProperties = false;
+
+        [DataMember]
+        private bool switchConfigurationsAutomatically = false;
+
+        [DataMember]
+        private bool deleteNumberOnNewConfiguration = true;
+
+        [DataMember]
+        private bool generateNumber = true;
+
+        [DataMember]
+        private bool setDateCreated = true;
+
+        [DataMember]
+        private bool changeDocumentName = true;
+
+        [DataMember]
+        private bool renameDocumentToNumber = true;
+
+        [DataMember]
+        private bool renameDocumentToDescription = false;
+
+        [DataMember]
+        private bool renameDocumentToNumberDescription = false;
+
+        [DataMember]
+        private bool enablePDMProperties = true;
+
         /// <summary>
         /// Gets the filepath for the settings file.
         /// </summary>
         public static string SettingsFilePath { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SOLIDWORKS Demo Tools", "property manager settings.xml");
-
-        [DataMember]
-        private bool propertyEditingEnabled = true;
 
         /// <inheritdoc/>
         public bool PropertyEditingEnabled
@@ -39,9 +137,6 @@ namespace PropertyManager
             set => SetValue(value, ref propertyEditingEnabled);
         }
 
-        [DataMember]
-        private string defaultUser;
-
         /// <inheritdoc/>
         public string DefaultUser
         {
@@ -49,9 +144,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultUser);
         }
-
-        [DataMember]
-        private List<string> userList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> UserList
@@ -61,9 +153,6 @@ namespace PropertyManager
             set => SetValue(value, ref userList);
         }
 
-        [DataMember]
-        private string defaultMaterial;
-
         /// <inheritdoc/>
         public string DefaultMaterial
         {
@@ -71,9 +160,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultMaterial);
         }
-
-        [DataMember]
-        private List<string> materialList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> MaterialList
@@ -83,9 +169,6 @@ namespace PropertyManager
             set => SetValue(value, ref materialList);
         }
 
-        [DataMember]
-        private string defaultProcess;
-
         /// <inheritdoc/>
         public string DefaultProcess
         {
@@ -93,9 +176,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultProcess);
         }
-
-        [DataMember]
-        private List<string> processList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> ProcessList
@@ -105,9 +185,6 @@ namespace PropertyManager
             set => SetValue(value, ref processList);
         }
 
-        [DataMember]
-        private string defaultFinish;
-
         /// <inheritdoc/>
         public string DefaultFinish
         {
@@ -115,9 +192,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultFinish);
         }
-
-        [DataMember]
-        private List<string> finishList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> FinishList
@@ -127,9 +201,6 @@ namespace PropertyManager
             set => SetValue(value, ref finishList);
         }
 
-        [DataMember]
-        private string defaultVendor;
-
         /// <inheritdoc/>
         public string DefaultVendor
         {
@@ -137,9 +208,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultVendor);
         }
-
-        [DataMember]
-        private List<string> vendorList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> VendorList
@@ -149,9 +217,6 @@ namespace PropertyManager
             set => SetValue(value, ref vendorList);
         }
 
-        [DataMember]
-        private string defaultStatus;
-
         /// <inheritdoc/>
         public string DefaultStatus
         {
@@ -159,9 +224,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultStatus);
         }
-
-        [DataMember]
-        private List<string> statusList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> StatusList
@@ -171,9 +233,6 @@ namespace PropertyManager
             set => SetValue(value, ref statusList);
         }
 
-        [DataMember]
-        private string defaultCustomer;
-
         /// <inheritdoc/>
         public string DefaultCustomer
         {
@@ -181,9 +240,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref defaultCustomer);
         }
-
-        [DataMember]
-        private List<string> customerList = new List<string>();
 
         /// <inheritdoc/>
         public List<string> CustomerList
@@ -193,9 +249,6 @@ namespace PropertyManager
             set => SetValue(value, ref customerList);
         }
 
-        [DataMember]
-        private bool editLists = true;
-
         /// <inheritdoc/>
         public bool EditLists
         {
@@ -203,9 +256,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref editLists);
         }
-
-        [DataMember]
-        private bool linkMaterial = true;
 
         /// <inheritdoc/>
         public bool LinkMaterial
@@ -215,9 +265,6 @@ namespace PropertyManager
             set => SetValue(value, ref linkMaterial);
         }
 
-        [DataMember]
-        private bool linkWeight = true;
-
         /// <inheritdoc/>
         public bool LinkWeight
         {
@@ -225,9 +272,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref linkWeight);
         }
-
-        [DataMember]
-        private bool linkCost = true;
 
         /// <inheritdoc/>
         public bool LinkCost
@@ -237,9 +281,6 @@ namespace PropertyManager
             set => SetValue(value, ref linkCost);
         }
 
-        [DataMember]
-        private bool getNumberFromReference = true;
-
         /// <inheritdoc/>
         public bool GetNumberFromReference
         {
@@ -247,9 +288,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref getNumberFromReference);
         }
-
-        [DataMember]
-        private bool getDescriptionFromReference = true;
 
         /// <inheritdoc/>
         public bool GetDescriptionFromReference
@@ -259,9 +297,6 @@ namespace PropertyManager
             set => SetValue(value, ref getDescriptionFromReference);
         }
 
-        [DataMember]
-        private bool getStatusFromReference = true;
-
         /// <inheritdoc/>
         public bool GetStatusFromReference
         {
@@ -269,9 +304,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref getStatusFromReference);
         }
-
-        [DataMember]
-        private bool getCustomerFromReference = true;
 
         /// <inheritdoc/>
         public bool GetCustomerFromReference
@@ -281,9 +313,6 @@ namespace PropertyManager
             set => SetValue(value, ref getCustomerFromReference);
         }
 
-        [DataMember]
-        private bool getProjectFromReference = true;
-
         /// <inheritdoc/>
         public bool GetProjectFromReference
         {
@@ -291,9 +320,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref getProjectFromReference);
         }
-
-        [DataMember]
-        private bool getRevisionFromReference = true;
 
         /// <inheritdoc/>
         public bool GetRevisionFromReference
@@ -303,9 +329,6 @@ namespace PropertyManager
             set => SetValue(value, ref getRevisionFromReference);
         }
 
-        [DataMember]
-        private bool useConfigurationSpecificProperties = false;
-
         /// <inheritdoc/>
         public bool UseConfigurationSpecificProperties
         {
@@ -313,9 +336,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref useConfigurationSpecificProperties);
         }
-
-        [DataMember]
-        private bool switchConfigurationsAutomatically = false;
 
         /// <inheritdoc/>
         public bool SwitchConfigurationsAutomatically
@@ -325,9 +345,6 @@ namespace PropertyManager
             set => SetValue(value, ref switchConfigurationsAutomatically);
         }
 
-        [DataMember]
-        private bool deleteNumberOnNewConfiguration = true;
-
         /// <inheritdoc/>
         public bool DeleteNumberOnNewConfiguration
         {
@@ -335,9 +352,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref deleteNumberOnNewConfiguration);
         }
-
-        [DataMember]
-        private bool generateNumber = true;
 
         /// <inheritdoc/>
         public bool GenerateNumber
@@ -347,9 +361,6 @@ namespace PropertyManager
             set => SetValue(value, ref generateNumber);
         }
 
-        [DataMember]
-        private bool setDateCreated = true;
-
         /// <inheritdoc/>
         public bool SetDateCreated
         {
@@ -357,9 +368,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref setDateCreated);
         }
-
-        [DataMember]
-        private bool changeDocumentName = true;
 
         /// <inheritdoc/>
         public bool ChangeDocumentName
@@ -369,9 +377,6 @@ namespace PropertyManager
             set => SetValue(value, ref changeDocumentName);
         }
 
-        [DataMember]
-        private bool renameDocumentToNumber = true;
-
         /// <inheritdoc/>
         public bool RenameDocumentToNumber
         {
@@ -379,9 +384,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref renameDocumentToNumber);
         }
-
-        [DataMember]
-        private bool renameDocumentToDescription = false;
 
         /// <inheritdoc/>
         public bool RenameDocumentToDescription
@@ -391,9 +393,6 @@ namespace PropertyManager
             set => SetValue(value, ref renameDocumentToDescription);
         }
 
-        [DataMember]
-        private bool renameDocumentToNumberDescription = false;
-
         /// <inheritdoc/>
         public bool RenameDocumentToNumberDescription
         {
@@ -401,9 +400,6 @@ namespace PropertyManager
 
             set => SetValue(value, ref renameDocumentToNumberDescription);
         }
-
-        [DataMember]
-        private bool enablePDMProperties = true;
 
         /// <inheritdoc/>
         public bool EnablePDMProperites
@@ -416,11 +412,9 @@ namespace PropertyManager
         /// <summary>
         /// Loads the settings from the roaming appdata folder.
         /// </summary>
-        /// <returns>The settings for this session.</returns>
+        /// <returns>The saved settings.</returns>
         public static Settings Load()
         {
-            Settings settings = new Settings();
-
             try
             {
                 if (File.Exists(SettingsFilePath))
@@ -430,13 +424,13 @@ namespace PropertyManager
                 }
                 else
                 {
-                    return settings;
+                    return new Settings();
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                return settings;
+                return new Settings();
             }
         }
 

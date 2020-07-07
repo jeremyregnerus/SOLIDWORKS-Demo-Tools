@@ -112,6 +112,7 @@
                             <CheckBox Content="Update Suppressed and Unloaded files" IsChecked="{Binding UpdateSuppressedComponents, Mode=TwoWay}"/>
 
                         </StackPanel>
+                        
                     </GroupBox>
 
                 </StackPanel>

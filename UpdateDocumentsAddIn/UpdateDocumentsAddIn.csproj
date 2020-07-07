@@ -31,6 +31,8 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Release\UpdateDocumentsAddIn.xml</DocumentationFile>
+    <CodeAnalysisRuleSet>..\JSRRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <PropertyGroup>
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
@@ -41,6 +43,9 @@
     </Reference>
     <Reference Include="JSR.NumberGenerator">
       <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="JSR.Serialization">
+      <HintPath>..\..\JSRCore\JSR.Serialization\bin\Release\netstandard2.0\JSR.Serialization.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -66,6 +71,7 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xaml" />
     <Reference Include="System.Xml.Linq" />
@@ -94,6 +100,7 @@
     <Compile Include="SelectConfiguration.xaml.cs">
       <DependentUpon>SelectConfiguration.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Settings.cs" />
     <Compile Include="SettingsControls.cs" />
     <Compile Include="SolidWorksDocumentTypes.cs" />
     <Compile Include="TaskPaneHost.cs">

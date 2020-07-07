@@ -23,6 +23,8 @@ namespace UpdateDocumentsAddIn
 
         private static readonly List<string> ExcludedFeatureTypes = new List<string>() { "HistoryFolder", "FavoriteFolder", "SensorFolder", "DocsFolder", "DetailCabinet", "CommentsFolder", "EqnFolder", "Reference", "MateGroup", "MateUpdatePoint", "SolidBodyFolder", "SurfaceBodyFolder", "MaterialFolder", "EnvFolder", "InContextFeatHolder" };
 
+        private Settings settings = new Settings();
+
         private List<string> processedDocuments = new List<string>();
         private List<string> openDocuments = new List<string>();
 
@@ -35,6 +37,7 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         public UpdateDocumentsViewModel()
         {
+            settings = Settings.Load();
         }
 
         /// <summary>
@@ -42,7 +45,7 @@ namespace UpdateDocumentsAddIn
         /// This is the required runtime Constructor for this class.
         /// </summary>
         /// <param name="swApp">SolidWorks Application instance.</param>
-        public UpdateDocumentsViewModel(SldWorks swApp)
+        public UpdateDocumentsViewModel(SldWorks swApp) : base()
         {
             this.swApp = swApp;
         }
@@ -157,6 +160,9 @@ namespace UpdateDocumentsAddIn
             }
 
             ActivateDocument(pathName);
+
+            // TODO: This needs to be added as an option.
+            swModel.FeatureManager.EditFreeze2((int)swMoveFreezeBarTo_e.swMoveFreezeBarToTop, string.Empty, true, true);
 
             UpdateModelItems(swModel);
 
