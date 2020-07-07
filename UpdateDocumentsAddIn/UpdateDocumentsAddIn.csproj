@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>UpdateDocumentsAddIn</RootNamespace>
     <AssemblyName>UpdateDocumentsAddIn</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
   </PropertyGroup>
@@ -21,6 +21,8 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>..\JSRRules.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Debug\UpdateDocumentsAddIn.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -34,6 +36,12 @@
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="JSR.BaseClassLibrary">
+      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="JSR.NumberGenerator">
+      <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="SolidWorks.Interop.sldworks">
@@ -71,6 +79,9 @@
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Converters\BooleanToVisibilityConverter.cs" />
+    <Compile Include="Converters\IntegerToBooleanConverter.cs" />
+    <Compile Include="Converters\IntegerToVisibilityConverter.cs" />
     <Compile Include="Converters\MultipleChoiceOptionToBooleanConverter.cs" />
     <Compile Include="MultipleChoiceOptionEnum.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -142,21 +153,14 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <AdditionalFiles Include="..\stylecop.json">
+      <Link>stylecop.json</Link>
+    </AdditionalFiles>
     <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\BaseObjects\BaseObjects.csproj">
-      <Project>{174d5a2a-a476-45d4-a69a-ebe55c0fe1b3}</Project>
-      <Name>BaseObjects</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\NumberGenerator\NumberGenerator.csproj">
-      <Project>{ff7ae562-538e-40a3-a8c5-1d394ec51dcd}</Project>
-      <Name>NumberGenerator</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.FxCopAnalyzers">

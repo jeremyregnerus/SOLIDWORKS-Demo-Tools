@@ -14,10 +14,7 @@
         <properties:Settings x:Key="properties"/>
 
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-        <converters:BooleanToVisibilityInverseConverter x:Key="BooleanToVisibilityInverseConverter"/>
         <converters:IntegerToBooleanConverter x:Key="IntegerToBooleanConverter"/>
-        <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
-        <converters:IntegerToVisibilityConverter x:Key="IntegerToVisibilityConverter"/>
 
         <Style TargetType="Button">
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -73,14 +70,14 @@
                 </StackPanel>
             </Button>
 
-            <Button Command="{Binding ImportSettingsCommand}" Visibility="Collapsed">
+            <Button Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="Icons/Open.png" />
                     <Label Content="Import Settings"/>
                 </StackPanel>
             </Button>
 
-            <Button Command="{Binding ExportSettingsCommand}" Visibility="Collapsed">
+            <Button Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="Icons/Save.png" />
                     <Label Content="Export Settings"/>
@@ -186,7 +183,7 @@
 
                     <GroupBox Header="Sketch Relationships">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplaySketchRelationships, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplaySketchRelations, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
@@ -260,7 +257,7 @@
 
                     <GroupBox Header="Group Components in Assembly Tree">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding GroupComponentsInFeatureManager, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding GroupComponentsInAssemblyTree, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 

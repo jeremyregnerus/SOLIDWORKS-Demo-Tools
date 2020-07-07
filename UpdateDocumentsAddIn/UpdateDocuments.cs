@@ -1,35 +1,39 @@
-﻿using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
-using SolidWorks.Interop.swpublished;
-using SolidWorksTools;
+﻿// <copyright file="UpdateDocuments.cs" company="Dassault Systemes, SOLIDWORKS">
+// Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
+// </copyright>
+
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
+using SolidWorks.Interop.swpublished;
+using SolidWorksTools;
 
 namespace UpdateDocumentsAddIn
 {
+    /// <summary>
+    /// Update Documents Addin. This class is what SolidWorks connects to.
+    /// </summary>
     [Guid("CB29CAD4-8B80-43C0-A7E7-CB774B25E3B7")]
     [ComVisible(true)]
     [SwAddin(Description = "Update SolidWorks Documents", Title = "Update SolidWorks Documents", LoadAtStartup = true)]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "All arguments are provided by SolidWorks.")]
     public class UpdateDocuments : ISwAddin
     {
+        private SldWorks swApp;
+        private int swCookie;
 
-        #region Fields
+        private TaskPaneHost taskPaneHost;
+        private TaskpaneView swTaskPaneView;
 
-        SldWorks swApp;
-
-        int swCookie;
-
-        TaskpaneView swTaskPaneView;
-        TaskPaneHost taskPaneHost;
-
-        #endregion Fields
-
-        #region ComRegistration
-
+        /// <summary>
+        /// Registers this addin with SolidWorks and COM.
+        /// </summary>
+        /// <param name="t">The type of object being registered.</param>
         [ComRegisterFunction]
         public static void ComRegister(Type t)
         {
@@ -37,13 +41,12 @@ namespace UpdateDocumentsAddIn
 
             foreach (System.Attribute attr in t.GetCustomAttributes(true))
             {
-                if (attr is SwAddinAttribute)
+                if (attr is SwAddinAttribute a)
                 {
-                    swAddinAttr = (SwAddinAttribute)attr;
+                    swAddinAttr = a;
                     break;
                 }
             }
-
 
             try
             {
@@ -74,6 +77,10 @@ namespace UpdateDocumentsAddIn
             }
         }
 
+        /// <summary>
+        /// Unregisters this addin with SolidWorks and COM.
+        /// </summary>
+        /// <param name="t">The type to unregister.</param>
         [ComUnregisterFunction]
         public static void ComUnregister(Type t)
         {
@@ -100,57 +107,52 @@ namespace UpdateDocumentsAddIn
             }
         }
 
-        #endregion ComRegistration
-
-        #region SolidWorks Connectors
-
         /// <summary>
-        /// This connects the Addin to SolidWorks
+        /// This connects the Addin to SolidWorks.
         /// </summary>
-        /// <param name="ThisSW">SolidWorks Object for the addin to use</param>
-        /// <param name="Cookie">Unique Integer assinged to the addin by SolidWorks for Callback info</param>
-        /// <returns>True if connected to SolidWorks, False otherwise</returns>
+        /// <param name="ThisSW">SolidWorks Object for the addin to use.</param>
+        /// <param name="Cookie">Unique Integer assinged to the addin by SolidWorks for Callback info.</param>
+        /// <returns>True if connected to SolidWorks, False otherwise.</returns>
         public bool ConnectToSW(object ThisSW, int Cookie)
         {
             swApp = (SldWorks)ThisSW;
             swCookie = Cookie;
-            if (!swApp.SetAddinCallbackInfo2(0, this, swCookie)) return false;
+
+            if (!swApp.SetAddinCallbackInfo2(0, this, swCookie))
+            {
+                return false;
+            }
 
             return CreateTaskPane();
         }
 
         /// <summary>
         /// Disconnects this addin from SolidWorks
-        /// Required for when the user wishes to disable the addin
+        /// Required for when the user wishes to disable the addin.
         /// </summary>
-        /// <returns>True if disconnected, false otherwise</returns>
+        /// <returns>True if disconnected, false otherwise.</returns>
         public bool DisconnectFromSW()
         {
-            bool allPassed = RemoveTaskPane();
+            bool taskPaneRemoved = RemoveTaskPane();
 
             Properties.Settings.Default.Save();
 
             swApp = null;
-
             GC.Collect();
 
-            return allPassed;
+            return taskPaneRemoved;
         }
 
-        #endregion SolidWorks Connectors
-
-        #region User Interface
-
         /// <summary>
-        /// Creates a TaskPane to host the addin in SolidWorks
+        /// Creates a TaskPane to host the addin in SolidWorks.
         /// </summary>
-        /// <returns>True if the Task Pane is created</returns>
+        /// <returns>True if the Task Pane is created.</returns>
         private bool CreateTaskPane()
         {
             try
             {
-                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", string.Format("Update SolidWorks Documents - {0}", Assembly.GetExecutingAssembly().GetName().Version));
-                taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, "");
+                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", $"Update SolidWorks Documents - {Assembly.GetExecutingAssembly().GetName().Version}");
+                taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, string.Empty);
 
                 taskPaneHost.View = new UpdateDocumentsView(swApp);
 
@@ -165,13 +167,14 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Removes this addins host Task Pane from SolidWorks
+        /// Removes this addins host Task Pane from SolidWorks.
         /// </summary>
-        /// <returns>True if the Task Pane was removed</returns>
+        /// <returns>True if the Task Pane was removed.</returns>
         private bool RemoveTaskPane()
         {
             try
             {
+                taskPaneHost.View = null;
                 taskPaneHost = null;
 
                 swTaskPaneView.DeleteView();
@@ -187,8 +190,5 @@ namespace UpdateDocumentsAddIn
                 return false;
             }
         }
-
-        #endregion User Interface
-
     }
 }

@@ -52,6 +52,7 @@ namespace PropertyManager
                 if (attribute is SwAddinAttribute a)
                 {
                     swAttr = a;
+                    break;
                 }
             }
 

@@ -1,41 +1,43 @@
-﻿using System;
+﻿// <copyright file="SelectConfiguration.xaml.cs" company="Dassault Systemes, SOLIDWORKS">
+// Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
+// </copyright>
+
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Windows;
 
 namespace UpdateDocumentsAddIn
 {
     /// <summary>
-    /// Interaction logic for SelectConfigurationView.xaml
+    /// Interaction logic for SelectConfigurationView.xaml.
     /// </summary>
     public partial class SelectConfiguration : Window, INotifyPropertyChanged
     {
+        private string documentName;
+        private string selectedConfiguration;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SelectConfiguration"/> class.
+        /// </summary>
+        /// <param name="documentName">Name of the document to select the configuration from.</param>
+        /// <param name="configurationNames">A list of available configurations.</param>
         public SelectConfiguration(string documentName, IEnumerable<string> configurationNames)
         {
             DocumentName = documentName;
-            ConfigurationNames = new ObservableCollection<string>(configurationNames);
+            ConfigurationNames = new List<string>(configurationNames);
             InitializeComponent();
         }
 
-        #region Properties
+        /// <inheritdoc/>
+        public event PropertyChangedEventHandler PropertyChanged;
 
-        string documentName;
-
+        /// <summary>
+        /// Gets or sets the Document's name.
+        /// </summary>
         public string DocumentName
         {
-            get { return documentName; }
+            get => documentName;
+
             set
             {
                 documentName = value;
@@ -43,23 +45,24 @@ namespace UpdateDocumentsAddIn
             }
         }
 
-        public ObservableCollection<string> ConfigurationNames { get; }
+        /// <summary>
+        /// Gets a list of configuration names to choose from.
+        /// </summary>
+        public List<string> ConfigurationNames { get; }
 
-        string selectedConfiguration;
-
+        /// <summary>
+        /// Gets or sets the selected configuration name.
+        /// </summary>
         public string SelectedConfiguration
         {
-            get { return selectedConfiguration; }
+            get => selectedConfiguration;
+
             set
             {
                 selectedConfiguration = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedConfiguration)));
             }
         }
-
-        #endregion
-
-        #region User Interface
 
         private void AcceptChanges(object sender, RoutedEventArgs e)
         {
@@ -72,14 +75,5 @@ namespace UpdateDocumentsAddIn
             DialogResult = false;
             Close();
         }
-
-        #endregion
-
-        #region Change Notification
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        #endregion
-
     }
 }

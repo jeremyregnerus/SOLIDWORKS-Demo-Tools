@@ -1,4 +1,7 @@
-﻿using Microsoft.Win32;
+﻿// <copyright file="SettingsControls.cs" company="Dassault Systemes, SOLIDWORKS">
+// Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
+// </copyright>
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,52 +9,18 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
+using Microsoft.Win32;
 
 namespace UpdateDocumentsAddIn
 {
+    /// <summary>
+    /// Controls the settings of Update Documents.
+    /// </summary>
     public static class SettingsControls
     {
-        private static readonly string currentDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        private static readonly string configurationFile = Path.Combine(currentDirectory, "UpdateDocumentsAddIn.dll.config");
-        private static readonly string configurationFilter = "Configuration File (*.config)|*.config";
-
-
-        public static void ImportSettings()
-        {
-            try
-            {
-                OpenFileDialog d = new OpenFileDialog { Title = "Import Settings", Filter = configurationFilter, Multiselect = false, CheckFileExists = true };
-
-                if ((bool)d.ShowDialog())
-                {
-                    File.Copy(d.FileName, configurationFile, true);
-                    Properties.Settings.Default.Reload();
-                }
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("Failed to Import Settings", "Import Failed", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        public static void ExportSettings()
-        {
-            try
-            {
-                SaveFileDialog d = new SaveFileDialog { Title = "Export Settings", Filter = configurationFilter };
-
-                if ((bool)d.ShowDialog())
-                {
-                    Properties.Settings.Default.Save();
-                    File.Copy(configurationFile, d.FileName, true);
-                }
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("Failed to Export Settings" + System.Environment.NewLine + configurationFile, "Export Failed", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
+        /// <summary>
+        /// Resets the settings to their default state.
+        /// </summary>
         public static void ResetSettings()
         {
             try
@@ -69,186 +38,192 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Generates an MD5 hash based on setting unique to each document
+        /// Generates an MD5 hash based on setting unique to each document.
         /// </summary>
-        /// <param name="SolidWorksVersion">SolidWorks application version</param>
-        /// <returns>MD5 Hash representing the document specific settings</returns>
-        public static string GetUpdateKey(int SolidWorksVersion)
+        /// <param name="solidWorksVersion">SolidWorks application version.</param>
+        /// <returns>MD5 Hash representing the document specific settings.</returns>
+        public static string GetUpdateKey(int solidWorksVersion)
         {
-            List<object> options = new List<object>();
-            options.Add(SolidWorksVersion);
-            options.Add(Assembly.GetExecutingAssembly().GetName().Version);
+            List<object> options = new List<object>
+            {
+                solidWorksVersion,
+                Assembly.GetExecutingAssembly().GetName().Version,
 
-            //Reference Geometry Settings
-            options.Add(Properties.Settings.Default.DisplayOrigins);
-            options.Add(Properties.Settings.Default.DisplayPlanes);
-            options.Add(Properties.Settings.Default.DisplayAxis);
-            options.Add(Properties.Settings.Default.DisplayTemporaryAxis);
-            options.Add(Properties.Settings.Default.DisplayCoordinateSystems);
-            options.Add(Properties.Settings.Default.DisplayReferencePoints);
-            options.Add(Properties.Settings.Default.DisplayRoutingPoints);
+                // Reference Geometry Settings
+                Properties.Settings.Default.DisplayOrigins,
+                Properties.Settings.Default.DisplayPlanes,
+                Properties.Settings.Default.DisplayAxis,
+                Properties.Settings.Default.DisplayTemporaryAxis,
+                Properties.Settings.Default.DisplayCoordinateSystems,
+                Properties.Settings.Default.DisplayReferencePoints,
+                Properties.Settings.Default.DisplayRoutingPoints,
 
-            //Model Geometry Settings
-            options.Add(Properties.Settings.Default.DisplaySketches);
-            options.Add(Properties.Settings.Default.DisplaySketchRelations);
-            options.Add(Properties.Settings.Default.DisplayCurves);
-            options.Add(Properties.Settings.Default.DisplayLiveSectionPlanes);
+                // Model Geometry Settings
+                Properties.Settings.Default.DisplaySketches,
+                Properties.Settings.Default.DisplaySketchRelations,
+                Properties.Settings.Default.DisplayCurves,
+                Properties.Settings.Default.DisplayLiveSectionPlanes,
 
-            //Feature Manager Settings
-            options.Add(Properties.Settings.Default.ChangeFeatureManagerWidth);
-            options.Add(Properties.Settings.Default.FeatureManagerWidth);
-            options.Add(Properties.Settings.Default.ShowFeatureNames);
-            options.Add(Properties.Settings.Default.ShowFeatureDescriptions);
-            options.Add(Properties.Settings.Default.GroupComponentsInAssemblyTree);
-            options.Add(Properties.Settings.Default.ShowComponentNames);
-            options.Add(Properties.Settings.Default.ShowComponentDescriptions);
-            options.Add(Properties.Settings.Default.ShowComponentConfigurationNames);
-            options.Add(Properties.Settings.Default.ShowComponentConfigurationDescriptions);
-            options.Add(Properties.Settings.Default.ShowDisplayStateNames);
-            options.Add(Properties.Settings.Default.ShowFlatTreeView);
+                // Feature Manager Settings
+                Properties.Settings.Default.ChangeFeatureManagerWidth,
+                Properties.Settings.Default.FeatureManagerWidth,
+                Properties.Settings.Default.ShowFeatureNames,
+                Properties.Settings.Default.ShowFeatureDescriptions,
+                Properties.Settings.Default.GroupComponentsInAssemblyTree,
+                Properties.Settings.Default.ShowComponentNames,
+                Properties.Settings.Default.ShowComponentDescriptions,
+                Properties.Settings.Default.ShowComponentConfigurationNames,
+                Properties.Settings.Default.ShowComponentConfigurationDescriptions,
+                Properties.Settings.Default.ShowDisplayStateNames,
+                Properties.Settings.Default.ShowFlatTreeView,
 
-            //Annotation Settings
-            options.Add(Properties.Settings.Default.DisplayAnnotations);
-            options.Add(Properties.Settings.Default.AlwaysDisplayTextSameSize);
-            options.Add(Properties.Settings.Default.AnnotationsUseAssemblySettings);
-            options.Add(Properties.Settings.Default.ShowDimensionNames);
-            options.Add(Properties.Settings.Default.ShowFeatureDimensions);
-            options.Add(Properties.Settings.Default.ShowDimXpertDimensions);
-            options.Add(Properties.Settings.Default.DisplayCosmeticThreads);
-            options.Add(Properties.Settings.Default.ShowCosmeticThreads);
-            options.Add(Properties.Settings.Default.DisplayShadedCosmeticThreads);
-            options.Add(Properties.Settings.Default.ChangeDraftingStandard);
-            options.Add(Properties.Settings.Default.DraftingStandardFile);
+                // Annotation Settings
+                Properties.Settings.Default.DisplayAnnotations,
+                Properties.Settings.Default.AlwaysDisplayTextSameSize,
+                Properties.Settings.Default.AnnotationsUseAssemblySettings,
+                Properties.Settings.Default.ShowDimensionNames,
+                Properties.Settings.Default.ShowFeatureDimensions,
+                Properties.Settings.Default.ShowDimXpertDimensions,
+                Properties.Settings.Default.DisplayCosmeticThreads,
+                Properties.Settings.Default.ShowCosmeticThreads,
+                Properties.Settings.Default.DisplayShadedCosmeticThreads,
+                Properties.Settings.Default.ChangeDraftingStandard,
+                Properties.Settings.Default.DraftingStandardFile,
 
-            //Scene Settings
-            options.Add(Properties.Settings.Default.DisplayLights);
-            options.Add(Properties.Settings.Default.DisplayCameras);
-            options.Add(Properties.Settings.Default.ChangeDisplayStyle);
-            options.Add(Properties.Settings.Default.DisplayStyle);
-            options.Add(Properties.Settings.Default.PerspectiveView);
+                // Scene Settings
+                Properties.Settings.Default.DisplayLights,
+                Properties.Settings.Default.DisplayCameras,
+                Properties.Settings.Default.ChangeDisplayStyle,
+                Properties.Settings.Default.DisplayStyle,
+                Properties.Settings.Default.PerspectiveView,
 
-            //Copnfiguration Settings
-            options.Add(Properties.Settings.Default.ChangeConfigurationSorting);
-            options.Add(Properties.Settings.Default.ConfigurationSorting);
+                // Copnfiguration Settings
+                Properties.Settings.Default.ChangeConfigurationSorting,
+                Properties.Settings.Default.ConfigurationSorting,
 
-            //Reference Geometry Settings
-            options.Add(Properties.Settings.Default.ShowOrigins);
-            options.Add(Properties.Settings.Default.ShowPlanes);
-            options.Add(Properties.Settings.Default.ShowAxis);
-            options.Add(Properties.Settings.Default.ShowCoordinateSystems);
-            options.Add(Properties.Settings.Default.ShowReferencePoints);
-            options.Add(Properties.Settings.Default.ShowRoutingPoints);
+                // Reference Geometry Settings
+                Properties.Settings.Default.ShowOrigins,
+                Properties.Settings.Default.ShowPlanes,
+                Properties.Settings.Default.ShowAxis,
+                Properties.Settings.Default.ShowCoordinateSystems,
+                Properties.Settings.Default.ShowReferencePoints,
+                Properties.Settings.Default.ShowRoutingPoints,
 
-            //Model Geometry Settings
-            options.Add(Properties.Settings.Default.ShowSketches);
-            options.Add(Properties.Settings.Default.ShowCurves);
+                // Model Geometry Settings
+                Properties.Settings.Default.ShowSketches,
+                Properties.Settings.Default.ShowCurves,
 
-            //Appearance Settings
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromDocument);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromAssemblyComponents);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromFeatures);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromBodies);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromFaces);
+                // Appearance Settings
+                Properties.Settings.Default.RemoveAppearancesFromDocument,
+                Properties.Settings.Default.RemoveAppearancesFromAssemblyComponents,
+                Properties.Settings.Default.RemoveAppearancesFromFeatures,
+                Properties.Settings.Default.RemoveAppearancesFromBodies,
+                Properties.Settings.Default.RemoveAppearancesFromFaces,
 
-            //Scene Settings
-            options.Add(Properties.Settings.Default.ChangeScene);
-            options.Add(Properties.Settings.Default.SceneFile);
+                // Scene Settings
+                Properties.Settings.Default.ChangeScene,
+                Properties.Settings.Default.SceneFile,
+            };
 
             return GetMd5(CompressOptionInformation(options));
         }
 
-        public static string GetDocumentUpdateKey(int SolidWorksVersion)
-        {
-            List<object> options = new List<object>();
-            options.Add(SolidWorksVersion);
-            options.Add(Assembly.GetExecutingAssembly().GetName().Version);
+        /*        public static string GetDocumentUpdateKey(int solidWorksVersion)
+                {
+                    List<object> options = new List<object>
+                    {
+                        solidWorksVersion,
+                        Assembly.GetExecutingAssembly().GetName().Version,
 
-            //Reference Geometry Settings
-            options.Add(Properties.Settings.Default.DisplayOrigins);
-            options.Add(Properties.Settings.Default.DisplayPlanes);
-            options.Add(Properties.Settings.Default.DisplayAxis);
-            options.Add(Properties.Settings.Default.DisplayTemporaryAxis);
-            options.Add(Properties.Settings.Default.DisplayCoordinateSystems);
-            options.Add(Properties.Settings.Default.DisplayReferencePoints);
-            options.Add(Properties.Settings.Default.DisplayRoutingPoints);
+                        // Reference Geometry Settings
+                        Properties.Settings.Default.DisplayOrigins,
+                        Properties.Settings.Default.DisplayPlanes,
+                        Properties.Settings.Default.DisplayAxis,
+                        Properties.Settings.Default.DisplayTemporaryAxis,
+                        Properties.Settings.Default.DisplayCoordinateSystems,
+                        Properties.Settings.Default.DisplayReferencePoints,
+                        Properties.Settings.Default.DisplayRoutingPoints,
 
-            //Model Geometry Settings
-            options.Add(Properties.Settings.Default.DisplaySketches);
-            options.Add(Properties.Settings.Default.DisplaySketchRelations);
-            options.Add(Properties.Settings.Default.DisplayCurves);
-            options.Add(Properties.Settings.Default.DisplayLiveSectionPlanes);
+                        // Model Geometry Settings
+                        Properties.Settings.Default.DisplaySketches,
+                        Properties.Settings.Default.DisplaySketchRelations,
+                        Properties.Settings.Default.DisplayCurves,
+                        Properties.Settings.Default.DisplayLiveSectionPlanes,
 
-            //Feature Manager Settings
-            options.Add(Properties.Settings.Default.ChangeFeatureManagerWidth);
-            options.Add(Properties.Settings.Default.FeatureManagerWidth);
-            options.Add(Properties.Settings.Default.ShowFeatureNames);
-            options.Add(Properties.Settings.Default.ShowFeatureDescriptions);
-            options.Add(Properties.Settings.Default.GroupComponentsInAssemblyTree);
-            options.Add(Properties.Settings.Default.ShowComponentNames);
-            options.Add(Properties.Settings.Default.ShowComponentDescriptions);
-            options.Add(Properties.Settings.Default.ShowComponentConfigurationNames);
-            options.Add(Properties.Settings.Default.ShowComponentConfigurationDescriptions);
-            options.Add(Properties.Settings.Default.ShowDisplayStateNames);
-            options.Add(Properties.Settings.Default.ShowFlatTreeView);
+                        // Feature Manager Settings
+                        Properties.Settings.Default.ChangeFeatureManagerWidth,
+                        Properties.Settings.Default.FeatureManagerWidth,
+                        Properties.Settings.Default.ShowFeatureNames,
+                        Properties.Settings.Default.ShowFeatureDescriptions,
+                        Properties.Settings.Default.GroupComponentsInAssemblyTree,
+                        Properties.Settings.Default.ShowComponentNames,
+                        Properties.Settings.Default.ShowComponentDescriptions,
+                        Properties.Settings.Default.ShowComponentConfigurationNames,
+                        Properties.Settings.Default.ShowComponentConfigurationDescriptions,
+                        Properties.Settings.Default.ShowDisplayStateNames,
+                        Properties.Settings.Default.ShowFlatTreeView,
 
-            //Annotation Settings
-            options.Add(Properties.Settings.Default.DisplayAnnotations);
-            options.Add(Properties.Settings.Default.AlwaysDisplayTextSameSize);
-            options.Add(Properties.Settings.Default.AnnotationsUseAssemblySettings);
-            options.Add(Properties.Settings.Default.ShowDimensionNames);
-            options.Add(Properties.Settings.Default.ShowFeatureDimensions);
-            options.Add(Properties.Settings.Default.ShowDimXpertDimensions);
-            options.Add(Properties.Settings.Default.DisplayCosmeticThreads);
-            options.Add(Properties.Settings.Default.ShowCosmeticThreads);
-            options.Add(Properties.Settings.Default.DisplayShadedCosmeticThreads);
-            options.Add(Properties.Settings.Default.ChangeDraftingStandard);
-            options.Add(Properties.Settings.Default.DraftingStandardFile);
+                        // Annotation Settings
+                        Properties.Settings.Default.DisplayAnnotations,
+                        Properties.Settings.Default.AlwaysDisplayTextSameSize,
+                        Properties.Settings.Default.AnnotationsUseAssemblySettings,
+                        Properties.Settings.Default.ShowDimensionNames,
+                        Properties.Settings.Default.ShowFeatureDimensions,
+                        Properties.Settings.Default.ShowDimXpertDimensions,
+                        Properties.Settings.Default.DisplayCosmeticThreads,
+                        Properties.Settings.Default.ShowCosmeticThreads,
+                        Properties.Settings.Default.DisplayShadedCosmeticThreads,
+                        Properties.Settings.Default.ChangeDraftingStandard,
+                        Properties.Settings.Default.DraftingStandardFile,
+                    };
 
-            return GetMd5(CompressOptionInformation(options));
-        }
+                    return GetMd5(CompressOptionInformation(options));
+                }
 
-        public static string GetConfigurationVersionKey(int SolidWorksVersion)
-        {
-            List<object> options = new List<object>();
-            options.Add(SolidWorksVersion);
-            options.Add(Assembly.GetExecutingAssembly().GetName().Version);
+                public static string GetConfigurationVersionKey(int solidWorksVersion)
+                {
+                    List<object> options = new List<object>
+                    {
+                        solidWorksVersion,
+                        Assembly.GetExecutingAssembly().GetName().Version,
 
-            //Scene Settings
-            options.Add(Properties.Settings.Default.DisplayLights);
-            options.Add(Properties.Settings.Default.DisplayCameras);
-            options.Add(Properties.Settings.Default.ChangeDisplayStyle);
-            options.Add(Properties.Settings.Default.DisplayStyle);
-            options.Add(Properties.Settings.Default.PerspectiveView);
+                        // Scene Settings
+                        Properties.Settings.Default.DisplayLights,
+                        Properties.Settings.Default.DisplayCameras,
+                        Properties.Settings.Default.ChangeDisplayStyle,
+                        Properties.Settings.Default.DisplayStyle,
+                        Properties.Settings.Default.PerspectiveView,
 
-            //Copnfiguration Settings
-            options.Add(Properties.Settings.Default.ChangeConfigurationSorting);
-            options.Add(Properties.Settings.Default.ConfigurationSorting);
+                        // Copnfiguration Settings
+                        Properties.Settings.Default.ChangeConfigurationSorting,
+                        Properties.Settings.Default.ConfigurationSorting,
 
-            //Reference Geometry Settings
-            options.Add(Properties.Settings.Default.ShowOrigins);
-            options.Add(Properties.Settings.Default.ShowPlanes);
-            options.Add(Properties.Settings.Default.ShowAxis);
-            options.Add(Properties.Settings.Default.ShowCoordinateSystems);
-            options.Add(Properties.Settings.Default.ShowReferencePoints);
-            options.Add(Properties.Settings.Default.ShowRoutingPoints);
+                        // Reference Geometry Settings
+                        Properties.Settings.Default.ShowOrigins,
+                        Properties.Settings.Default.ShowPlanes,
+                        Properties.Settings.Default.ShowAxis,
+                        Properties.Settings.Default.ShowCoordinateSystems,
+                        Properties.Settings.Default.ShowReferencePoints,
+                        Properties.Settings.Default.ShowRoutingPoints,
 
-            //Model Geometry Settings
-            options.Add(Properties.Settings.Default.ShowSketches);
-            options.Add(Properties.Settings.Default.ShowCurves);
+                        // Model Geometry Settings
+                        Properties.Settings.Default.ShowSketches,
+                        Properties.Settings.Default.ShowCurves,
 
-            //Appearance Settings
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromDocument);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromAssemblyComponents);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromFeatures);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromBodies);
-            options.Add(Properties.Settings.Default.RemoveAppearancesFromFaces);
+                        // Appearance Settings
+                        Properties.Settings.Default.RemoveAppearancesFromDocument,
+                        Properties.Settings.Default.RemoveAppearancesFromAssemblyComponents,
+                        Properties.Settings.Default.RemoveAppearancesFromFeatures,
+                        Properties.Settings.Default.RemoveAppearancesFromBodies,
+                        Properties.Settings.Default.RemoveAppearancesFromFaces,
 
-            //Scene Settings
-            options.Add(Properties.Settings.Default.ChangeScene);
-            options.Add(Properties.Settings.Default.SceneFile);
+                        // Scene Settings
+                        Properties.Settings.Default.ChangeScene,
+                        Properties.Settings.Default.SceneFile,
+                    };
 
-            return GetMd5(CompressOptionInformation(options));
-        }
+                    return GetMd5(CompressOptionInformation(options));
+                }*/
 
         private static string CompressOptionInformation(List<object> options)
         {
@@ -256,12 +231,16 @@ namespace UpdateDocumentsAddIn
 
             foreach (var item in options)
             {
-                if (item != null) optionString += item.ToString();
+                if (item != null)
+                {
+                    optionString += item.ToString();
+                }
             }
 
             return optionString;
         }
 
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "Not used for encryption.")]
         private static string GetMd5(string value)
         {
             using (MD5 md5 = MD5.Create())
@@ -279,6 +258,5 @@ namespace UpdateDocumentsAddIn
                 return sb.ToString();
             }
         }
-
     }
 }

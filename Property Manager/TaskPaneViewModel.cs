@@ -138,8 +138,6 @@ namespace PropertyManager
             get => swActiveDocument == null || swActiveDocument.IsOpenedReadOnly();
         }
 
-        // TODO: Document Type is created two separate ways.
-
         /// <inheritdoc/>
         public swDocumentTypes_e SolidWorksDocumentType
         {
@@ -283,8 +281,6 @@ namespace PropertyManager
         {
             get => GetCustomPropertyValueFromReferenceDocument(NUMBER);
         }
-
-        // TODO: Determine if there's a way to determine reference value exists and different with a converter.
 
         /// <inheritdoc/>
         public bool DrawingReferenceNumberExists
@@ -694,8 +690,6 @@ namespace PropertyManager
         {
             get => simpleNumberCommand ?? (simpleNumberCommand = new DelegateCommand(() => Clipboard.SetText(SerialNumber.GetSerialNumber())));
         }
-
-        // TODO: This should likely be a set method not a property.
 
         /// <summary>
         /// Gets or sets the active SolidWorks document.

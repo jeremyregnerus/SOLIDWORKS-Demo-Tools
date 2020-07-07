@@ -1,99 +1,236 @@
-﻿using BaseObjects;
-using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
+﻿// <copyright file="UpdateDocumentsViewModel.cs" company="Dassault Systemes, SOLIDWORKS">
+// Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
+// </copyright>
+
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography;
+using JSR.BaseClassLibrary;
+using JSR.NumberGenerator;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 namespace UpdateDocumentsAddIn
 {
-    public class UpdateDocumentsViewModel : NotifyableObject
+    /// <summary>
+    /// Controller logic for Update Documents Addin.
+    /// </summary>
+    public class UpdateDocumentsViewModel : BaseClass
     {
+        private const string VersionProperty = "VersionInfo";
 
-        #region Constructors
+        private readonly SldWorks swApp;
+
+        private static readonly List<string> ExcludedFeatureTypes = new List<string>() { "HistoryFolder", "FavoriteFolder", "SensorFolder", "DocsFolder", "DetailCabinet", "CommentsFolder", "EqnFolder", "Reference", "MateGroup", "MateUpdatePoint", "SolidBodyFolder", "SurfaceBodyFolder", "MaterialFolder", "EnvFolder", "InContextFeatHolder" };
+
+        private List<string> processedDocuments = new List<string>();
+        private List<string> openDocuments = new List<string>();
+
+        private DelegateCommand updateActiveDocumentsCommand;
+        private DelegateCommand resetSettingsCommand;
 
         /// <summary>
-        /// This Constructor is only used for design time purposes and should NOT be used for run-time creation
+        /// Initializes a new instance of the <see cref="UpdateDocumentsViewModel"/> class.
+        /// This Constructor is only used for design time purposes and should NOT be used for run-time creation.
         /// </summary>
-        public UpdateDocumentsViewModel() { }
+        public UpdateDocumentsViewModel()
+        {
+        }
 
         /// <summary>
-        /// Creates an instance of the UpdateDocumentsViewModel Object
-        /// This is the required runtime Constructor for this class
+        /// Initializes a new instance of the <see cref="UpdateDocumentsViewModel"/> class.
+        /// This is the required runtime Constructor for this class.
         /// </summary>
-        /// <param name="swApp">SolidWorks Application instance</param>
+        /// <param name="swApp">SolidWorks Application instance.</param>
         public UpdateDocumentsViewModel(SldWorks swApp)
         {
             this.swApp = swApp;
         }
 
-        #endregion
-
-        #region Properties & Fields
-
-        SldWorks swApp;
-
-        List<string> processedDocuments = new List<string>();
-        List<string> openDocuments = new List<string>();
-
-        const string VersionProperty = "VersionInfo";
-        static readonly List<string> ExcludedFeatureTypes = new List<string>() { "HistoryFolder", "FavoriteFolder", "SensorFolder", "DocsFolder", "DetailCabinet", "CommentsFolder", "EqnFolder", "Reference", "MateGroup", "MateUpdatePoint", "SolidBodyFolder", "SurfaceBodyFolder", "MaterialFolder", "EnvFolder", "InContextFeatHolder" };
-
-        #endregion
-
-        #region Commands
-
-        DelegateCommand updateActiveDocumentsCommand;
-
+        /// <summary>
+        /// Gets the Update Active Documents command.
+        /// </summary>
         public DelegateCommand UpdateActiveDocumentsCommand
         {
             get { return updateActiveDocumentsCommand ?? (updateActiveDocumentsCommand = new DelegateCommand(UpdateActiveDocuments)); }
         }
 
-        DelegateCommand importSettingsCommand;
-
-        public DelegateCommand ImportSettingsCommand
-        {
-            get { return importSettingsCommand ?? (importSettingsCommand = new DelegateCommand(SettingsControls.ImportSettings)); }
-        }
-
-        DelegateCommand exportSettingsCommand;
-
-        public DelegateCommand ExportSettingsCommand
-        {
-            get { return exportSettingsCommand ?? (exportSettingsCommand = new DelegateCommand(SettingsControls.ExportSettings)); }
-        }
-
-        DelegateCommand resetSettingsCommand;
-
+        /// <summary>
+        /// Gets the Reset Settings Command.
+        /// </summary>
         public DelegateCommand ResetSettingsCommand
         {
             get { return resetSettingsCommand ?? (resetSettingsCommand = new DelegateCommand(SettingsControls.ResetSettings)); }
         }
 
-        #endregion
+        /// <summary>
+        /// Opens a document in SolidWorks.
+        /// </summary>
+        /// <param name="fileName">Full path of the document to open.</param>
+        /// <returns>SolidWorks document object of the file when opened.</returns>
+        public ModelDoc2 OpenDocument(string fileName)
+        {
+            if (!File.Exists(fileName))
+            {
+                return null;
+            }
 
-        #region UpdateTools
+            foreach (ModelDoc2 openModelDoc in swApp.GetDocuments())
+            {
+                if (openModelDoc.GetPathName().Equals(fileName, System.StringComparison.CurrentCultureIgnoreCase))
+                {
+                    return openModelDoc;
+                }
+            }
+
+            swOpenDocOptions_e openOptions = swOpenDocOptions_e.swOpenDocOptions_Silent;
+            int errors = 0;
+            int warnings = 0;
+
+            ModelDoc2 swModel = swApp.OpenDoc6(fileName, (int)SolidWorksDocumentTypes.GetDocumentType(fileName), (int)openOptions, string.Empty, ref errors, ref warnings);
+
+            return swModel;
+        }
 
         /// <summary>
-        /// Adds a set of pre-defined Custom Properties to the Document and / or Configuration of the SolidWorks Model
+        /// Saves a SolidWorks document object.
         /// </summary>
-        /// <param name="swModel">SolidWorks Model to add Custom Properties to</param>
-        /// <param name="configurationName">Configuration to add SolidWorks Custom Properties to. If an empty string, only Document Specific properties will be added</param>
-        private void CheckToAddNumber(ModelDoc2 swModel, string configurationName)
+        /// <param name="swModel">SolidWorks document object to save.</param>
+        /// <param name="rebuild">True to rebuild the document before saving.</param>
+        /// <param name="close">True to close the document after saving.</param>
+        public void SaveDocument(ModelDoc2 swModel, bool rebuild = true, bool close = true)
         {
-            if (!Properties.Settings.Default.AddNumberProperty) return;
+            if (swModel is null)
+            {
+                return;
+            }
+
+            if (rebuild)
+            {
+                _ = swModel.ForceRebuild3(true);
+            }
+
+            swSaveAsOptions_e options = swSaveAsOptions_e.swSaveAsOptions_Silent;
+            int errors = 0;
+            int warnings = 0;
+
+            _ = swModel.Save3((int)options, ref errors, ref warnings);
+
+            if (close)
+            {
+                swApp.CloseDoc(swModel.GetPathName());
+            }
+        }
+
+        /// <summary>
+        /// This Method does the bulk of the work updating a ModelDoc2 Object based on application settings.
+        /// </summary>
+        /// <param name="swModel">ModelDoc2 document to update.</param>
+        public void UpdateModel(ModelDoc2 swModel)
+        {
+            if (swModel is null)
+            {
+                return;
+            }
+
+            if (swModel.IsOpenedReadOnly())
+            {
+                return;
+            }
+
+            string pathName = swModel.GetPathName();
+
+            if (processedDocuments.Contains(pathName))
+            {
+                return;
+            }
+
+            swDocumentTypes_e docType = (swDocumentTypes_e)swModel.GetType();
+            if (docType != swDocumentTypes_e.swDocPART && docType != swDocumentTypes_e.swDocASSEMBLY)
+            {
+                return;
+            }
+
+            if (!Properties.Settings.Default.UpdateAllFiles && !openDocuments.Contains(pathName) && CheckVersionIsCurrent(swModel))
+            {
+                return;
+            }
+
+            ActivateDocument(pathName);
+
+            UpdateModelItems(swModel);
+
+            UpdateConfigurations(swModel);
+
+            swModel.ShowNamedView2("*Isometric", 7);
+            swModel.ViewZoomtofit2();
+
+            AddVersionkey(swModel);
+
+            if (!processedDocuments.Contains(pathName))
+            {
+                processedDocuments.Add(pathName);
+            }
+
+            SaveDocument(swModel, true, !openDocuments.Contains(pathName));
+        }
+
+        /// <summary>
+        /// Updates a model using a given filename using the application settings.
+        /// </summary>
+        /// <param name="fileName">Full path of the file to update.</param>
+        public void UpdateModel(string fileName)
+        {
+            if (!File.Exists(fileName))
+            {
+                return;
+            }
+
+            FileInfo fi = new FileInfo(fileName);
+            if (fi.IsReadOnly)
+            {
+                return;
+            }
+
+            UpdateModel(OpenDocument(fileName));
+        }
+
+        /// <summary>
+        /// Activates a specific document in SolidWorks.
+        /// </summary>
+        /// <param name="fileName">Full pathname of the SolidWorks document to activate.</param>
+        /// <returns>ModelDoc2 Object of the activated Document.</returns>
+        public ModelDoc2 ActivateDocument(string fileName)
+        {
+            if (!File.Exists(fileName))
+            {
+                return null;
+            }
+
+            int errors = 0;
+            ModelDoc2 swModel = swApp.ActivateDoc3(fileName, true, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref errors);
+
+            return swModel;
+        }
+
+        /// <summary>
+        /// Adds a set of pre-defined Custom Properties to the Document and / or Configuration of the SolidWorks Model.
+        /// </summary>
+        /// <param name="swModel">SolidWorks Model to add Custom Properties to.</param>
+        /// <param name="configurationName">Configuration to add SolidWorks Custom Properties to. If an empty string, only Document Specific properties will be added.</param>
+        private static void CheckToAddNumber(ModelDoc2 swModel, string configurationName)
+        {
+            if (!Properties.Settings.Default.AddNumberProperty)
+            {
+                return;
+            }
 
             CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[configurationName];
-
-            string number;
-            string resolvedNumber;
-            bool numberWasResolved;
-
-            swCustomPropertyManager.Get5(Properties.Settings.Default.NumberPropertyField, true, out number, out resolvedNumber, out numberWasResolved);
+            swCustomPropertyManager.Get5(Properties.Settings.Default.NumberPropertyField, true, out string number, out _, out _);
 
             if (string.IsNullOrEmpty(number))
             {
-                number = NumberGenerator.SerialNumberGenerator.GetSerialNumberFromSecondOfYear();
+                number = SerialNumber.GetSerialNumber();
 
                 swCustomPropertyManager.Add3(Properties.Settings.Default.NumberPropertyField, (int)swCustomInfoType_e.swCustomInfoText, number, (int)swCustomPropertyAddOption_e.swCustomPropertyOnlyIfNew);
                 swCustomPropertyManager.Set2(Properties.Settings.Default.NumberPropertyField, number);
@@ -101,12 +238,12 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Adds a version key based on the settings to the Model Document
+        /// Adds a version key based on the settings to the Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document to add version key to</param>
+        /// <param name="swModel">Model Document to add version key to.</param>
         private void AddVersionkey(ModelDoc2 swModel)
         {
-            CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[""];
+            CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[string.Empty];
 
             string version = SettingsControls.GetUpdateKey(swApp.GetLatestSupportedFileVersion());
 
@@ -115,35 +252,37 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Checks if a Document or Configuration has been updated using the application settings
+        /// Checks if a Document or Configuration has been updated using the application settings.
         /// </summary>
-        /// <param name="swModel">SolidWorks model to check</param>
-        /// <param name="configuration">Name of the Configuration to check. If the string is empty it will check the Document</param>
-        /// <returns>True if the Document or Configuration has been updated, false otherwise</returns>
+        /// <param name="swModel">SolidWorks model to check.</param>
+        /// <returns>True if the Document or Configuration has been updated, false otherwise.</returns>
         private bool CheckVersionIsCurrent(ModelDoc2 swModel)
         {
-            CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[""];
+            CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[string.Empty];
 
-            string value;
-            string resolvedValue;
-            bool wasResolved;
-
-            swCustomPropertyManager.Get5(VersionProperty, false, out value, out resolvedValue, out wasResolved);
+            swCustomPropertyManager.Get5(VersionProperty, false, out string value, out _, out _);
 
             return value == SettingsControls.GetUpdateKey(swApp.GetLatestSupportedFileVersion());
         }
 
         /// <summary>
-        /// Removes Appearances from the Bodies and Faces of the Part Document
+        /// Removes Appearances from the Bodies and Faces of the Part Document.
         /// </summary>
-        /// <param name="swPart">Part Document to remove the appearances from</param>
-        /// <param name="configurationName">Name of the configuration to remove the appearances from</param>
-        private void RemoveAppearancesFromBodiesAndFaces(PartDoc swPart, string configurationName)
+        /// <param name="swPart">Part Document to remove the appearances from.</param>
+        /// <param name="configurationName">Name of the configuration to remove the appearances from.</param>
+        private static void RemoveAppearancesFromBodiesAndFaces(PartDoc swPart, string configurationName)
         {
-            if (swPart == null) return;
+            if (swPart is null)
+            {
+                return;
+            }
 
             var bodies = swPart.GetBodies2((int)swBodyType_e.swAllBodies, false);
-            if (bodies == null) return;
+
+            if (bodies is null)
+            {
+                return;
+            }
 
             foreach (Body2 swBody in bodies)
             {
@@ -165,12 +304,12 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Toggles the visibility of a SolidWorks Feature
+        /// Toggles the visibility of a SolidWorks Feature.
         /// </summary>
-        /// <param name="swFeature">Feature to toggle</param>
-        /// <param name="swModel">Model the feature is contained within</param>
-        /// <param name="visible">True if the feature should be visibile, false if it should be hidden</param>
-        private void ToggleReferenceFeatureVisibility(Feature swFeature, ModelDoc2 swModel, bool visible)
+        /// <param name="swFeature">Feature to toggle.</param>
+        /// <param name="swModel">Model the feature is contained within.</param>
+        /// <param name="visible">True if the feature should be visibile, false if it should be hidden.</param>
+        private static void ToggleReferenceFeatureVisibility(Feature swFeature, ModelDoc2 swModel, bool visible)
         {
             swFeature.Select2(false, 0);
 
@@ -185,18 +324,24 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Update all of the active documents in SolidWorks
+        /// Update all of the active documents in SolidWorks.
         /// </summary>
         private void UpdateActiveDocuments()
         {
-            if (swApp.GetDocumentCount() == 0) return;
+            if (swApp.GetDocumentCount() == 0)
+            {
+                return;
+            }
 
             processedDocuments = new List<string>();
             openDocuments = new List<string>();
 
             foreach (ModelDoc2 swModel in swApp.GetDocuments())
             {
-                if (swModel.Visible) openDocuments.Add(swModel.GetPathName());
+                if (swModel.Visible)
+                {
+                    openDocuments.Add(swModel.GetPathName());
+                }
             }
 
             foreach (string fileName in openDocuments)
@@ -206,13 +351,18 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Updates the Components in an Assembly document
+        /// Updates the Components in an Assembly document.
         /// </summary>
-        /// <param name="swAssembly">SolidWorks Assembly Document</param>
+        /// <param name="swAssembly">SolidWorks Assembly Document.</param>
+        /// <param name="configurationName">Name of the configuration of the assembly to update the components from.</param>
         private void UpdateAssemblyComponents(AssemblyDoc swAssembly, string configurationName)
         {
             swAssembly.ResolveAllLightWeightComponents(true);
-            if (swAssembly.GetComponentCount(true) == 0) return;
+
+            if (swAssembly.GetComponentCount(true) == 0)
+            {
+                return;
+            }
 
             foreach (Component2 swComponent in swAssembly.GetComponents(true))
             {
@@ -222,11 +372,17 @@ namespace UpdateDocumentsAddIn
                     swComponent.RemoveTexture(configurationName);
                 }
 
-                if (processedDocuments.Contains(swComponent.GetPathName())) continue;
+                if (processedDocuments.Contains(swComponent.GetPathName()))
+                {
+                    continue;
+                }
 
                 if (swComponent.GetModelDoc2() == null)
                 {
-                    if (Properties.Settings.Default.UpdateSuppressedComponents) UpdateModel(swComponent.GetPathName());
+                    if (Properties.Settings.Default.UpdateSuppressedComponents)
+                    {
+                        UpdateModel(swComponent.GetPathName());
+                    }
                 }
                 else
                 {
@@ -236,12 +392,15 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Update the display of Feature Manager items
+        /// Update the display of Feature Manager items.
         /// </summary>
-        /// <param name="swModel">Model to update</param>
-        private void UpdateFeatureManagerDisplay(ModelDoc2 swModel)
+        /// <param name="swModel">Model to update.</param>
+        private static void UpdateFeatureManagerDisplay(ModelDoc2 swModel)
         {
-            if (Properties.Settings.Default.ChangeFeatureManagerWidth) swModel.SetFeatureManagerWidth(Properties.Settings.Default.FeatureManagerWidth);
+            if (Properties.Settings.Default.ChangeFeatureManagerWidth)
+            {
+                swModel.SetFeatureManagerWidth(Properties.Settings.Default.FeatureManagerWidth);
+            }
 
             FeatureManager swFeatureManager = swModel.FeatureManager;
 
@@ -330,8 +489,8 @@ namespace UpdateDocumentsAddIn
         /// Configures the display of Annotation Items.
         /// These configurations happen at the document level.
         /// </summary>
-        /// <param name="swModel">SolidWorks Document to update</param>
-        private void UpdateAnnotationDisplayItems(ModelDoc2 swModel)
+        /// <param name="swModel">SolidWorks Document to update.</param>
+        private static void UpdateAnnotationDisplayItems(ModelDoc2 swModel)
         {
             switch (Properties.Settings.Default.AlwaysDisplayTextSameSize)
             {
@@ -393,8 +552,7 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            //Visibility of Cosmetic Threads needs to be switched when Toggling Feature Manager Tree Items
-
+            // Visibility of Cosmetic Threads needs to be switched when Toggling Feature Manager Tree Items
             switch (Properties.Settings.Default.DisplayCosmeticThreads)
             {
                 case MultipleChoiceOptionEnum.Yes:
@@ -415,19 +573,25 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            if (Properties.Settings.Default.ChangeDraftingStandard && File.Exists(Properties.Settings.Default.DraftingStandardFile)) swModel.Extension.LoadDraftingStandard(Properties.Settings.Default.DraftingStandardFile);
+            if (Properties.Settings.Default.ChangeDraftingStandard && File.Exists(Properties.Settings.Default.DraftingStandardFile))
+            {
+                swModel.Extension.LoadDraftingStandard(Properties.Settings.Default.DraftingStandardFile);
+            }
         }
 
         /// <summary>
-        /// Update a Configuration from a Model Document
+        /// Update a Configuration from a Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document that contains the Configuration to update</param>
-        /// <param name="configurationName">Name of the Configuration to update</param>
+        /// <param name="swModel">Model Document that contains the Configuration to update.</param>
+        /// <param name="configurationName">Name of the Configuration to update.</param>
         private void UpdateConfiguration(ModelDoc2 swModel, string configurationName)
         {
             swModel.ShowConfiguration2(configurationName);
 
-            if (swModel.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY && Properties.Settings.Default.UpdateComponents) UpdateAssemblyComponents((AssemblyDoc)swModel, configurationName);
+            if (swModel.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY && Properties.Settings.Default.UpdateComponents)
+            {
+                UpdateAssemblyComponents((AssemblyDoc)swModel, configurationName);
+            }
 
             UpdateFeatures(swModel);
             UpdateSceneFile(swModel);
@@ -438,7 +602,10 @@ namespace UpdateDocumentsAddIn
                 swModel.Extension.RemoveTexture2(configurationName);
             }
 
-            if (swModel.GetType() == (int)swDocumentTypes_e.swDocPART && (Properties.Settings.Default.RemoveAppearancesFromBodies || Properties.Settings.Default.RemoveAppearancesFromFaces)) RemoveAppearancesFromBodiesAndFaces((PartDoc)swModel, configurationName);
+            if (swModel.GetType() == (int)swDocumentTypes_e.swDocPART && (Properties.Settings.Default.RemoveAppearancesFromBodies || Properties.Settings.Default.RemoveAppearancesFromFaces))
+            {
+                RemoveAppearancesFromBodiesAndFaces((PartDoc)swModel, configurationName);
+            }
 
             CheckToAddNumber(swModel, configurationName);
 
@@ -446,12 +613,15 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Update all of the Configurations within a Model Document
+        /// Update all of the Configurations within a Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document to update configuration from</param>
+        /// <param name="swModel">Model Document to update configuration from.</param>
         private void UpdateConfigurations(ModelDoc2 swModel)
         {
-            if (swModel.GetConfigurationCount() == 0) return;
+            if (swModel.GetConfigurationCount() == 0)
+            {
+                return;
+            }
 
             string activeConfiguration = swModel.ConfigurationManager.ActiveConfiguration.Name;
 
@@ -480,15 +650,15 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Configures the display of graphical control items like lights and the view
+        /// Configures the display of graphical control items like lights and the view.
         /// </summary>
-        /// <param name="swModel">SolidWorks document to configure</param>
-        private void UpdateDisplayItems(ModelDoc2 swModel)
+        /// <param name="swModel">SolidWorks document to configure.</param>
+        private static void UpdateDisplayItems(ModelDoc2 swModel)
         {
-            //if the option to change the display style is enabled
+            // if the option to change the display style is enabled
             if (Properties.Settings.Default.ChangeDisplayStyle)
             {
-                //change it
+                // change it
                 ModelView swModelView = swModel.ActiveView;
                 swModelView.DisplayMode = Properties.Settings.Default.DisplayStyle;
 
@@ -525,11 +695,11 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Configures the visibiliy of Features
+        /// Configures the visibiliy of Features.
         /// </summary>
-        /// <param name="swFeature">Feature to configure</param>
-        /// <param name="swModel">SolidWorks model to configure</param>
-        private void UpdateFeature(Feature swFeature, ModelDoc2 swModel)
+        /// <param name="swFeature">Feature to configure.</param>
+        /// <param name="swModel">SolidWorks model to configure.</param>
+        private static void UpdateFeature(Feature swFeature, ModelDoc2 swModel)
         {
             switch (swFeature.GetTypeName2())
             {
@@ -543,6 +713,7 @@ namespace UpdateDocumentsAddIn
                             ToggleReferenceFeatureVisibility(swFeature, swModel, false);
                             break;
                     }
+
                     break;
                 case "RefPlane":
                     switch (Properties.Settings.Default.ShowPlanes)
@@ -554,6 +725,7 @@ namespace UpdateDocumentsAddIn
                             ToggleReferenceFeatureVisibility(swFeature, swModel, false);
                             break;
                     }
+
                     break;
                 case "RefAxis":
                     switch (Properties.Settings.Default.ShowAxis)
@@ -567,6 +739,7 @@ namespace UpdateDocumentsAddIn
                         default:
                             break;
                     }
+
                     break;
                 case "CoordSys":
                     switch (Properties.Settings.Default.ShowCoordinateSystems)
@@ -578,6 +751,7 @@ namespace UpdateDocumentsAddIn
                             ToggleReferenceFeatureVisibility(swFeature, swModel, false);
                             break;
                     }
+
                     break;
                 case "RefPoint":
                     switch (Properties.Settings.Default.ShowReferencePoints)
@@ -589,6 +763,7 @@ namespace UpdateDocumentsAddIn
                             ToggleReferenceFeatureVisibility(swFeature, swModel, false);
                             break;
                     }
+
                     break;
                 case "RoutePoint":
                 case "ConnectionPoint":
@@ -601,6 +776,7 @@ namespace UpdateDocumentsAddIn
                             ToggleReferenceFeatureVisibility(swFeature, swModel, false);
                             break;
                     }
+
                     break;
                 case "ProfileFeature":
                     swFeature.Select2(false, 0);
@@ -613,6 +789,7 @@ namespace UpdateDocumentsAddIn
                             swModel.BlankSketch();
                             break;
                     }
+
                     break;
                 case "RefCurve":
                     switch (Properties.Settings.Default.ShowCurves)
@@ -624,6 +801,7 @@ namespace UpdateDocumentsAddIn
                             ToggleReferenceFeatureVisibility(swFeature, swModel, false);
                             break;
                     }
+
                     break;
                 case "CosmeticThread":
                     swFeature.Select2(false, 0);
@@ -636,6 +814,7 @@ namespace UpdateDocumentsAddIn
                             swModel.HideCosmeticThread();
                             break;
                     }
+
                     break;
             }
 
@@ -649,9 +828,9 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Configures the display of each feature in the document
+        /// Configures the display of each feature in the document.
         /// </summary>
-        /// <param name="swModel">SolidWorks document to configure</param>
+        /// <param name="swModel">SolidWorks document to configure.</param>
         private void UpdateFeatures(ModelDoc2 swModel)
         {
             FeatureManager swFeatureManager = swModel.FeatureManager;
@@ -659,57 +838,10 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// This Method does the bulk of the work updating a ModelDoc2 Object based on application settings
+        /// Update the Model specific items in a Model Document.
         /// </summary>
-        /// <param name="swModel">ModelDoc2 document to update</param>
-        /// <param name="configurationName">Configuration Name to update. If Update all configurations is True, all configurations will be updated</param>
-        /// <param name="forceUpdate">True if the model should be updated even if it has already been updated in a previous run of this method.</param>
-        public void UpdateModel(ModelDoc2 swModel)
-        {
-            if (swModel == null) return;
-            if (swModel.IsOpenedReadOnly()) return;
-
-            string pathName = swModel.GetPathName();
-            if (processedDocuments.Contains(pathName)) return;
-
-            swDocumentTypes_e docType = (swDocumentTypes_e)swModel.GetType();
-            if (docType != swDocumentTypes_e.swDocPART && docType != swDocumentTypes_e.swDocASSEMBLY) return;
-
-            if (!Properties.Settings.Default.UpdateAllFiles && !openDocuments.Contains(pathName) && CheckVersionIsCurrent(swModel)) return;
-
-            ActivateDocument(pathName);
-
-            UpdateModelItems(swModel);
-            UpdateConfigurations(swModel);
-
-            swModel.ShowNamedView2("*Isometric", 7);
-            swModel.ViewZoomtofit2();
-
-            AddVersionkey(swModel);
-
-            if (!processedDocuments.Contains(pathName)) processedDocuments.Add(pathName);
-            SaveDocument(swModel, true, !openDocuments.Contains(pathName));
-        }
-
-        /// <summary>
-        /// Updates a model using a given filename using the application settings
-        /// </summary>
-        /// <param name="fileName">Full path of the file to update</param>
-        public void UpdateModel(string fileName)
-        {
-            if (!File.Exists(fileName)) return;
-
-            FileInfo fi = new FileInfo(fileName);
-            if (fi.IsReadOnly) return;
-
-            UpdateModel(OpenDocument(fileName));
-        }
-
-        /// <summary>
-        /// Update the Model specific items in a Model Document
-        /// </summary>
-        /// <param name="swModel">Model Document to update Model Items</param>
-        private void UpdateModelItems(ModelDoc2 swModel)
+        /// <param name="swModel">Model Document to update Model Items.</param>
+        private static void UpdateModelItems(ModelDoc2 swModel)
         {
             switch (Properties.Settings.Default.HideAllTypes)
             {
@@ -727,17 +859,20 @@ namespace UpdateDocumentsAddIn
             UpdateAnnotationDisplayItems(swModel);
             UpdateDisplayItems(swModel);
 
-            if (Properties.Settings.Default.ChangeConfigurationSorting) swModel.ConfigurationManager.SortConfigurationTree(Properties.Settings.Default.ConfigurationSorting);
+            if (Properties.Settings.Default.ChangeConfigurationSorting)
+            {
+                swModel.ConfigurationManager.SortConfigurationTree(Properties.Settings.Default.ConfigurationSorting);
+            }
 
-            CheckToAddNumber(swModel, "");
+            CheckToAddNumber(swModel, string.Empty);
         }
 
         /// <summary>
         /// Configures the display of Model Geometry.
-        /// These settings are controlled at the document level
+        /// These settings are controlled at the document level.
         /// </summary>
-        /// <param name="swModel">SolidWorks document to update Model Geometry</param>
-        private void UpdateModelGeometryDisplayItems(ModelDoc2 swModel)
+        /// <param name="swModel">SolidWorks document to update Model Geometry.</param>
+        private static void UpdateModelGeometryDisplayItems(ModelDoc2 swModel)
         {
             switch (Properties.Settings.Default.DisplaySketches)
             {
@@ -781,10 +916,10 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Controls the display of a variety of reference geometry. This is all controlled at the document level
+        /// Controls the display of a variety of reference geometry. This is all controlled at the document level.
         /// </summary>
-        /// <param name="swModel">SolidWorks document to update the display parameters</param>
-        private void UpdateReferenceGeometryDisplayItems(ModelDoc2 swModel)
+        /// <param name="swModel">SolidWorks document to update the display parameters.</param>
+        private static void UpdateReferenceGeometryDisplayItems(ModelDoc2 swModel)
         {
             switch (Properties.Settings.Default.DisplayOrigins)
             {
@@ -806,8 +941,7 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            //Visibility of individual Planes is switched with UpdateFeatureManagerTree
-
+            // Visibility of individual Planes is switched with UpdateFeatureManagerTree
             switch (Properties.Settings.Default.DisplayAxis)
             {
                 case MultipleChoiceOptionEnum.Yes:
@@ -818,8 +952,7 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            //Visibility of individual Axis is switched with UpdateFeatureManagerTree
-
+            // Visibility of individual Axis is switched with UpdateFeatureManagerTree
             switch (Properties.Settings.Default.DisplayTemporaryAxis)
             {
                 case MultipleChoiceOptionEnum.Yes:
@@ -840,8 +973,7 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            //Visibility of individual Coordinate Systems is switched with UpdateFeatureManagerTree
-
+            // Visibility of individual Coordinate Systems is switched with UpdateFeatureManagerTree
             switch (Properties.Settings.Default.DisplayReferencePoints)
             {
                 case MultipleChoiceOptionEnum.Yes:
@@ -852,8 +984,7 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            //Visibility of individual ReferencePoints is switched with UpdateFeatureManagerTree
-
+            // Visibility of individual ReferencePoints is switched with UpdateFeatureManagerTree
             switch (Properties.Settings.Default.DisplayRoutingPoints)
             {
                 case MultipleChoiceOptionEnum.Yes:
@@ -864,40 +995,42 @@ namespace UpdateDocumentsAddIn
                     break;
             }
 
-            //Visibility of individual Route Points is switched with UpdateFeatureManagerTree
+            // Visibility of individual Route Points is switched with UpdateFeatureManagerTree
         }
 
         /// <summary>
         /// Updates the scene information in a SolidWorks document.
-        /// This is unique per Display State, which means unique per Configuration
+        /// This is unique per Display State, which means unique per Configuration.
         /// </summary>
-        /// <param name="swModel">SolidWorks Document to update</param>
-        private void UpdateSceneFile(ModelDoc2 swModel)
+        /// <param name="swModel">SolidWorks Document to update.</param>
+        private static void UpdateSceneFile(ModelDoc2 swModel)
         {
-            //turn the option off to keep lights when scene changes for all lights in this model
+            // turn the option off to keep lights when scene changes for all lights in this model
             for (int i = 0; i < swModel.GetLightSourceCount(); i++)
             {
                 swModel.Extension.SetKeepLightInRenderScene(i, false);
-
             }
 
-            //if a new scene has been specified, replace it with the specified scene
+            // if a new scene has been specified, replace it with the specified scene
             if (Properties.Settings.Default.ChangeScene && File.Exists(Properties.Settings.Default.SceneFile))
             {
                 swModel.Extension.InsertScene(Properties.Settings.Default.SceneFile);
             }
-
         }
 
         /// <summary>
-        /// Update a SpeedPak Configuration
+        /// Update a SpeedPak Configuration.
         /// </summary>
-        /// <param name="swModel">Model Document containing the SpeedPak configuration</param>
-        /// <param name="configuration">Name of the SpeedPak configuration</param>
-        private void UpdateSpeedPakConfiguration(ModelDoc2 swModel, string configuration)
+        /// <param name="swModel">Model Document containing the SpeedPak configuration.</param>
+        /// <param name="configuration">Name of the SpeedPak configuration.</param>
+        private static void UpdateSpeedPakConfiguration(ModelDoc2 swModel, string configuration)
         {
             Configuration swConfiguration = swModel.GetConfigurationByName(configuration);
-            if (swConfiguration == null || !swConfiguration.IsSpeedPak()) return;
+
+            if (swConfiguration is null || !swConfiguration.IsSpeedPak())
+            {
+                return;
+            }
 
             swModel.ShowConfiguration2(configuration);
 
@@ -907,15 +1040,16 @@ namespace UpdateDocumentsAddIn
         }
 
         /// <summary>
-        /// Configures the display of each feature in the document
+        /// Configures the display of each feature in the document.
         /// </summary>
-        /// <param name="swTreeItem">Tree Item</param>
-        /// <param name="swModel">SolidWorks document to configure</param>
+        /// <param name="swTreeItem">Tree Item.</param>
+        /// <param name="swModel">SolidWorks document to configure.</param>
         private void UpdateTreeItem(TreeControlItem swTreeItem, ModelDoc2 swModel)
         {
-            if (swTreeItem == null) return;
-
-            string featureName = swTreeItem.Text;
+            if (swTreeItem is null)
+            {
+                return;
+            }
 
             switch ((swTreeControlItemType_e)swTreeItem.ObjectType)
             {
@@ -925,7 +1059,10 @@ namespace UpdateDocumentsAddIn
                 case swTreeControlItemType_e.swFeatureManagerItem_Feature:
                     Feature swFeature = (Feature)swTreeItem.Object;
 
-                    if (ExcludedFeatureTypes.Contains(swFeature.GetTypeName2())) UpdateTreeItem(swTreeItem.GetFirstChild(), swModel);
+                    if (ExcludedFeatureTypes.Contains(swFeature.GetTypeName2()))
+                    {
+                        UpdateTreeItem(swTreeItem.GetFirstChild(), swModel);
+                    }
 
                     UpdateFeature(swFeature, swModel);
                     break;
@@ -934,78 +1071,5 @@ namespace UpdateDocumentsAddIn
             swTreeItem.Expanded = false;
             UpdateTreeItem(swTreeItem.GetNext(), swModel);
         }
-
-        #endregion
-
-        #region SolidWorks IO
-
-        /// <summary>
-        /// Activates a specific document in SolidWorks
-        /// </summary>
-        /// <param name="fileName">Full pathname of the SolidWorks document to activate</param>
-        /// <param name="configurationName">Configuration name of the specified document to activate</param>
-        /// <returns>ModelDoc2 Object of the activated Document</returns>
-        public ModelDoc2 ActivateDocument(string fileName)
-        {
-            if (!File.Exists(fileName)) return null;
-
-            int errors = 0;
-            ModelDoc2 swModel = swApp.ActivateDoc3(fileName, true, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref errors);
-            swActivateDocError_e swErrors = (swActivateDocError_e)errors;
-
-            return swModel;
-        }
-
-        /// <summary>
-        /// Opens a document in SolidWorks
-        /// </summary>
-        /// <param name="fileName">Full path of the document to open</param>
-        /// <param name="configurationName">Configuration name to activate when the document is open</param>
-        /// <returns>SolidWorks document object of the file when opened</returns>
-        public ModelDoc2 OpenDocument(string fileName)
-        {
-            if (!File.Exists(fileName)) return null;
-
-            foreach (ModelDoc2 openModelDoc in swApp.GetDocuments())
-            {
-                if (Compare(openModelDoc.GetPathName(), fileName)) return openModelDoc;
-            }
-
-            swOpenDocOptions_e openOptions = swOpenDocOptions_e.swOpenDocOptions_Silent;
-            int errors = 0;
-            int warnings = 0;
-
-            ModelDoc2 swModel = swApp.OpenDoc6(fileName, (int)SolidWorksDocumentTypes.GetDocumentType(fileName), (int)openOptions, "", ref errors, ref warnings);
-
-            swFileLoadError_e swErrors = (swFileLoadError_e)errors;
-            swFileLoadWarning_e swWarnings = (swFileLoadWarning_e)warnings;
-
-            return swModel;
-        }
-
-        /// <summary>
-        /// Saves a SolidWorks document object
-        /// </summary>
-        /// <param name="swModel">SolidWorks document object to save</param>
-        /// <param name="rebuild">True to rebuild the document before saving</param>
-        /// <param name="close">True to close the document after saving</param>
-        public void SaveDocument(ModelDoc2 swModel, bool rebuild = true, bool close = true)
-        {
-            if (rebuild) swModel.ForceRebuild3(true);
-
-            swSaveAsOptions_e options = swSaveAsOptions_e.swSaveAsOptions_Silent;
-            int errors = 0;
-            int warnings = 0;
-
-            bool saved = swModel.Save3((int)options, ref errors, ref warnings);
-
-            swFileSaveError_e swErrors = (swFileSaveError_e)errors;
-            swFileSaveWarning_e swWarnings = (swFileSaveWarning_e)warnings;
-
-            if (close) swApp.CloseDoc(swModel.GetPathName());
-        }
-
-        #endregion
-
     }
 }
