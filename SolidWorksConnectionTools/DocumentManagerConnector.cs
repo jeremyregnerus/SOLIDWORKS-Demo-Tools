@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using BaseObjects;
-using BaseObjects.Interfaces;
+using JSR.BaseClassLibrary;
 using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swdocumentmgr;
 
@@ -16,12 +14,14 @@ namespace SolidWorksConnectionTools
     /// <summary>
     /// Provides connection to the SOLIDWORKS Document Manager API.
     /// </summary>
-    public class DocumentManagerConnector : NotifyableMessenger, IApplicationConnector
+    public class DocumentManagerConnector : BaseClass, IApplicationConnector
     {
-        private const string DOCMANAGERLICENSE = "DSSOLIDWORKS:swdocmgr_general-11785-02051-00064-33793-08504-34307-00007-09968-22652-49825-39292-24451-06690-53884-61442-00819-03241-32119-37790-03110-41092-23936-19728-15693-09521-23825-18749-19757-14337-26722-56410-60638-25690-25184-1087";
+        // This is a SOLIDWORKS 2020 Document Manager License Code.
+        private const string DOCMANAGERLICENSE = "DSSOLIDWORKS:swdocmgr_general-11785-02051-00064-17409-08598-34307-00007-33928-49561-13557-53033-28223-18420-57406-16391-05185-00770-43842-20903-05306-22190-23720-19728-15693-09521-23825-18749-19757-14337-24678-54362-56554-25690-25696-965";
+
+        private readonly List<string> searchPaths = new List<string>();
 
         private SwDMApplication4 dmApp;
-        private readonly List<string> searchPaths = new List<string>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentManagerConnector"/> class.
@@ -43,7 +43,18 @@ namespace SolidWorksConnectionTools
         /// <summary>
         /// Gets the Document Manager object.
         /// </summary>
-        public SwDMApplication4 DmApp { get => dmApp; private set => SetValue(value, ref dmApp); }
+        public SwDMApplication4 DmApp
+        {
+            get => dmApp;
+
+            private set
+            {
+                if (SetValue(value, ref dmApp))
+                {
+                    NotifyPropertiesChanged(new string[] { nameof(IsLoaded), nameof(Version) });
+                }
+            }
+        }
 
         /// <summary>
         /// Gets a value indicating whether the Document Manager is loaded.
@@ -199,11 +210,14 @@ namespace SolidWorksConnectionTools
         /// <param name="paths">A List of paths to add.</param>
         public void AddSearchPaths(IEnumerable<string> paths)
         {
-            foreach (string path in paths)
+            if (paths != null)
             {
-                if (!searchPaths.Contains(path))
+                foreach (string path in paths)
                 {
-                    searchPaths.Add(path);
+                    if (!searchPaths.Contains(path))
+                    {
+                        searchPaths.Add(path);
+                    }
                 }
             }
         }

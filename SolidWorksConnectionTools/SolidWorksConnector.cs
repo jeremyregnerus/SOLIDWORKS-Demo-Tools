@@ -7,8 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using BaseObjects;
-using BaseObjects.Interfaces;
+using JSR.BaseClassLibrary;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swdocumentmgr;
@@ -18,7 +17,7 @@ namespace SolidWorksConnectionTools
     /// <summary>
     /// Provides connection to the SolidWorks application API.
     /// </summary>
-    public class SolidWorksConnector : NotifyableMessenger, IApplicationConnector
+    public class SolidWorksConnector : BaseClass, IApplicationConnector
     {
         /// <summary>
         /// File extension used by SolidWorks Part Documents.
@@ -59,7 +58,17 @@ namespace SolidWorksConnectionTools
         /// <summary>
         /// Gets the SolidWorks application associated with this class.
         /// </summary>
-        public SldWorks SwApp { get => swApp; private set => SetValue(value, ref swApp); }
+        public SldWorks SwApp
+        {
+            get => swApp;
+            private set
+            {
+                if (SetValue(value, ref swApp))
+                {
+                    NotifyPropertiesChanged(new string[] { nameof(IsLoaded), nameof(Version) });
+                }
+            }
+        }
 
         /// <summary>
         /// Gets a value indicating whether the SolidWorks application is loaded.
@@ -243,12 +252,13 @@ namespace SolidWorksConnectionTools
         /// <param name="swModel">A <see cref="ModelDoc2"/> reference to the document to close.</param>
         public void CloseDocument(ModelDoc2 swModel)
         {
-            CloseDocument(swModel.GetPathName());
-
-            if (swModel != null)
+            if (swModel is null)
             {
-                swModel.Visible = false;
+                return;
             }
+
+            CloseDocument(swModel.GetPathName());
+            swModel.Visible = false;
         }
 
         /// <summary>
@@ -370,15 +380,18 @@ namespace SolidWorksConnectionTools
         /// </summary>
         /// <param name="swModel">A <see cref="ModelDoc2"/> reference to the document to save.</param>
         /// <returns>True if the document was succesfully saved, otherwise false.</returns>
-        public bool SaveDocument(ModelDoc2 swModel)
+        public static bool SaveDocument(ModelDoc2 swModel)
         {
+            if (swModel is null)
+            {
+                return false;
+            }
+
             swSaveAsOptions_e options = swSaveAsOptions_e.swSaveAsOptions_Silent;
             int errors = 0;
             int warnings = 0;
 
-            bool saved = swModel.Save3((int)options, ref errors, ref warnings);
-
-            return saved;
+            return swModel.Save3((int)options, ref errors, ref warnings);
         }
 
         /// <summary>
@@ -390,6 +403,11 @@ namespace SolidWorksConnectionTools
         /// <returns>True if the document was succesfully saved, otherwise false.</returns>
         public bool SaveDocument(ModelDoc2 swModel, bool rebuild, bool close)
         {
+            if (swModel is null)
+            {
+                return false;
+            }
+
             if (rebuild)
             {
                 swModel.EditRebuild3();

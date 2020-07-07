@@ -1,17 +1,23 @@
-﻿using EPDM.Interop.epdm;
+﻿// <copyright file="SerialNumberGenerator.cs" company="Dassault Systemes, SOLIDWORKS">
+// Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
+// </copyright>
+
 using System;
 using System.Runtime.InteropServices;
+using EPDM.Interop.epdm;
+using JSR.NumberGenerator;
 
 namespace EPDMSerialNumber
 {
-    [Guid("657D8783-5055-43C4-A365-AD1BD00AEB02"), ComVisible(true)]
+    /// <summary>
+    /// Provides serial number generation for SOLIDWORKS EPDM.
+    /// </summary>
+    [Guid("657D8783-5055-43C4-A365-AD1BD00AEB02")]
+    [ComVisible(true)]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "Objects provided by SOLIDWORKS EPDM")]
     public class SerialNumberGenerator : IEdmAddIn5
     {
-        const int secondsInAMinute = 60;
-        const int secondsInAnHour = 3600;
-        const int secondsInADay = 86400;
-        const int secondsInAYear = 31622400;
-
+        /// <inheritdoc/>
         public void GetAddInInfo(ref EdmAddInInfo poInfo, IEdmVault5 poVault, IEdmCmdMgr5 poCmdMgr)
         {
             poInfo.mbsAddInName = "Serial Number Generator";
@@ -25,6 +31,7 @@ namespace EPDMSerialNumber
             poCmdMgr.AddHook(EdmCmdType.EdmCmd_SerialNo);
         }
 
+        /// <inheritdoc/>
         public void OnCmd(ref EdmCmd poCmd, ref EdmCmdData[] ppoData)
         {
             int index = ppoData.GetLowerBound(0);
@@ -36,27 +43,11 @@ namespace EPDMSerialNumber
 
                 while (index <= last)
                 {
-                    ppoData[index].mbsStrData1 = GetSerialNumber(date);
+                    ppoData[index].mbsStrData1 = SerialNumber.GetSerialNumber(date);
                     date.AddSeconds(1);
                     index++;
                 }
             }
-        }
-
-        private static string GetSerialNumber(DateTime date)
-        {
-            long year = (date.Year % 1000) * 100000000;
-            long day = (date.DayOfYear - 1) * secondsInADay;
-            long hour = date.Hour * secondsInAnHour;
-            long minute = date.Minute * secondsInAMinute;
-            long second = date.Second;
-
-            long secondOfYear = year + day + hour + minute + second;
-
-            string serialnumber = secondOfYear.ToString();
-            serialnumber = serialnumber.Insert(serialnumber.Length - 5, "-");
-
-            return serialnumber;
         }
     }
 }
