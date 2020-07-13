@@ -107,7 +107,7 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Gets the Reset Settings Command.
         /// </summary>
-        public DelegateCommand ResetSettingsCommand => resetSettingsCommand ?? (resetSettingsCommand = new DelegateCommand(() => Settings = new Settings()));
+        public DelegateCommand ResetSettingsCommand => resetSettingsCommand ?? (resetSettingsCommand = new DelegateCommand(ResetSettings));
 
         /// <summary>
         /// Gets the Select Drafting Standard Command.
@@ -202,6 +202,12 @@ namespace UpdateDocumentsAddIn
             {
                 MessageBox.Show(ex.Message, "Export Failed", MessageBoxButton.OK);
             }
+        }
+
+        private void ResetSettings()
+        {
+            Settings = new Settings();
+            SaveSettings();
         }
 
         /// <summary>
