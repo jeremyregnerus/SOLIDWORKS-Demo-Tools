@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Property Manager", "Propert
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPDMSerialNumber", "EPDMSerialNumber\EPDMSerialNumber.csproj", "{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocumentTypes", "DocumentTypes\DocumentTypes.csproj", "{1619D834-9543-4190-8AE1-F4D1657F9C54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

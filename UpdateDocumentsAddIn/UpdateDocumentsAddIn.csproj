@@ -91,25 +91,17 @@
     <Compile Include="Converters\MultipleChoiceOptionToBooleanConverter.cs" />
     <Compile Include="MultipleChoiceOptionEnum.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-    <Compile Include="Reporting.cs" />
     <Compile Include="SelectConfiguration.xaml.cs">
       <DependentUpon>SelectConfiguration.xaml</DependentUpon>
     </Compile>
     <Compile Include="Settings.cs" />
-    <Compile Include="SettingsControls.cs" />
-    <Compile Include="SolidWorksDocumentTypes.cs" />
     <Compile Include="TaskPaneHost.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="TaskPaneHost.Designer.cs">
       <DependentUpon>TaskPaneHost.cs</DependentUpon>
     </Compile>
-    <Compile Include="UpdateDocuments.cs" />
+    <Compile Include="AddIn.cs" />
     <Compile Include="UpdateDocumentsView.xaml.cs">
       <DependentUpon>UpdateDocumentsView.xaml</DependentUpon>
     </Compile>
@@ -155,6 +147,8 @@
     <Resource Include="Icons\Refresh.png" />
     <Resource Include="Icons\Save.png" />
     <Resource Include="Icons\SaveReport.png" />
+    <Resource Include="Icons\Reload.png" />
+    <Resource Include="Icons\SaveAs.png" />
     <Content Include="Icons\UpdateSolidWorks.bmp">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -163,11 +157,6 @@
     <AdditionalFiles Include="..\stylecop.json">
       <Link>stylecop.json</Link>
     </AdditionalFiles>
-    <None Include="app.config" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.FxCopAnalyzers">
@@ -203,7 +192,9 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>set FMWK="v4.0.30319"
+    <PostBuildEvent>REM IF "$(ConfigurationName)" == "Debug" GOTO END
+
+set FMWK="v4.0.30319"
 GOTO REG
 
 :REG

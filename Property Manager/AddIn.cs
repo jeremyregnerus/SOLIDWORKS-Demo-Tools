@@ -1,4 +1,4 @@
-﻿// <copyright file="PropertyManagerAddin.cs" company="Dassault Systemes, SOLIDWORKS">
+﻿// <copyright file="AddIn.cs" company="Dassault Systemes, SOLIDWORKS">
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
@@ -20,9 +20,9 @@ namespace PropertyManager
     /// </summary>
     [Guid("51821ADA-30CD-4071-A694-595EAC536F1C")]
     [ComVisible(true)]
-    [SwAddin(Description = "Create and Modify specific Custom Property information", Title = "SolidWorks Custom Property Manager", LoadAtStartup = true)]
+    [SwAddin(Description = "Create and Modify specific Custom Property information", Title = "Custom Property Manager", LoadAtStartup = true)]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "Addin will recieve values from SOLIDWORKS")]
-    public class PropertyManagerAddin : ISwAddin
+    public class AddIn : ISwAddin
     {
         // this integer is provided by SolidWorks to identify this addin.
         private int swCookie;

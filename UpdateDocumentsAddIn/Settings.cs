@@ -2,20 +2,13 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
-using System;
 using System.Collections.Generic;
-using System.Data.SqlTypes;
-using System.IO;
-using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Security.Cryptography;
 using System.Text;
-using System.Windows;
-using System.Windows.Documents;
 using JSR.BaseClassLibrary;
-using JSR.Serialization;
-using SolidWorks.Interop.sldworks;
 
 namespace UpdateDocumentsAddIn
 {
@@ -25,7 +18,7 @@ namespace UpdateDocumentsAddIn
     [DataContract]
     public class Settings : BaseClass
     {
-        private static readonly string SettingsFilePath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "SOLIDWORKS Demo Tools", "update documents settings.xml");
+        private string settingsKey;
 
         [DataMember]
         private bool updateAssemblyComponents = true;
@@ -79,10 +72,10 @@ namespace UpdateDocumentsAddIn
         private MultipleChoiceOptionEnum showRoutingPoints = MultipleChoiceOptionEnum.NoChange;
 
         [DataMember]
-        private MultipleChoiceOptionEnum displayCenterofGravity = MultipleChoiceOptionEnum.No;
+        private MultipleChoiceOptionEnum displayCenterofMass = MultipleChoiceOptionEnum.No;
 
         [DataMember]
-        private MultipleChoiceOptionEnum showCenterofGravity = MultipleChoiceOptionEnum.NoChange;
+        private MultipleChoiceOptionEnum showCenterofMass = MultipleChoiceOptionEnum.NoChange;
 
         [DataMember]
         private MultipleChoiceOptionEnum displaySketches = MultipleChoiceOptionEnum.No;
@@ -100,13 +93,16 @@ namespace UpdateDocumentsAddIn
         private MultipleChoiceOptionEnum showCurves = MultipleChoiceOptionEnum.NoChange;
 
         [DataMember]
-        private bool changeFeatureManagerWidth = true;
-
-        [DataMember]
         private int featureManagerWidth = 227;
 
         [DataMember]
         private bool collapseFlyoutFeatureManager = true;
+
+        [DataMember]
+        private MultipleChoiceOptionEnum featureFreezeBar = MultipleChoiceOptionEnum.No;
+
+        [DataMember]
+        private MultipleChoiceOptionEnum showFlatTreeView = MultipleChoiceOptionEnum.NoChange;
 
         [DataMember]
         private MultipleChoiceOptionEnum doNotShowConfigurationOrDisplayStateNamesIfOnlyOneExist = MultipleChoiceOptionEnum.NoChange;
@@ -190,41 +186,51 @@ namespace UpdateDocumentsAddIn
         private MultipleChoiceOptionEnum displayCameras = MultipleChoiceOptionEnum.No;
 
         [DataMember]
-        private bool changeDisplayStyle = false;
-
-        [DataMember]
-        private int displayStyle = 1;
+        private int displayStyle = 5;
 
         [DataMember]
         private MultipleChoiceOptionEnum enablePerspectiveView = MultipleChoiceOptionEnum.NoChange;
 
         [DataMember]
-        private bool changeScene = false;
-
-        [DataMember]
         private string scenefileLocation = string.Empty;
-
-        [DataMember]
-        private bool changeConfigurationSorting = false;
 
         [DataMember]
         private int configurationSorting = 1;
 
         [DataMember]
-        private bool addFicticiouPartNumber = false;
-
-        [DataMember]
-        private string partNumberProperty = string.Empty;
+        private string partNumberProperty = "Number";
 
         [DataMember]
         private MultipleChoiceOptionEnum hideAllTypes = MultipleChoiceOptionEnum.No;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Settings"/> class.
+        /// </summary>
+        public Settings()
+        {
+            UpdateSettingsKey();
+        }
+
+        /// <summary>
+        /// Gets the key string for the current settings.
+        /// </summary>
+        public string SettingsKey
+        {
+            get => settingsKey;
+
+            private set
+            {
+                settingsKey = value;
+                NotifyPropertyChanged(nameof(SettingsKey));
+            }
+        }
 
         // Assembly Settings
 
         /// <summary>
         /// Gets or sets a value indicating whether or not to update the components within an assembly.
         /// </summary>
-        public bool UdateAssemblyComponents { get => updateAssemblyComponents; set => SetValue(value, ref updateAssemblyComponents); }
+        public bool UpdateAssemblyComponents { get => updateAssemblyComponents; set => SetValue(value, ref updateAssemblyComponents); }
 
         /// <summary>
         /// Gets or sets a value indicating whether or not to force all components to udpate regardless if they've already been updated.
@@ -234,7 +240,7 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Gets or sets a value indicating whether or not to update components that are suppressed, lightweight, or otherwise not loaded within an assembly.
         /// </summary>
-        public bool UpodateSuppressedAndUloadedComponents { get => updateSuppressedAndUnloadedComponents; set => SetValue(value, ref updateSuppressedAndUnloadedComponents); }
+        public bool UpdateSuppressedAndUloadedComponents { get => updateSuppressedAndUnloadedComponents; set => SetValue(value, ref updateSuppressedAndUnloadedComponents); }
 
         /// <summary>
         /// Gets or sets an option indicating whether Origins should be displayed from the View menu.
@@ -249,14 +255,12 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Gets or sets an option indicating whether Planes should be displayed from the View menu.
         /// </summary>
-        public MultipleChoiceOptionEnum DisplayPlanes { get => DisplayPlanes; set => SetValue(value, ref displayPlanes); }
+        public MultipleChoiceOptionEnum DisplayPlanes { get => displayPlanes; set => SetValue(value, ref displayPlanes); }
 
         /// <summary>
         /// Gets or sets an option indicating whether Planes should be individually hidden or shown.
         /// </summary>
         public MultipleChoiceOptionEnum ShowPlanes { get => showPlanes; set => SetValue(value, ref showPlanes); }
-
-        // TODO: This option has been moved to the reference geometry settings.
 
         /// <summary>
         /// Gets or sets an option indicating whether Live Section Planes should be displayed from the View menu.
@@ -308,17 +312,15 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         public MultipleChoiceOptionEnum ShowRoutingPoints { get => showRoutingPoints; set => SetValue(value, ref showRoutingPoints); }
 
-        // TODO: These center of gravity options are new and not yet incorporated.
-
         /// <summary>
         /// Gets or sets an option indicating whether Center of Gravity symbols should be displayed from the View menu.
         /// </summary>
-        public MultipleChoiceOptionEnum DisplayCenterofGravity { get => displayCenterofGravity; set => SetValue(value, ref displayCenterofGravity); }
+        public MultipleChoiceOptionEnum DisplayCenterofMass { get => displayCenterofMass; set => SetValue(value, ref displayCenterofMass); }
 
         /// <summary>
         /// Gets or sets an option indicating whether Center of Gravity symbols should be individually hidden or shown.
         /// </summary>
-        public MultipleChoiceOptionEnum ShowCenterofGravity { get => showCenterofGravity; set => SetValue(value, ref showCenterofGravity); }
+        public MultipleChoiceOptionEnum ShowCenterOfMass { get => showCenterofMass; set => SetValue(value, ref showCenterofMass); }
 
         // Model Geometry Settings
 
@@ -348,11 +350,6 @@ namespace UpdateDocumentsAddIn
         public MultipleChoiceOptionEnum ShowCurves { get => showCurves; set => SetValue(value, ref showCurves); }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the width of the Feature Manager should be changed.
-        /// </summary>
-        public bool ChangeFeatureManagerWidth { get => changeFeatureManagerWidth; set => SetValue(value, ref changeFeatureManagerWidth); }
-
-        /// <summary>
         /// Gets or sets the desired width of the Feature Manager in pixels.
         /// </summary>
         public int FeatureManagerWidth { get => featureManagerWidth; set => SetValue(value, ref featureManagerWidth); }
@@ -362,7 +359,15 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         public bool CollapseFlyoutFeatureManager { get => collapseFlyoutFeatureManager; set => SetValue(value, ref collapseFlyoutFeatureManager); }
 
-        // TODO: This is a new option that needs to be added.
+        /// <summary>
+        /// Gets or sets an option indicating whether the Feature Freeze bar should be rolled back or forward.
+        /// </summary>
+        public MultipleChoiceOptionEnum FeatureFreezeBar { get => featureFreezeBar; set => SetValue(value, ref featureFreezeBar); }
+
+        /// <summary>
+        /// Gets or sets an option indicating whether the Tree should be flattened.
+        /// </summary>
+        public MultipleChoiceOptionEnum ShowFlatTreeView { get => showFlatTreeView; set => SetValue(value, ref showFlatTreeView); }
 
         /// <summary>
         /// Gets or sets an option indicating whether the option to not show display or configuration names if only one exists is enabled.
@@ -387,7 +392,7 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Gets or sets an option indicating whether Component Names should be displayed in the Feature Manager.
         /// </summary>
-        public MultipleChoiceOptionEnum ShowComponentsNames { get => showComponentNames; set => SetValue(value, ref showComponentNames); }
+        public MultipleChoiceOptionEnum ShowComponentNames { get => showComponentNames; set => SetValue(value, ref showComponentNames); }
 
         /// <summary>
         /// Gets or sets an option indicating whether Component Descriptions should be displayed in the Feature Manager.
@@ -505,13 +510,6 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         public MultipleChoiceOptionEnum DisplayCameras { get => displayCameras; set => SetValue(value, ref displayCameras); }
 
-        // TODO: Determine if a single int can include the option for no change.
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the display style should be changed.
-        /// </summary>
-        public bool ChangeDisplayStyle { get => changeDisplayStyle; set => SetValue(value, ref changeDisplayStyle); }
-
         /// <summary>
         /// Gets or sets a value indicating which display style to use.
         /// </summary>
@@ -523,22 +521,11 @@ namespace UpdateDocumentsAddIn
         public MultipleChoiceOptionEnum EnablePerspectiveView { get => enablePerspectiveView; set => SetValue(value, ref enablePerspectiveView); }
 
         /// <summary>
-        /// Gets or sets a value indicating whether or not to change the scene.
-        /// </summary>
-        public bool ChangeScene { get => changeScene; set => SetValue(value, ref changeScene); }
-
-        /// <summary>
         /// Gets or sets the scene file to use when changing the scene.
         /// </summary>
         public string SceneFileLocation { get => scenefileLocation; set => SetValue(value, ref scenefileLocation); }
 
         // Configuration settings
-        // TODO: Determine if a single int can be used and include not sorting.
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the configurations should be sorted.
-        /// </summary>
-        public bool ChangeConfigurationSorting { get => changeConfigurationSorting; set => SetValue(value, ref changeConfigurationSorting); }
 
         /// <summary>
         /// Gets or sets a value indicating the order in which configurations should be sorted.
@@ -546,13 +533,6 @@ namespace UpdateDocumentsAddIn
         public int ConfigurationSorting { get => configurationSorting; set => SetValue(value, ref configurationSorting); }
 
         // Other settings
-
-        // TODO: Change this to when the part number property name is empty to not add a part number, when one is present add a number.
-
-        /// <summary>
-        /// Gets or sets a value indicating whether or not to add a ficticious part number.
-        /// </summary>
-        public bool AddFicticiousPartNumber { get => addFicticiouPartNumber; set => SetValue(value, ref addFicticiouPartNumber); }
 
         /// <summary>
         /// Gets or sets the name of the custom property to add the ficticious part number to.
@@ -564,72 +544,97 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         public MultipleChoiceOptionEnum HideAllTypes { get => hideAllTypes; set => SetValue(value, ref hideAllTypes); }
 
-        /// <summary>
-        /// Gets a key specifiying the unique settings that have been applied to the file.
-        /// </summary>
-        /// <param name="solidWorksVersion">The version of SolidWorks that is running the addin.</param>
-        /// <returns>An MD5 hash string created from the settings used.</returns>
-        public string GetUpdateKey(int solidWorksVersion)
+        /// <inheritdoc/>
+        protected override bool SetValue<T>(T value, ref T backingField, [CallerMemberName] string propertyName = null)
         {
-            List<string> list = new List<string>() { solidWorksVersion.ToString(), Assembly.GetExecutingAssembly().GetName().Version.ToString() };
-
-            foreach (PropertyInfo prop in GetType().GetRuntimeProperties().Where(p => p.CanRead))
+            if (base.SetValue(value, ref backingField, propertyName))
             {
-                list.Add(prop.GetValue(this).ToString());
+                UpdateSettingsKey();
+                return true;
             }
 
-            return GetMd5(string.Join(", ", list));
+            return false;
+        }
+
+        [OnDeserialized]
+        private void OnDeserialized(StreamingContext sc)
+        {
+            UpdateSettingsKey();
         }
 
         /// <summary>
-        /// Loads the settings from the roaming appdata folder.
+        /// Sets the <see cref="SettingsKey"/> to the current settings that have been selected.
         /// </summary>
-        /// <returns>The saved settings.</returns>
-        public static Settings Load()
+        private void UpdateSettingsKey()
         {
-            try
+            List<string> list = new List<string>()
             {
-                if (File.Exists(SettingsFilePath))
-                {
-                    DataContractFileSerializer<Settings> serializer = new DataContractFileSerializer<Settings>();
-                    return serializer.LoadFile(SettingsFilePath);
-                }
-                else
-                {
-                    return new Settings();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-                return new Settings();
-            }
-        }
+                AddIn.SolidWorks.GetLatestSupportedFileVersion().ToString(),
+                Assembly.GetExecutingAssembly().GetName().Version.ToString(),
+                updateAssemblyComponents.ToString(),
+                forceUpdateAssemblyComponents.ToString(),
+                updateSuppressedAndUnloadedComponents.ToString(),
+                displayOrigins.ToString(),
+                showOrigins.ToString(),
+                displayPlanes.ToString(),
+                showPlanes.ToString(),
+                displayLiveSectionPlanes.ToString(),
+                displayAxis.ToString(),
+                showAxis.ToString(),
+                displayTemporaryAxis.ToString(),
+                displayCoordinateSystem.ToString(),
+                showCoordinateSystem.ToString(),
+                displayReferencePoints.ToString(),
+                showReferencePoints.ToString(),
+                displayRoutingPoints.ToString(),
+                showRoutingPoints.ToString(),
+                displayCenterofMass.ToString(),
+                showCenterofMass.ToString(),
+                displaySketches.ToString(),
+                showSketches.ToString(),
+                displaySketchRelationships.ToString(),
+                displayCurves.ToString(),
+                showCurves.ToString(),
+                featureManagerWidth.ToString(),
+                collapseFlyoutFeatureManager.ToString(),
+                featureFreezeBar.ToString(),
+                showFlatTreeView.ToString(),
+                doNotShowConfigurationOrDisplayStateNamesIfOnlyOneExist.ToString(),
+                showDisplayStateNames.ToString(),
+                showFeatureNames.ToString(),
+                showFeatureDescriptions.ToString(),
+                showComponentNames.ToString(),
+                showComponentDescriptions.ToString(),
+                showComponentConfigurationNames.ToString(),
+                showComponentConfigurationDescriptions.ToString(),
+                groupComponentsInAssemblyTree.ToString(),
+                alwaysDisplayTextSameSize.ToString(),
+                displayAnnotations.ToString(),
+                annotationsUseAssemblySettings.ToString(),
+                showDimensionNames.ToString(),
+                showFeatureDimensions.ToString(),
+                showDimXpertDimensions.ToString(),
+                displayCosmeticThreads.ToString(),
+                showCosmeticThreads.ToString(),
+                displayShadedCosmeticThreads.ToString(),
+                changeDraftingStandard.ToString(),
+                draftingStandardLocation,
+                removeAppearancesFromDocument.ToString(),
+                removeAppearancesFromAssemblyComponents.ToString(),
+                removeAppearancesFromFeatures.ToString(),
+                removeAppearancesFromBodies.ToString(),
+                removeAppearancesFromFaces.ToString(),
+                displayLights.ToString(),
+                displayCameras.ToString(),
+                displayStyle.ToString(),
+                enablePerspectiveView.ToString(),
+                scenefileLocation,
+                configurationSorting.ToString(),
+                partNumberProperty,
+                hideAllTypes.ToString(),
+            };
 
-        /// <summary>
-        /// Saves a <see cref="Settings"/> file to the roaming appdata folder.
-        /// </summary>
-        /// <param name="settings">Settings to save.</param>
-        public static void Save(Settings settings)
-        {
-            try
-            {
-                if (settings != null)
-                {
-                    if (!Directory.Exists(Path.GetDirectoryName(SettingsFilePath)))
-                    {
-                        Directory.CreateDirectory(Path.GetDirectoryName(SettingsFilePath));
-                    }
-
-                    DataContractFileSerializer<Settings> serializer = new DataContractFileSerializer<Settings>();
-                    serializer.SaveFile(settings, SettingsFilePath);
-                    settings.AcceptChanges();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            SettingsKey = GetMd5(string.Join(", ", list));
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "Not used for encryption purposes.")]

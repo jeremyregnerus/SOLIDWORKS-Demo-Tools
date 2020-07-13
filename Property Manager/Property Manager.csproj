@@ -97,12 +97,12 @@
     <Compile Include="Converters\ListStringToStringConverter.cs" />
     <Compile Include="Converters\StringExistsToVisibilityConverter.cs" />
     <Compile Include="Converters\StringToDateConverter.cs" />
-    <Compile Include="ISettings.cs" />
-    <Compile Include="ITaskPaneViewModel.cs" />
+    <Compile Include="Interfaces\ISettings.cs" />
+    <Compile Include="Interfaces\ITaskPaneViewModel.cs" />
     <Compile Include="Mocks\SettingsMock.cs" />
     <Compile Include="Mocks\TaskPaneViewModelMock.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="PropertyManagerAddin.cs" />
+    <Compile Include="AddIn.cs" />
     <Compile Include="SettingsView.xaml.cs">
       <DependentUpon>SettingsView.xaml</DependentUpon>
     </Compile>

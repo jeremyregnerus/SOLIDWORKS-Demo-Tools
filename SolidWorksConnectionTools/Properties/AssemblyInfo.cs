@@ -14,7 +14,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Dassault Systemes SOLIDWORKS")]
 [assembly: AssemblyProduct("SolidWorks Connection Tools")]
-[assembly: AssemblyCopyright("2019")]
+[assembly: AssemblyCopyright("2020")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DocumentTypes</name>
+    </assembly>
+    <members>
+        <member name="T:DocumentTypes.SolidWorksDocumentManagerTypes">
+            <summary>
+            Get Document Manager document types.
+            </summary>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentManagerTypes.GetDocumentType(System.String)">
+            <summary>
+            Gets a Document Manager type based on a filepath's extension.
+            </summary>
+            <param name="filePath">Filepath to get the extension from.</param>
+            <returns>A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</returns>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentManagerTypes.GetDocumentType(SolidWorks.Interop.swconst.swDocumentTypes_e)">
+            <summary>
+            Gets a Document Manager document type based on a SolidWorks document type.
+            </summary>
+            <param name="documentType">A <see cref="T:DocumentTypes.SolidWorksDocumentTypes"/>.</param>
+            <returns>A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</returns>
+        </member>
+        <member name="T:DocumentTypes.SolidWorksDocumentTypes">
+            <summary>
+            Get SolidWorks document Types.
+            </summary>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetDocumentType(System.String)">
+            <summary>
+            Gets a SolidWorks document type based on a filepath's extension.
+            </summary>
+            <param name="filePath">Filepath to to get the extension from.</param>
+            <returns>A <see cref="T:SolidWorks.Interop.swconst.swDocumentTypes_e"/>.</returns>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetDocumentType(SolidWorks.Interop.swdocumentmgr.SwDmDocumentType)">
+            <summary>
+            Gets a SolidWorks document type based on a Document Manager document type.
+            </summary>
+            <param name="documentType">A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</param>
+            <returns>A <see cref="T:SolidWorks.Interop.swconst.swDocumentTypes_e"/>.</returns>
+        </member>
+        <member name="T:DocumentTypes.SolidWorksExtensions">
+            <summary>
+            Contains the SolidWorks Document file extensions.
+            </summary>
+        </member>
+        <member name="F:DocumentTypes.SolidWorksExtensions.Part">
+            <summary>
+            The SolidWorks Part document file extension.
+            </summary>
+        </member>
+        <member name="F:DocumentTypes.SolidWorksExtensions.Assembly">
+            <summary>
+            The SolidWorks Assembly document file extension.
+            </summary>
+        </member>
+        <member name="F:DocumentTypes.SolidWorksExtensions.Drawing">
+            <summary>
+            The SolidWorks Drawing document file extension.
+            </summary>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksExtensions.GetExtension(SolidWorks.Interop.swconst.swDocumentTypes_e)">
+            <summary>
+            Gets a file extension based on a SolidWorks document type.
+            </summary>
+            <param name="documentType">A <see cref="T:SolidWorks.Interop.swconst.swDocumentTypes_e"/>.</param>
+            <returns>A file extension.</returns>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksExtensions.GetExtension(SolidWorks.Interop.swdocumentmgr.SwDmDocumentType)">
+            <summary>
+            Gets a file extension based on a Document Mananger document type.
+            </summary>
+            <param name="documentType">A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</param>
+            <returns>A file extension.</returns>
+        </member>
+    </members>
+</doc>

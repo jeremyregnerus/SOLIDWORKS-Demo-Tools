@@ -1,4 +1,4 @@
-﻿// <copyright file="UpdateDocuments.cs" company="Dassault Systemes, SOLIDWORKS">
+﻿// <copyright file="AddIn.cs" company="Dassault Systemes, SOLIDWORKS">
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
@@ -8,6 +8,7 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
+using JSR.Serialization;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swpublished;
@@ -22,13 +23,17 @@ namespace UpdateDocumentsAddIn
     [ComVisible(true)]
     [SwAddin(Description = "Update SolidWorks Documents", Title = "Update SolidWorks Documents", LoadAtStartup = true)]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "All arguments are provided by SolidWorks.")]
-    public class UpdateDocuments : ISwAddin
+    public class AddIn : ISwAddin
     {
-        private SldWorks swApp;
         private int swCookie;
 
         private TaskPaneHost taskPaneHost;
         private TaskpaneView swTaskPaneView;
+
+        /// <summary>
+        /// Gets the SolidWorks application.
+        /// </summary>
+        public static SldWorks SolidWorks { get; private set; }
 
         /// <summary>
         /// Registers this addin with SolidWorks and COM.
@@ -115,10 +120,10 @@ namespace UpdateDocumentsAddIn
         /// <returns>True if connected to SolidWorks, False otherwise.</returns>
         public bool ConnectToSW(object ThisSW, int Cookie)
         {
-            swApp = (SldWorks)ThisSW;
+            SolidWorks = (SldWorks)ThisSW;
             swCookie = Cookie;
 
-            if (!swApp.SetAddinCallbackInfo2(0, this, swCookie))
+            if (!SolidWorks.SetAddinCallbackInfo2(0, this, swCookie))
             {
                 return false;
             }
@@ -135,9 +140,7 @@ namespace UpdateDocumentsAddIn
         {
             bool taskPaneRemoved = RemoveTaskPane();
 
-            Properties.Settings.Default.Save();
-
-            swApp = null;
+            SolidWorks = null;
             GC.Collect();
 
             return taskPaneRemoved;
@@ -151,17 +154,17 @@ namespace UpdateDocumentsAddIn
         {
             try
             {
-                swTaskPaneView = swApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", $"Update SolidWorks Documents - {Assembly.GetExecutingAssembly().GetName().Version}");
+                swTaskPaneView = SolidWorks.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", $"Update SolidWorks Documents - {Assembly.GetExecutingAssembly().GetName().Version}");
                 taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, string.Empty);
 
-                taskPaneHost.View = new UpdateDocumentsView(swApp);
+                taskPaneHost.View = new UpdateDocumentsView();
 
                 return true;
             }
             catch (Exception ex)
             {
                 Debug.Print(ex.Message);
-                swApp.SendMsgToUser2(ex.Message, (int)swMessageBoxIcon_e.swMbWarning, (int)swMessageBoxBtn_e.swMbOk);
+                SolidWorks.SendMsgToUser2(ex.Message, (int)swMessageBoxIcon_e.swMbWarning, (int)swMessageBoxBtn_e.swMbOk);
                 return false;
             }
         }
@@ -186,7 +189,7 @@ namespace UpdateDocumentsAddIn
             catch (Exception ex)
             {
                 Debug.Print(ex.Message);
-                swApp.SendMsgToUser2(ex.Message, (int)swMessageBoxIcon_e.swMbWarning, (int)swMessageBoxBtn_e.swMbOk);
+                SolidWorks.SendMsgToUser2(ex.Message, (int)swMessageBoxIcon_e.swMbWarning, (int)swMessageBoxBtn_e.swMbOk);
                 return false;
             }
         }

@@ -4,15 +4,15 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:UpdateDocumentsAddIn"
-             xmlns:properties="clr-namespace:UpdateDocumentsAddIn.Properties"
              xmlns:converters="clr-namespace:UpdateDocumentsAddIn.Converters"
              mc:Ignorable="d"
              d:DesignWidth="300"
-             d:DesignHeight="800"
-             d:DataContext="{d:DesignInstance Type=local:UpdateDocumentsViewModel}">
-    <UserControl.Resources>
-        <properties:Settings x:Key="properties"/>
+             d:DesignHeight="1000">
+    <UserControl.DataContext>
+        <local:UpdateDocumentsViewModel/>
+    </UserControl.DataContext>
 
+    <UserControl.Resources>
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <converters:IntegerToBooleanConverter x:Key="IntegerToBooleanConverter"/>
 
@@ -60,205 +60,143 @@
 
     <DockPanel LastChildFill="True">
 
-        <StackPanel DockPanel.Dock="Top">
-
-            <Button Command="{Binding UpdateActiveDocumentsCommand}"
+        <DockPanel DockPanel.Dock="Top"
+                   LastChildFill="False">
+            <Button Command="{Binding UpdateDocumentsCommand}"
                     ToolTip="Update the open documents in SolidWorks">
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="Icons/Go.png" />
-                    <Label Content="Update Active Documents"/>
-                </StackPanel>
+                <Image Source="Icons/Go.png" />
             </Button>
 
-            <Button Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="Icons/Open.png" />
-                    <Label Content="Import Settings"/>
-                </StackPanel>
+            <Button Command="{Binding ResetSettingsCommand}"
+                    DockPanel.Dock="Right"
+                    ToolTip="Reset to the default settings">
+                <Image Source="Icons/Refresh.png"/>
             </Button>
 
-            <Button Visibility="Collapsed">
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="Icons/Save.png" />
-                    <Label Content="Export Settings"/>
-                </StackPanel>
+            <Button Command="{Binding ExportSettingsCommand}"
+                    DockPanel.Dock="Right"
+                    ToolTip="Export settings to a file">
+                <Image Source="Icons/Save.png"/>
             </Button>
 
-            <Button Command="{Binding ResetSettingsCommand}">
-                <StackPanel Orientation="Horizontal">
-                    <Image Source="Icons/Refresh.png"/>
-                    <Label Content="Restore Default Settings"/>
-                </StackPanel>
+            <Button Command="{Binding ImportSettingsCommand}"
+                    DockPanel.Dock="Right"
+                    ToolTip="Import settings from a file">
+                <Image Source="Icons/Open.png" />
             </Button>
 
+            <!--<Button Command="{Binding SaveSettingsCommand}"
+                    DockPanel.Dock="Right"
+                    ToolTip="Save the current settings">
+                <Image Source="Icons/Save.png" />
+            </Button>-->
+
+            <!--<Button Command="{Binding LoadSettingsCommand}"
+                    DockPanel.Dock="Right"
+                    ToolTip="Reload last saved settings">
+                <Image Source="Icons/Refresh.png"/>
+            </Button>-->
+
+            <Label Content="Settings: "
+                   DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal">
+            <Label Content="Settings Key:"/>
+
+            <Label Content="{Binding Settings.SettingsKey}"/>
         </StackPanel>
 
-        <TabControl DataContext="{Binding Default, Mode=OneWay, Source={StaticResource properties}}" 
-                    Visibility="{Binding UseTabbedInterface, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
 
-            <TabItem Header="Assemblies">
 
-                <StackPanel>
-
-                    <GroupBox>
-                        <GroupBox.Header>
-                            <CheckBox Content="Update Components" IsChecked="{Binding UpdateComponents, Mode=TwoWay}"/>
-                        </GroupBox.Header>
-
-                        <StackPanel IsEnabled="{Binding UpdateComponents}">
-
-                            <CheckBox Content="Update All Files (ignore version)" IsChecked="{Binding UpdateAllFiles, Mode=TwoWay}" ToolTip="This will update every file in the assembly, even if it's already been updated using the current settings"/>
-
-                            <CheckBox Content="Update Suppressed and Unloaded files" IsChecked="{Binding UpdateSuppressedComponents, Mode=TwoWay}"/>
-
-                        </StackPanel>
-                        
-                    </GroupBox>
-
-                </StackPanel>
-
-            </TabItem>
-
-            <TabItem Header="Reference Geometry">
-                <StackPanel>
-
-                    <GroupBox Header="Origins">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayOrigins, Mode=TwoWay}" />
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowOrigins, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Planes">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayPlanes, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowPlanes, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Axis">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayAxis, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowAxis, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Temporary Axis">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayTemporaryAxis, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Coordinate Systems">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayCoordinateSystems, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowCoordinateSystems, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Reference Points">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayReferencePoints, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowReferencePoints, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Routing Points">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayRoutingPoints, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowRoutingPoints, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-                </StackPanel>
-            </TabItem>
-
-            <TabItem Header="Model Geometry">
-                <StackPanel>
-
-                    <GroupBox Header="Sketches">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplaySketches, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowSketches, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Sketch Relationships">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplaySketchRelations, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Curves">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayCurves, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowCurves, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Live Section Planes">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayLiveSectionPlanes, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                </StackPanel>
-            </TabItem>
+        <TabControl>
 
             <TabItem Header="Feature Manager">
                 <StackPanel>
 
                     <StackPanel Orientation="Horizontal">
-                        <CheckBox Content="Change Feature Manager Width: " VerticalAlignment="Center" IsChecked="{Binding ChangeFeatureManagerWidth}"/>
-                        <TextBox Width="60" HorizontalContentAlignment="Center" Text="{Binding FeatureManagerWidth}" IsEnabled="{Binding ChangeFeatureManagerWidth}" />
+
+                        <TextBlock Text="Change Feature Manager Width: "
+                                   ToolTip="Entering a value greater than 0 will set the width. 227 is the defauly width."
+                                   VerticalAlignment="Center" 
+                                   Margin="3,0"/>
+
+                        <TextBox Text="{Binding Settings.FeatureManagerWidth}"
+                                 Width="60"
+                                 HorizontalContentAlignment="Center" />
+
                     </StackPanel>
 
-                    <CheckBox Content="Collapse Flyout Feature Manager Tree" IsChecked="{Binding CollapseFlyoutFeatureManagerTree, Mode=TwoWay}"/>
+                    <!--<CheckBox Content="Collapse Flyout Feature Manager Tree"
+                              IsChecked="{Binding Settings.CollapseFlyoutFeatureManager, Mode=TwoWay}"
+                              IsEnabled="False"/>-->
+
+                    <GroupBox Header="Feature Freeze Bar">
+                        <StackPanel>
+                            <local:MultipleChoiceOption Option1="Freeze" Option2="Unfreeze" Value="{Binding Settings.FeatureFreezeBar, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!--<GroupBox Header="Show Flat Tree View"
+                              IsEnabled="False">
+                        <StackPanel>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.ShowFlatTreeView, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </GroupBox>-->
+
+                    <!--<GroupBox Header="Configuration / Display States when one exists"
+                              IsEnabled="False">
+                        <StackPanel>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.DoNotShowConfigurationOrDisplayStateNamesIfOnlyOneExist, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </GroupBox>-->
 
                     <GroupBox Header="Display State Names">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowDisplayStateNames, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowDisplayStateNames, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Feature Names">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowFeatureNames, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowFeatureNames, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Feature Descriptions">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowFeatureDescriptions, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowFeatureDescriptions, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Component Names">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowComponentNames, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowComponentNames, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Component Descriptions">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowComponentDescriptions, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowComponentDescriptions, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Component Configuration Names">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowComponentConfigurationNames, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowComponentConfigurationNames, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Component Configuration Descriptions">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding ShowComponentConfigurationDescriptions, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowComponentConfigurationDescriptions, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Group Components in Assembly Tree">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding GroupComponentsInAssemblyTree, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.GroupComponentsInAssemblyTree, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
@@ -270,179 +208,257 @@
 
                     <GroupBox Header="Always Display Text Same Size">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding AlwaysDisplayTextSameSize, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.AlwaysDisplayTextSameSize, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Display Annotations">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding DisplayAnnotations, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.DisplayAnnotations, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Annotations use Assembly Settings">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding AnnotationsUseAssemblySettings, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.AnnotationsUseAssemblySettings, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Show Dimension Names">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding ShowDimensionNames, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.ShowDimensionNames, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Show Feature Dimensions">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding ShowFeatureDimensions, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.ShowFeatureDimensions, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Show DimXpert Dimensions">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding ShowDimXpertDimensions, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.ShowDimXpertDimensions, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Cosmetic Threads">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayCosmeticThreads, Mode=TwoWay}"/>
-                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding ShowCosmeticThreads, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayCosmeticThreads, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowCosmeticThreads, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Shaded Cosmetic Threads">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayShadedCosmeticThreads, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayShadedCosmeticThreads, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
-                    <GroupBox>
-                        <GroupBox.Header>
-                            <CheckBox Content="Change Drafting Standard" IsChecked="{Binding ChangeDraftingStandard, Mode=TwoWay}"/>
-                        </GroupBox.Header>
-
-                        <Grid IsEnabled="{Binding ChangeDraftingStandard, Mode=OneWay}">
+                    <GroupBox Header="Change Drafting Standard">
+                        <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="auto"/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
 
-                            <Button Style="{StaticResource browseButton}" Click="SelectDraftingStandardFile"/>
-                            <TextBox Grid.Column="1" Text="{Binding DraftingStandardFile, Mode=TwoWay}"/>
+                            <Button Command="{Binding SelectDraftingStandardCommand}" Style="{StaticResource browseButton}"/>
+                            <TextBox Grid.Column="1" Text="{Binding Settings.DraftingStandardLocation, Mode=TwoWay}"/>
                         </Grid>
                     </GroupBox>
 
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="Appearances">
-                <StackPanel>
+            <TabItem Header="Model Display">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
 
-                    <CheckBox Content="Remove Appearances from Document" IsChecked="{Binding RemoveAppearancesFromDocument, Mode=TwoWay}"/>
+                        <GroupBox Header="Hide All Types">
+                            <local:MultipleChoiceOption Value="{Binding Settings.HideAllTypes, Mode=TwoWay}"/>
+                        </GroupBox>
 
-                    <CheckBox Content="Remove Appearances from Assembly Components" IsChecked="{Binding RemoveAppearancesFromAssemblyComponents, Mode=TwoWay}"/>
+                        <GroupBox Header="Sketches">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplaySketches, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowSketches, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
 
-                    <CheckBox Content="Remove Appearances from Features" IsChecked="{Binding RemoveAppearancesFromFeatures, Mode=TwoWay}"/>
+                        <GroupBox Header="Sketch Relationships">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplaySketchRelationships, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
 
-                    <CheckBox Content="Remove Appearances from Bodies" IsChecked="{Binding RemoveAppearancesFromBodies, Mode=TwoWay}"/>
+                        <GroupBox Header="Origins">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayOrigins, Mode=TwoWay}" />
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowOrigins, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
 
-                    <CheckBox Content="Remove Appearances from Faces" IsChecked="{Binding RemoveAppearancesFromFaces, Mode=TwoWay}"/>
+                        <GroupBox Header="Axis">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayAxis, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowAxis, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
 
-                </StackPanel>
+                        <GroupBox Header="Temporary Axis">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayTemporaryAxis, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Planes">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayPlanes, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowPlanes, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Live Section Planes">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayLiveSectionPlanes, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Curves">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayCurves, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowCurves, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Coordinate Systems">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayCoordinateSystems, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowCoordinateSystems, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Center of Mass">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayCenterofMass, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowCenterOfMass, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Reference Points">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayReferencePoints, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowReferencePoints, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Routing Points">
+                            <StackPanel>
+                                <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayRoutingPoints, Mode=TwoWay}"/>
+                                <local:MultipleChoiceOption Option1="Show All" Option2="Hide All" Value="{Binding Settings.ShowRoutingPoints, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Scene">
+            <TabItem Header="Graphics">
                 <StackPanel>
+
+                    <GroupBox Header="Display Style">
+                        <StackPanel>
+                            <RadioButton Content="Do not Change" IsChecked="{Binding Settings.DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=-1}"/>
+                            <RadioButton Content="Shaded with Edges" IsChecked="{Binding Settings.DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=5}"/>
+                            <RadioButton Content="Shaded" IsChecked="{Binding Settings.DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=4}"/>
+                            <RadioButton Content="Hidden Lines Removed" IsChecked="{Binding Settings.DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=2}"/>
+                            <RadioButton Content="Hidden Lines Visible" IsChecked="{Binding Settings.DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=3}"/>
+                            <RadioButton Content="Wireframe" IsChecked="{Binding Settings.DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=1}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Perspective View">
+                        <local:MultipleChoiceOption Value="{Binding Settings.EnablePerspectiveView, Mode=TwoWay}"/>
+                    </GroupBox>
+
+                    <GroupBox Header="Change Scene">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Command="{Binding SelectSceneFileCommand}" Style="{StaticResource browseButton}"/>
+                            <TextBox Grid.Column="1" Text="{Binding Settings.SceneFileLocation}"/>
+                        </Grid>
+                    </GroupBox>
 
                     <GroupBox Header="Lights">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayLights, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayLights, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Cameras">
                         <StackPanel>
-                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding DisplayCameras, Mode=TwoWay}"/>
+                            <local:MultipleChoiceOption Option1="Display On" Option2="Display Off" Value="{Binding Settings.DisplayCameras, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
-                    <GroupBox>
-                        <GroupBox.Header>
-                            <CheckBox Content="Change Display Style" IsChecked="{Binding ChangeDisplayStyle, Mode=TwoWay}"/>
-                        </GroupBox.Header>
+                    <GroupBox Header="Model Appearances">
+                        <StackPanel>
+                            <CheckBox Content="Remove Appearances from Document" IsChecked="{Binding Settings.RemoveAppearancesFromDocument, Mode=TwoWay}"/>
 
-                        <StackPanel IsEnabled="{Binding ChangeDisplayStyle, Mode=OneWay}">
-                            <RadioButton Content="Shaded with Edges" IsChecked="{Binding DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=5}"/>
-                            <RadioButton Content="Shaded" IsChecked="{Binding DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=4}"/>
-                            <RadioButton Content="Hidden Lines Removed" IsChecked="{Binding DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=2}"/>
-                            <RadioButton Content="Hidden Lines Visible" IsChecked="{Binding DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=3}"/>
-                            <RadioButton Content="Wireframe" IsChecked="{Binding DisplayStyle, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=1}"/>
+                            <CheckBox Content="Remove Appearances from Assembly Components" IsChecked="{Binding Settings.RemoveAppearancesFromAssemblyComponents, Mode=TwoWay}"/>
 
-                            <Separator/>
+                            <CheckBox Content="Remove Appearances from Features" IsChecked="{Binding Settings.RemoveAppearancesFromFeatures, Mode=TwoWay}"/>
 
-                            <Label Content="Perspective View"/>
+                            <CheckBox Content="Remove Appearances from Bodies" IsChecked="{Binding Settings.RemoveAppearancesFromBodies, Mode=TwoWay}"/>
 
-                            <local:MultipleChoiceOption Value="{Binding PerspectiveView, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox>
-                        <GroupBox.Header>
-                            <CheckBox Content="Change Scene" IsChecked="{Binding ChangeScene, Mode=TwoWay}"/>
-                        </GroupBox.Header>
-
-                        <Grid IsEnabled="{Binding ChangeScene, Mode=OneWay}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="auto"/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-
-                            <Button Style="{StaticResource browseButton}" Click="SelectSceneFile"/>
-                            <TextBox Grid.Column="1" Text="{Binding SceneFile}"/>
-                        </Grid>
-                    </GroupBox>
-
-                </StackPanel>
-            </TabItem>
-
-            <TabItem Header="Configurations">
-                <StackPanel>
-
-                    <!--<CheckBox Content="Update All Configurations" Margin="13,2,2,2" />-->
-
-                    <GroupBox>
-                        <GroupBox.Header>
-                            <CheckBox Content="Change Configuration Sorting" IsChecked="{Binding ChangeConfigurationSorting, Mode=TwoWay}"/>
-                        </GroupBox.Header>
-
-                        <StackPanel IsEnabled="{Binding ChangeConfigurationSorting, Mode=OneWay}">
-                            <RadioButton Content="Numeric" IsChecked="{Binding ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=1}"/>
-                            <RadioButton Content="Litteral" IsChecked="{Binding ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=2}"/>
-                            <RadioButton Content="Manual" IsChecked="{Binding ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=3}"/>
-                            <RadioButton Content="History-based" IsChecked="{Binding ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=0}"/>
+                            <CheckBox Content="Remove Appearances from Faces" IsChecked="{Binding Settings.RemoveAppearancesFromFaces, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="Others">
+            <TabItem Header="File">
+
                 <StackPanel>
+
                     <GroupBox>
                         <GroupBox.Header>
-                            <CheckBox Content="Add Ficticious Part Number" IsChecked="{Binding AddNumberProperty, Mode=TwoWay}"/>
+                            <CheckBox Content="Update Assembly Components" IsChecked="{Binding Settings.UpdateAssemblyComponents, Mode=TwoWay}"/>
                         </GroupBox.Header>
-                        <StackPanel IsEnabled="{Binding AddNumberProperty, Mode=OneWay}">
+
+                        <StackPanel IsEnabled="{Binding Settings.UpdateAssemblyComponents}">
+
+                            <CheckBox Content="Update all components regardless if updated" IsChecked="{Binding Settings.ForceUpdateAssemblyComponents, Mode=TwoWay}" ToolTip="This will update every file in the assembly, even if it's already been updated using the current settings"/>
+
+                            <CheckBox Content="Update suppressed and unloaded components" IsChecked="{Binding Settings.UpdateSuppressedAndUloadedComponents, Mode=TwoWay}"/>
+
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Add Ficticious Part Number">
+                        <StackPanel>
                             <TextBlock Text="Custom Property Field"/>
-                            <TextBox Text="{Binding NumberPropertyField, Mode=TwoWay}"/>
+                            <TextBox Text="{Binding Settings.PartNumberProperty, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
 
-                    <GroupBox Header="Hide All Types">
-                        <local:MultipleChoiceOption Value="{Binding HideAllTypes, Mode=TwoWay}"/>
+                    <GroupBox Header="Configuration Sorting">
+                        <StackPanel>
+                            <RadioButton Content="Do not Change" IsChecked="{Binding Settings.ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=-1}"/>
+                            <RadioButton Content="Numeric" IsChecked="{Binding Settings.ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=1}"/>
+                            <RadioButton Content="Litteral" IsChecked="{Binding Settings.ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=2}"/>
+                            <RadioButton Content="Manual" IsChecked="{Binding Settings.ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=3}"/>
+                            <RadioButton Content="History-based" IsChecked="{Binding Settings.ConfigurationSorting, Mode=TwoWay, Converter={StaticResource IntegerToBooleanConverter}, ConverterParameter=0}"/>
+                        </StackPanel>
                     </GroupBox>
+
                 </StackPanel>
+
             </TabItem>
 
         </TabControl>
