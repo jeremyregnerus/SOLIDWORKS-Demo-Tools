@@ -21,7 +21,7 @@ namespace UpdateDocumentsAddIn
     /// </summary>
     [Guid("CB29CAD4-8B80-43C0-A7E7-CB774B25E3B7")]
     [ComVisible(true)]
-    [SwAddin(Description = "Update SolidWorks Documents", Title = "Update SolidWorks Documents", LoadAtStartup = true)]
+    [SwAddin(Description = "Update's SolidWorks documents to use specified settings.", Title = "Update Documents", LoadAtStartup = true)]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "All arguments are provided by SolidWorks.")]
     public class AddIn : ISwAddin
     {
@@ -154,7 +154,7 @@ namespace UpdateDocumentsAddIn
         {
             try
             {
-                swTaskPaneView = SolidWorks.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", $"Update SolidWorks Documents - {Assembly.GetExecutingAssembly().GetName().Version}");
+                swTaskPaneView = SolidWorks.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\UpdateSolidWorks.bmp", $"Update Documents - {Assembly.GetExecutingAssembly().GetName().Version}");
                 taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, string.Empty);
 
                 taskPaneHost.View = new UpdateDocumentsView();

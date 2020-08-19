@@ -2,6 +2,7 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -190,6 +191,9 @@ namespace UpdateDocumentsAddIn
 
         [DataMember]
         private MultipleChoiceOptionEnum enablePerspectiveView = MultipleChoiceOptionEnum.NoChange;
+
+        [DataMember]
+        private double imageQuality = 49;
 
         [DataMember]
         private string scenefileLocation = string.Empty;
@@ -524,6 +528,26 @@ namespace UpdateDocumentsAddIn
         /// Gets or sets the scene file to use when changing the scene.
         /// </summary>
         public string SceneFileLocation { get => scenefileLocation; set => SetValue(value, ref scenefileLocation); }
+
+        /// <summary>
+        /// Gets or sets the percentage of image quality.
+        /// </summary>
+        public double ImageQuality
+        {
+            get => imageQuality;
+            set
+            {
+                if (SetValue(value, ref imageQuality))
+                {
+                    NotifyPropertyChanged(nameof(ImageQualityDisplay));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the display value for the Image Quality.
+        /// </summary>
+        public int ImageQualityDisplay { get => Convert.ToInt32(ImageQuality); }
 
         // Configuration settings
 

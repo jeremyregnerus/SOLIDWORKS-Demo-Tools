@@ -933,6 +933,11 @@ namespace UpdateDocumentsAddIn
                     swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCameras, 0, false);
                     break;
             }
+
+            if (Settings.ImageQuality > 0)
+            {
+                swModel.SetTessellationQuality(Convert.ToInt32(Settings.ImageQuality));
+            }
         }
 
         /// <summary>

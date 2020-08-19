@@ -15,6 +15,7 @@
     <UserControl.Resources>
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <converters:IntegerToBooleanConverter x:Key="IntegerToBooleanConverter"/>
+        <converters:StringToIntegerConverter x:Key="StringToIntegerConverter"/>
 
         <Style TargetType="Button">
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -391,6 +392,13 @@
                             <Button Command="{Binding SelectSceneFileCommand}" Style="{StaticResource browseButton}"/>
                             <TextBox Grid.Column="1" Text="{Binding Settings.SceneFileLocation}"/>
                         </Grid>
+                    </GroupBox>
+
+                    <GroupBox Header="Image Quality">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Settings.ImageQualityDisplay, Mode=OneWay}" HorizontalAlignment="Center"/>
+                            <Slider Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" Value="{Binding Settings.ImageQuality}" ToolTip="If set to 0, no changes will be made."/>
+                        </StackPanel>
                     </GroupBox>
 
                     <GroupBox Header="Lights">

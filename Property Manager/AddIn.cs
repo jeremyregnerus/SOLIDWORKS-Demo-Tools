@@ -20,7 +20,7 @@ namespace PropertyManager
     /// </summary>
     [Guid("51821ADA-30CD-4071-A694-595EAC536F1C")]
     [ComVisible(true)]
-    [SwAddin(Description = "Create and Modify specific Custom Property information", Title = "Custom Property Manager", LoadAtStartup = true)]
+    [SwAddin(Description = "Create and modify specific custom properties.", Title = "Property Manager", LoadAtStartup = true)]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "Addin will recieve values from SOLIDWORKS")]
     public class AddIn : ISwAddin
     {
@@ -144,13 +144,7 @@ namespace PropertyManager
         {
             try
             {
-                string title = "Custom Properties";
-
-#if DEBUG
-                title += " ***DEBUG***";
-#endif
-
-                swTaskPaneView = SwApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\page_edit.bmp", title);
+                swTaskPaneView = SwApp.CreateTaskpaneView2(Path.GetDirectoryName(Assembly.GetCallingAssembly().Location) + "\\Icons\\page_edit.bmp", "Property Manager");
                 taskPaneHost = (TaskPaneHost)swTaskPaneView.AddControl(TaskPaneHost.TASKPANEHOSTNAME, string.Empty);
 
                 taskPaneHost.View = new TaskPaneView(new TaskPaneViewModel(SwApp));

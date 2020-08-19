@@ -2,6 +2,7 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
+using System.Text.RegularExpressions;
 using System.Windows.Controls;
 
 namespace UpdateDocumentsAddIn
@@ -17,6 +18,12 @@ namespace UpdateDocumentsAddIn
         public UpdateDocumentsView()
         {
             InitializeComponent();
+        }
+
+        private void TextBox_PreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
+        {
+            Regex r = new Regex("[^0-9]+");
+            e.Handled = r.IsMatch(e.Text);
         }
     }
 }
