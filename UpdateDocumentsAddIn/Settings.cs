@@ -653,6 +653,7 @@ namespace UpdateDocumentsAddIn
                 displayStyle.ToString(),
                 enablePerspectiveView.ToString(),
                 scenefileLocation,
+                imageQuality.ToString(),
                 configurationSorting.ToString(),
                 partNumberProperty,
                 hideAllTypes.ToString(),
