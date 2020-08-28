@@ -595,9 +595,6 @@ namespace UpdateDocumentsAddIn
             {
                 AddIn.SolidWorks.GetLatestSupportedFileVersion().ToString(),
                 Assembly.GetExecutingAssembly().GetName().Version.ToString(),
-                updateAssemblyComponents.ToString(),
-                forceUpdateAssemblyComponents.ToString(),
-                updateSuppressedAndUnloadedComponents.ToString(),
                 displayOrigins.ToString(),
                 showOrigins.ToString(),
                 displayPlanes.ToString(),
