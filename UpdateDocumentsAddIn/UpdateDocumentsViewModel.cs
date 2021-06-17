@@ -29,6 +29,8 @@ namespace UpdateDocumentsAddIn
         private static readonly string SettingsFilePath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "SOLIDWORKS Demo Tools", "update documents settings.xml");
 
         private static List<string> processedDocuments = new List<string>();
+        private static List<string> helixDocuments = new List<string>();
+        private static List<string> errorDocuments = new List<string>();
         private static List<string> openDocuments = new List<string>();
 
         private Settings settings = new Settings();
@@ -210,6 +212,60 @@ namespace UpdateDocumentsAddIn
             SaveSettings();
         }
 
+        private static void GenerateReport(DateTime startTime, DateTime endTime)
+        {
+            try
+            {
+                SaveFileDialog dialog = new SaveFileDialog() { Title = "Save Report", Filter = "Text File|*txt", FileName = "Update Document Report" };
+
+                if ((bool)dialog.ShowDialog())
+                {
+                    using (TextWriter tw = new StreamWriter(dialog.FileName))
+                    {
+                        tw.WriteLine($"Document Updates | Started: {startTime} | Finished: {endTime} | Ellapsed: {endTime.Second - startTime.Second} seconds | Documents Processed: {processedDocuments.Count}");
+
+                        if (helixDocuments.Count > 0)
+                        {
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine("***The following documents contain helixes and should be evaluated further***");
+
+                            foreach (string fileName in helixDocuments)
+                            {
+                                tw.WriteLine(fileName);
+                            }
+                        }
+
+                        if (errorDocuments.Count > 0)
+                        {
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine("***The following documents contain warnings or errors and should be evaluated further***");
+
+                            foreach (string filenName in errorDocuments)
+                            {
+                                tw.WriteLine(filenName);
+                            }
+                        }
+
+                        tw.WriteLine(string.Empty);
+                        tw.WriteLine(string.Empty);
+                        tw.WriteLine("The following documents were updated.");
+
+                        foreach (string filename in processedDocuments)
+                        {
+                            tw.WriteLine(filename);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Failed to generate report", MessageBoxButton.OK);
+                throw;
+            }
+        }
+
         /// <summary>
         /// Update all of the active documents in SolidWorks.
         /// </summary>
@@ -220,7 +276,11 @@ namespace UpdateDocumentsAddIn
                 return;
             }
 
+            DateTime startTime = DateTime.Now;
+
             processedDocuments = new List<string>();
+            helixDocuments = new List<string>();
+            errorDocuments = new List<string>();
             openDocuments = new List<string>();
 
             foreach (ModelDoc2 swModel in AddIn.SolidWorks.GetDocuments())
@@ -235,6 +295,8 @@ namespace UpdateDocumentsAddIn
             {
                 UpdateModel(fileName);
             }
+
+            GenerateReport(startTime, DateTime.Now);
         }
 
         /// <summary>
@@ -383,6 +445,11 @@ namespace UpdateDocumentsAddIn
             swModel.ViewZoomtofit2();
 
             AddVersionkey(swModel);
+
+            if (swModel.Extension.GetWhatsWrongCount() > 0 && !errorDocuments.Contains(swModel.GetPathName()))
+            {
+                errorDocuments.Add(swModel.GetPathName());
+            }
 
             if (!processedDocuments.Contains(pathName))
             {
@@ -1139,6 +1206,13 @@ namespace UpdateDocumentsAddIn
                         case MultipleChoiceOptionEnum.No:
                             swModel.HideCosmeticThread();
                             break;
+                    }
+
+                    break;
+                case "Helix":
+                    if (!helixDocuments.Contains(swModel.GetPathName()))
+                    {
+                        helixDocuments.Add(swModel.GetPathName());
                     }
 
                     break;
