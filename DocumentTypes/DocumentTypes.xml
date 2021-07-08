@@ -4,19 +4,19 @@
         <name>DocumentTypes</name>
     </assembly>
     <members>
-        <member name="T:DocumentTypes.SolidWorksDocumentManagerTypes">
+        <member name="T:DocumentTypes.DocumentManagerTypes">
             <summary>
             Get Document Manager document types.
             </summary>
         </member>
-        <member name="M:DocumentTypes.SolidWorksDocumentManagerTypes.GetDocumentType(System.String)">
+        <member name="M:DocumentTypes.DocumentManagerTypes.GetDocumentType(System.String)">
             <summary>
             Gets a Document Manager type based on a filepath's extension.
             </summary>
             <param name="filePath">Filepath to get the extension from.</param>
             <returns>A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</returns>
         </member>
-        <member name="M:DocumentTypes.SolidWorksDocumentManagerTypes.GetDocumentType(SolidWorks.Interop.swconst.swDocumentTypes_e)">
+        <member name="M:DocumentTypes.DocumentManagerTypes.GetDocumentType(SolidWorks.Interop.swconst.swDocumentTypes_e)">
             <summary>
             Gets a Document Manager document type based on a SolidWorks document type.
             </summary>

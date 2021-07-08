@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using DocumentTypes;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swdocumentmgr;
@@ -16,8 +17,8 @@ namespace SolidWorksConnectionTools
     /// </summary>
     public class DocumentManagerConnector : BaseClass, IApplicationConnector
     {
-        // This is a SOLIDWORKS 2020 Document Manager License Code.
-        private const string DOCMANAGERLICENSE = "DSSOLIDWORKS:swdocmgr_general-11785-02051-00064-17409-08598-34307-00007-33928-49561-13557-53033-28223-18420-57406-16391-05185-00770-43842-20903-05306-22190-23720-19728-15693-09521-23825-18749-19757-14337-24678-54362-56554-25690-25696-965";
+        // This is a SOLIDWORKS 2021 Document Manager License Code.
+        private const string DOCMANAGERLICENSE = "LVX_Internal:swdocmgr_general-11785-02051-00064-50177-06612-36864-49921-00003-60632-24252-14093-65457-25144-54418-46791-07170-16693-24544-32690-55421-62205-45958-12057-44184-48816-56466-51944-56548-55490-07168-14384-27181-27765-12845-12848-491,swdocmgr_previews-11785-02051-00064-50177-06612-36864-49921-00003-62228-60033-57598-52373-50508-59632-44734-51200-54894-20407-27951-03457-59914-45290-12139-44184-48816-56466-51944-56548-55490-07168-14384-27181-27765-12845-12848-492,swdocmgr_geometry-11785-02051-00064-50177-06612-36864-49921-00003-26220-53754-53642-45919-21159-62755-36115-19459-43091-64638-29916-54846-21546-45328-11499-44184-48816-56466-51944-56548-55490-07168-14384-27181-27765-12845-12848-496,swdocmgr_dimxpert-11785-02051-00064-50177-06612-36864-49921-00003-04992-42965-06375-44163-37596-17282-00193-56321-03584-07975-52174-31402-08156-28913-12085-44184-48816-56466-51944-56548-55490-07168-14384-27181-27765-12845-12848-498,swdocmgr_tessellation-11785-02051-00064-50177-06612-36864-49921-00003-04984-03642-05555-07575-44730-27746-22863-35843-37971-23820-57422-39937-60893-18446-12022-44184-48816-56466-51944-56548-55490-07168-14384-27181-27765-12845-12848-494,swdocmgr_xml-11785-02051-00064-50177-06612-36864-49921-00003-58088-38180-45037-20086-19805-25225-28233-58371-10658-42289-16989-27558-58910-53415-11951-44184-48816-56466-51944-56548-55490-07168-14384-27181-27765-12845-12848-491";
 
         private readonly List<string> searchPaths = new List<string>();
 
@@ -67,46 +68,6 @@ namespace SolidWorksConnectionTools
         public int Version => IsLoaded ? dmApp.GetLatestSupportedFileVersion() : 0;
 
         /// <summary>
-        /// Gets a <see cref="SwDmDocumentType"/> <see cref="Enum"/> from a filename.
-        /// </summary>
-        /// <param name="filePath">Filepath to evaluate.</param>
-        /// <returns>A <see cref="SwDmDocumentType"/> for the filename provided.</returns>
-        public static SwDmDocumentType GetDocumentType(string filePath)
-        {
-            switch (Path.GetExtension(filePath).ToLower())
-            {
-                case SolidWorksConnector.PartExtension:
-                    return SwDmDocumentType.swDmDocumentPart;
-                case SolidWorksConnector.AssemblyExtension:
-                    return SwDmDocumentType.swDmDocumentAssembly;
-                case SolidWorksConnector.DrawingExtension:
-                    return SwDmDocumentType.swDmDocumentDrawing;
-                default:
-                    return SwDmDocumentType.swDmDocumentUnknown;
-            }
-        }
-
-        /// <summary>
-        /// Gets a <see cref="SwDmDocumentType"/> <see cref="Enum"/> from a SolidWorks <see cref="swDocumentTypes_e"/> <see cref="Enum"/>.
-        /// </summary>
-        /// <param name="docType">A SolidWorks <see cref="swDocumentTypes_e"/> <see cref="Enum"/>.</param>
-        /// <returns>A <see cref="SwDmDocumentType"/> <see cref="Enum"/> for the provided SolidWorks type.</returns>
-        public static SwDmDocumentType GetDocumentType(swDocumentTypes_e docType)
-        {
-            switch (docType)
-            {
-                case swDocumentTypes_e.swDocPART:
-                    return SwDmDocumentType.swDmDocumentPart;
-                case swDocumentTypes_e.swDocASSEMBLY:
-                    return SwDmDocumentType.swDmDocumentAssembly;
-                case swDocumentTypes_e.swDocDRAWING:
-                    return SwDmDocumentType.swDmDocumentDrawing;
-                default:
-                    return SwDmDocumentType.swDmDocumentUnknown;
-            }
-        }
-
-        /// <summary>
         /// Loads the Document Manager.
         /// </summary>
         /// <returns>True if the Document Manager was loaded, otherwise false.</returns>
@@ -148,9 +109,9 @@ namespace SolidWorksConnectionTools
         /// </summary>
         /// <param name="fileName">File path of the SolidWorks document to open.</param>
         /// <returns>A <see cref="SwDMDocument23"/> reference to the SolidWorks file.</returns>
-        public SwDMDocument23 GetDocument(string fileName)
+        public SwDMDocument27 GetDocument(string fileName)
         {
-            return (SwDMDocument23)dmApp.GetDocument(fileName, GetDocumentType(fileName), true, out _);
+            return (SwDMDocument27)dmApp.GetDocument(fileName, DocumentTypes.SolidWorksDocumentTypes.GetDocumentManagerDocumentType(fileName), true, out _);
         }
 
         /// <summary>
@@ -158,7 +119,7 @@ namespace SolidWorksConnectionTools
         /// </summary>
         /// <param name="dmComponent">Document Manager Component to get the Document object from.</param>
         /// <returns>A <see cref="SwDMDocument23"/> reference to a SolidWorks file.</returns>
-        public SwDMDocument23 GetDocumentFromComponent(SwDMComponent10 dmComponent)
+        public SwDMDocument27 GetDocumentFromComponent(SwDMComponent11 dmComponent)
         {
             if (dmComponent == null)
             {
@@ -170,7 +131,7 @@ namespace SolidWorksConnectionTools
                 return GetDocument(dmComponent.PathName);
             }
 
-            return (SwDMDocument23)dmComponent.GetDocument2(true, GetSearchOption(), out _);
+            return (SwDMDocument27)dmComponent.GetDocument2(true, GetSearchOption(), out _);
         }
 
         /// <summary>
@@ -202,6 +163,17 @@ namespace SolidWorksConnectionTools
             }
 
             return dmSearchOption;
+        }
+
+        /// <summary>
+        /// Gets search options for the Document Manager.
+        /// </summary>
+        /// <param name="searchPaths">A List of search paths.</param>
+        /// <returns>A Document Manager Search Path option specification.</returns>
+        public SwDMSearchOption GetSearchOption(IEnumerable<string> searchPaths)
+        {
+            AddSearchPaths(searchPaths);
+            return GetSearchOption();
         }
 
         /// <summary>

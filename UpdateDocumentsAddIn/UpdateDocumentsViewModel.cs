@@ -32,6 +32,8 @@ namespace UpdateDocumentsAddIn
         private static List<string> helixDocuments = new List<string>();
         private static List<string> errorDocuments = new List<string>();
         private static List<string> openDocuments = new List<string>();
+        private static List<string> multipleConfigDocuments = new List<string>();
+        private static List<string> externalReferenceDocuments = new List<string>();
 
         private Settings settings = new Settings();
 
@@ -216,7 +218,7 @@ namespace UpdateDocumentsAddIn
         {
             try
             {
-                SaveFileDialog dialog = new SaveFileDialog() { Title = "Save Report", Filter = "Text File|*txt", FileName = "Update Document Report" };
+                SaveFileDialog dialog = new SaveFileDialog() { Title = "Save Report", Filter = "Text File|*txt", FileName = $"Update Document Report - {SerialNumber.GetSerialNumber()}.txt", AddExtension = true };
 
                 if ((bool)dialog.ShowDialog())
                 {
@@ -245,6 +247,30 @@ namespace UpdateDocumentsAddIn
                             foreach (string filenName in errorDocuments)
                             {
                                 tw.WriteLine(filenName);
+                            }
+                        }
+
+                        if (multipleConfigDocuments.Count > 0)
+                        {
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine("***The following documents contain multiple configurations and should be evaluated further***");
+
+                            foreach (string fileName in multipleConfigDocuments)
+                            {
+                                tw.WriteLine(fileName);
+                            }
+                        }
+
+                        if (externalReferenceDocuments.Count > 0)
+                        {
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine(string.Empty);
+                            tw.WriteLine("***The following documents contain external references and should be evaluated further***");
+
+                            foreach (string fileName in externalReferenceDocuments)
+                            {
+                                tw.WriteLine(fileName);
                             }
                         }
 
@@ -283,11 +309,14 @@ namespace UpdateDocumentsAddIn
             errorDocuments = new List<string>();
             openDocuments = new List<string>();
 
-            foreach (ModelDoc2 swModel in AddIn.SolidWorks.GetDocuments())
+            multipleConfigDocuments = new List<string>();
+            externalReferenceDocuments = new List<string>();
+
+            foreach (ModelDoc2 modelDoc in AddIn.SolidWorks.GetDocuments())
             {
-                if (swModel.Visible && (swModel.GetType() == (int)swDocumentTypes_e.swDocPART || swModel.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY))
+                if (modelDoc.Visible && (modelDoc.GetType() == (int)swDocumentTypes_e.swDocPART || modelDoc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY))
                 {
-                    openDocuments.Add(swModel.GetPathName());
+                    openDocuments.Add(modelDoc.GetPathName());
                 }
             }
 
@@ -341,31 +370,37 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Saves a SolidWorks file.
         /// </summary>
-        /// <param name="swModel">SolidWorks document object to save.</param>
+        /// <param name="modelDoc">SolidWorks document object to save.</param>
         /// <param name="rebuild">True to rebuild the file before saving.</param>
         /// <param name="close">True to close the file after saving.</param>
-        private static void SaveDocument(ModelDoc2 swModel, bool rebuild = true, bool close = true)
+        private static void SaveDocument(ModelDoc2 modelDoc, bool rebuild = true, bool close = true)
         {
-            if (swModel is null)
+            if (modelDoc is null)
             {
                 return;
             }
 
             if (rebuild)
             {
-                _ = swModel.ForceRebuild3(true);
+                modelDoc.EditRebuild3();
             }
 
             swSaveAsOptions_e options = swSaveAsOptions_e.swSaveAsOptions_Silent;
             int errors = 0;
             int warnings = 0;
 
-            _ = swModel.Save3((int)options, ref errors, ref warnings);
+            modelDoc.Save3((int)options, ref errors, ref warnings);
 
             if (close)
             {
-                AddIn.SolidWorks.CloseDoc(swModel.GetPathName());
+                AddIn.SolidWorks.CloseDoc(modelDoc.GetPathName());
             }
+        }
+
+        private static string GetPropertyValue(ModelDoc2 modelDoc, string configuration, string propertyName)
+        {
+            modelDoc.Extension.CustomPropertyManager[configuration].Get6(propertyName, true, out string _, out string resolvedValueOut, out bool _, out bool _);
+            return resolvedValueOut;
         }
 
         /// <summary>
@@ -403,85 +438,97 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// This Method does the bulk of the work updating a ModelDoc2 Object based on application settings.
         /// </summary>
-        /// <param name="swModel">ModelDoc2 document to update.</param>
-        private void UpdateModel(ModelDoc2 swModel)
+        /// <param name="modelDoc">ModelDoc2 document to update.</param>
+        private void UpdateModel(ModelDoc2 modelDoc)
         {
-            if (swModel is null || swModel.IsOpenedReadOnly())
+            if (modelDoc is null || modelDoc.IsOpenedReadOnly())
             {
                 return;
             }
 
-            swDocumentTypes_e docType = (swDocumentTypes_e)swModel.GetType();
-            if (docType != swDocumentTypes_e.swDocPART && docType != swDocumentTypes_e.swDocASSEMBLY)
+            swDocumentTypes_e documentType = (swDocumentTypes_e)modelDoc.GetType();
+            if (documentType != swDocumentTypes_e.swDocPART && documentType != swDocumentTypes_e.swDocASSEMBLY)
             {
                 return;
             }
 
-            string pathName = swModel.GetPathName();
+            string fileName = modelDoc.GetPathName();
 
-            if (processedDocuments.Contains(pathName))
+            if (processedDocuments.Contains(fileName))
             {
                 return;
             }
 
-            if (CheckVersionIsCurrent(swModel) && !openDocuments.Contains(pathName) && !Settings.ForceUpdateAssemblyComponents)
+            if (CheckVersionIsCurrent(modelDoc) && !openDocuments.Contains(fileName) && !Settings.ForceUpdateAssemblyComponents)
             {
                 return;
             }
 
-            ActivateDocument(pathName);
+            ActivateDocument(fileName);
 
-            UpdateFeatureManager(swModel);
+            UpdateCustomProperties(modelDoc, string.Empty);
 
-            UpdateAnnotations(swModel);
+            UpdateFeatureManager(modelDoc);
 
-            UpdateDocumentModelDisplay(swModel);
+            UpdateAnnotations(modelDoc);
 
-            UpdateGraphics(swModel);
+            UpdateDocumentModelDisplay(modelDoc);
 
-            UpdateConfigurations(swModel);
+            UpdateGraphics(modelDoc);
 
-            swModel.ShowNamedView2("*Isometric", 7);
-            swModel.ViewZoomtofit2();
+            UpdateConfigurations(modelDoc);
 
-            AddVersionkey(swModel);
+            modelDoc.ShowNamedView2("*Isometric", 7);
+            modelDoc.ViewZoomtofit2();
 
-            if (swModel.Extension.GetWhatsWrongCount() > 0 && !errorDocuments.Contains(swModel.GetPathName()))
+            AddVersionkey(modelDoc);
+
+            if (modelDoc.Extension.GetWhatsWrongCount() > 0 && !errorDocuments.Contains(modelDoc.GetPathName()))
             {
-                errorDocuments.Add(swModel.GetPathName());
+                errorDocuments.Add(modelDoc.GetPathName());
             }
 
-            if (!processedDocuments.Contains(pathName))
+            if (!processedDocuments.Contains(fileName))
             {
-                processedDocuments.Add(pathName);
+                processedDocuments.Add(fileName);
             }
 
-            SaveDocument(swModel, true, !openDocuments.Contains(pathName));
+            SaveDocument(modelDoc, true, !openDocuments.Contains(fileName));
         }
 
         /// <summary>
         /// Update all of the Configurations within a Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document to update configuration from.</param>
-        private void UpdateConfigurations(ModelDoc2 swModel)
+        /// <param name="modelDoc">Model Document to update configuration from.</param>
+        private void UpdateConfigurations(ModelDoc2 modelDoc)
         {
-            if (swModel.GetConfigurationCount() == 0)
+            switch (modelDoc.GetConfigurationCount())
             {
-                return;
+                case 0:
+                    return;
+                case 1:
+                    break;
+                default:
+                    if (!multipleConfigDocuments.Contains(modelDoc.GetPathName()))
+                    {
+                        multipleConfigDocuments.Add(modelDoc.GetPathName());
+                    }
+
+                    break;
             }
 
             if (Settings.ConfigurationSorting >= 0)
             {
-                swModel.ConfigurationManager.SortConfigurationTree(Settings.ConfigurationSorting);
+                modelDoc.ConfigurationManager.SortConfigurationTree(Settings.ConfigurationSorting);
             }
 
-            string activeConfiguration = swModel.ConfigurationManager.ActiveConfiguration.Name;
+            string activeConfiguration = modelDoc.ConfigurationManager.ActiveConfiguration.Name;
 
             List<string> speedPakConfigurations = new List<string>();
 
-            foreach (string configurationName in swModel.GetConfigurationNames())
+            foreach (string configurationName in modelDoc.GetConfigurationNames())
             {
-                Configuration swConfiguration = swModel.GetConfigurationByName(configurationName);
+                Configuration swConfiguration = modelDoc.GetConfigurationByName(configurationName);
 
                 if (swConfiguration.IsSpeedPak())
                 {
@@ -489,88 +536,88 @@ namespace UpdateDocumentsAddIn
                 }
                 else
                 {
-                    UpdateConfiguration(swModel, configurationName);
+                    UpdateConfiguration(modelDoc, configurationName);
                 }
             }
 
             foreach (string configurationName in speedPakConfigurations)
             {
-                UpdateSpeedPakConfiguration(swModel, configurationName);
+                UpdateSpeedPakConfiguration(modelDoc, configurationName);
             }
 
-            swModel.ShowConfiguration2(activeConfiguration);
+            modelDoc.ShowConfiguration2(activeConfiguration);
         }
 
         /// <summary>
         /// Update a Configuration from a Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document that contains the Configuration to update.</param>
+        /// <param name="modelDoc">Model Document that contains the Configuration to update.</param>
         /// <param name="configurationName">Name of the Configuration to update.</param>
-        private void UpdateConfiguration(ModelDoc2 swModel, string configurationName)
+        private void UpdateConfiguration(ModelDoc2 modelDoc, string configurationName)
         {
-            swModel.ShowConfiguration2(configurationName);
+            modelDoc.ShowConfiguration2(configurationName);
 
-            if (swModel.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY && Settings.UpdateAssemblyComponents)
+            if (modelDoc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY && Settings.UpdateAssemblyComponents)
             {
-                UpdateAssemblyComponents((AssemblyDoc)swModel, configurationName);
+                UpdateAssemblyComponents((AssemblyDoc)modelDoc, configurationName);
             }
 
-            UpdateFeatures(swModel);
+            UpdateFeatures(modelDoc);
 
-            UpdateScene(swModel);
+            UpdateScene(modelDoc);
 
             if (Settings.RemoveAppearancesFromDocument)
             {
-                swModel.Extension.RemoveMaterialProperty((int)swInConfigurationOpts_e.swThisConfiguration, configurationName);
-                swModel.Extension.RemoveTexture2(configurationName);
+                modelDoc.Extension.RemoveMaterialProperty((int)swInConfigurationOpts_e.swThisConfiguration, configurationName);
+                modelDoc.Extension.RemoveTexture2(configurationName);
             }
 
-            if (swModel.GetType() == (int)swDocumentTypes_e.swDocPART && (Settings.RemoveAppearancesFromBodies || Settings.RemoveAppearancesFromFaces))
+            if (modelDoc.GetType() == (int)swDocumentTypes_e.swDocPART && (Settings.RemoveAppearancesFromBodies || Settings.RemoveAppearancesFromFaces))
             {
-                RemoveAppearancesFromBodiesAndFaces((PartDoc)swModel, configurationName);
+                RemoveAppearancesFromBodiesAndFaces((PartDoc)modelDoc, configurationName);
             }
 
-            CheckFakePartNumber(swModel, configurationName);
+            UpdateCustomProperties(modelDoc, configurationName);
 
-            swModel.EditRebuild3();
+            modelDoc.EditRebuild3();
         }
 
         /// <summary>
         /// Update a SpeedPak Configuration.
         /// </summary>
-        /// <param name="swModel">Model containing the SpeedPak configuration.</param>
-        /// <param name="configuration">Name of the SpeedPak configuration.</param>
-        private void UpdateSpeedPakConfiguration(ModelDoc2 swModel, string configuration)
+        /// <param name="modelDoc">Model containing the SpeedPak configuration.</param>
+        /// <param name="configurationName">Name of the SpeedPak configuration.</param>
+        private void UpdateSpeedPakConfiguration(ModelDoc2 modelDoc, string configurationName)
         {
-            Configuration swConfiguration = swModel.GetConfigurationByName(configuration);
+            Configuration configuration = modelDoc.GetConfigurationByName(configurationName);
 
-            if (swConfiguration is null || !swConfiguration.IsSpeedPak())
+            if (configuration is null || !configuration.IsSpeedPak())
             {
                 return;
             }
 
-            swModel.ShowConfiguration2(configuration);
+            modelDoc.ShowConfiguration2(configurationName);
 
-            CheckFakePartNumber(swModel, configuration);
-            swModel.EditRebuild3();
-            swConfiguration.UpdateSpeedPak();
+            UpdateCustomProperties(modelDoc, configurationName);
+            modelDoc.EditRebuild3();
+            configuration.UpdateSpeedPak();
         }
 
         /// <summary>
         /// Updates the Components in an Assembly document.
         /// </summary>
-        /// <param name="swAssembly">SolidWorks Assembly Document.</param>
+        /// <param name="assemblyDoc">SolidWorks Assembly Document.</param>
         /// <param name="configurationName">Name of the configuration of the assembly to update the components from.</param>
-        private void UpdateAssemblyComponents(AssemblyDoc swAssembly, string configurationName)
+        private void UpdateAssemblyComponents(AssemblyDoc assemblyDoc, string configurationName)
         {
-            swAssembly.ResolveAllLightWeightComponents(true);
+            assemblyDoc.ResolveAllLightWeightComponents(true);
 
-            if (swAssembly.GetComponentCount(true) == 0)
+            if (assemblyDoc.GetComponentCount(true) == 0)
             {
                 return;
             }
 
-            foreach (Component2 swComponent in swAssembly.GetComponents(true))
+            foreach (Component2 swComponent in assemblyDoc.GetComponents(true))
             {
                 if (Settings.RemoveAppearancesFromAssemblyComponents)
                 {
@@ -600,15 +647,15 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Update the display of Feature Manager items.
         /// </summary>
-        /// <param name="swModel">Model to update.</param>
-        private void UpdateFeatureManager(ModelDoc2 swModel)
+        /// <param name="modelDoc">Model to update.</param>
+        private void UpdateFeatureManager(ModelDoc2 modelDoc)
         {
             if (Settings.FeatureManagerWidth > 0)
             {
-                swModel.SetFeatureManagerWidth(Settings.FeatureManagerWidth);
+                modelDoc.SetFeatureManagerWidth(Settings.FeatureManagerWidth);
             }
 
-            FeatureManager swFeatureManager = swModel.FeatureManager;
+            FeatureManager swFeatureManager = modelDoc.FeatureManager;
 
             if (Settings.CollapseFlyoutFeatureManager)
             {
@@ -730,230 +777,228 @@ namespace UpdateDocumentsAddIn
         /// Configures the display of Annotation Items.
         /// These configurations happen at the document level.
         /// </summary>
-        /// <param name="swModel">SolidWorks Document to update.</param>
-        private void UpdateAnnotations(ModelDoc2 swModel)
+        /// <param name="modelDoc">SolidWorks Document to update.</param>
+        private void UpdateAnnotations(ModelDoc2 modelDoc)
         {
             switch (Settings.AlwaysDisplayTextSameSize)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTextAtSameSizeAlways, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTextAtSameSizeAlways, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTextAtSameSizeAlways, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTextAtSameSizeAlways, 0, false);
                     break;
             }
 
             switch (Settings.DisplayAnnotations)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotations, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotations, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotations, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotations, 0, false);
                     break;
             }
 
             switch (Settings.AnnotationsUseAssemblySettings)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotationsUseAssemblySettings, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotationsUseAssemblySettings, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotationsUseAssemblySettings, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAnnotationsUseAssemblySettings, 0, false);
                     break;
             }
 
             switch (Settings.ShowDimensionNames)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swShowDimensionNames, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swShowDimensionNames, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swShowDimensionNames, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swShowDimensionNames, 0, false);
                     break;
             }
 
             switch (Settings.ShowFeatureDimensions)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayFeatureDimensions, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayFeatureDimensions, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayFeatureDimensions, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayFeatureDimensions, 0, false);
                     break;
             }
 
             switch (Settings.ShowDimXpertDimensions)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayDimXpertDimensions, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayDimXpertDimensions, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayDimXpertDimensions, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayDimXpertDimensions, 0, false);
                     break;
             }
 
             switch (Settings.DisplayCosmeticThreads)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCosmeticThreads, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCosmeticThreads, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCosmeticThreads, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCosmeticThreads, 0, false);
                     break;
             }
 
             switch (Settings.DisplayShadedCosmeticThreads)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayShadedCosmeticThreads, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayShadedCosmeticThreads, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayShadedCosmeticThreads, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayShadedCosmeticThreads, 0, false);
                     break;
             }
 
             if (Settings.ChangeDraftingStandard && File.Exists(Settings.DraftingStandardLocation))
             {
-                swModel.Extension.LoadDraftingStandard(Settings.DraftingStandardLocation);
+                modelDoc.Extension.LoadDraftingStandard(Settings.DraftingStandardLocation);
             }
-
-            CheckFakePartNumber(swModel, string.Empty);
         }
 
         /// <summary>
         /// Update the Model specific items in a Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document to update Model Items.</param>
-        private void UpdateDocumentModelDisplay(ModelDoc2 swModel)
+        /// <param name="modelDoc">Model Document to update Model Items.</param>
+        private void UpdateDocumentModelDisplay(ModelDoc2 modelDoc)
         {
             switch (Settings.HideAllTypes)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, true);
+                    modelDoc.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, false);
+                    modelDoc.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, false);
                     break;
             }
 
             switch (Settings.DisplaySketches)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplaySketches, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplaySketches, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplaySketches, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplaySketches, 0, false);
                     break;
             }
 
             switch (Settings.DisplaySketchRelationships)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewSketchRelations, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewSketchRelations, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewSketchRelations, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewSketchRelations, 0, false);
                     break;
             }
 
             switch (Settings.DisplayOrigins)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayOrigins, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayOrigins, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayOrigins, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayOrigins, 0, false);
                     break;
             }
 
             switch (Settings.DisplayAxis)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAxes, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAxes, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAxes, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayAxes, 0, false);
                     break;
             }
 
             switch (Settings.DisplayTemporaryAxis)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTemporaryAxes, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTemporaryAxes, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTemporaryAxes, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayTemporaryAxes, 0, false);
                     break;
             }
 
             switch (Settings.DisplayPlanes)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayPlanes, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayPlanes, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayPlanes, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayPlanes, 0, false);
                     break;
             }
 
             switch (Settings.DisplayLiveSectionPlanes)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLiveSections, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLiveSections, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLiveSections, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLiveSections, 0, false);
                     break;
             }
 
             switch (Settings.DisplayCurves)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCurves, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCurves, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCurves, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCurves, 0, false);
                     break;
             }
 
             switch (Settings.DisplayCoordinateSystems)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCoordSystems, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCoordSystems, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCoordSystems, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCoordSystems, 0, false);
                     break;
             }
 
             switch (Settings.DisplayCenterofMass)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCenterOfMassSymbol, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCenterOfMassSymbol, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCenterOfMassSymbol, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCenterOfMassSymbol, 0, false);
                     break;
             }
 
             switch (Settings.DisplayReferencePoints)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayReferencePoints2, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayReferencePoints2, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayReferencePoints2, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayReferencePoints2, 0, false);
                     break;
             }
 
             switch (Settings.DisplayRoutingPoints)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayRoutePoints, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayRoutePoints, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayRoutePoints, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayRoutePoints, 0, false);
                     break;
             }
         }
@@ -961,10 +1006,10 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Configures the display of graphical control items like lights and the view.
         /// </summary>
-        /// <param name="swModel">SolidWorks document to configure.</param>
-        private void UpdateGraphics(ModelDoc2 swModel)
+        /// <param name="modelDoc">SolidWorks document to configure.</param>
+        private void UpdateGraphics(ModelDoc2 modelDoc)
         {
-            ModelView swModelView = swModel.ActiveView;
+            ModelView swModelView = modelDoc.ActiveView;
 
             if (Settings.DisplayStyle <= 0)
             {
@@ -984,42 +1029,42 @@ namespace UpdateDocumentsAddIn
             switch (Settings.DisplayLights)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLights, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLights, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLights, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayLights, 0, false);
                     break;
             }
 
             switch (Settings.DisplayCameras)
             {
                 case MultipleChoiceOptionEnum.Yes:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCameras, 0, true);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCameras, 0, true);
                     break;
                 case MultipleChoiceOptionEnum.No:
-                    swModel.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCameras, 0, false);
+                    modelDoc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDisplayCameras, 0, false);
                     break;
             }
 
             if (Settings.ImageQuality > 0)
             {
-                swModel.SetTessellationQuality(Convert.ToInt32(Settings.ImageQuality));
+                modelDoc.SetTessellationQuality(Convert.ToInt32(Settings.ImageQuality));
             }
         }
 
         /// <summary>
         /// Removes Appearances from the Bodies and Faces of the Part Document.
         /// </summary>
-        /// <param name="swPart">Part Document to remove the appearances from.</param>
+        /// <param name="partDoc">Part Document to remove the appearances from.</param>
         /// <param name="configurationName">Name of the configuration to remove the appearances from.</param>
-        private void RemoveAppearancesFromBodiesAndFaces(PartDoc swPart, string configurationName)
+        private void RemoveAppearancesFromBodiesAndFaces(PartDoc partDoc, string configurationName)
         {
-            if (swPart is null)
+            if (partDoc is null)
             {
                 return;
             }
 
-            var bodies = swPart.GetBodies2((int)swBodyType_e.swAllBodies, false);
+            var bodies = partDoc.GetBodies2((int)swBodyType_e.swAllBodies, false);
 
             if (bodies is null)
             {
@@ -1048,50 +1093,55 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Toggles the visibility of a SolidWorks Feature.
         /// </summary>
-        /// <param name="swFeature">Feature to toggle.</param>
-        /// <param name="swModel">Model the feature is contained within.</param>
+        /// <param name="feature">Feature to toggle.</param>
+        /// <param name="modelDoc">Model the feature is contained within.</param>
         /// <param name="visible">True if the feature should be visibile, false if it should be hidden.</param>
-        private static void ToggleReferenceFeatureVisibility(Feature swFeature, ModelDoc2 swModel, bool visible)
+        private static void ToggleReferenceFeatureVisibility(Feature feature, ModelDoc2 modelDoc, bool visible)
         {
-            swFeature.Select2(false, 0);
+            feature.Select2(false, 0);
 
             if (visible)
             {
-                swModel.UnBlankRefGeom();
+                modelDoc.UnBlankRefGeom();
             }
             else
             {
-                swModel.BlankRefGeom();
+                modelDoc.BlankRefGeom();
             }
         }
 
         /// <summary>
         /// Configures the display of each feature in the document.
         /// </summary>
-        /// <param name="swModel">Model to update features.</param>
-        private void UpdateFeatures(ModelDoc2 swModel)
+        /// <param name="modelDoc">Model to update features.</param>
+        private void UpdateFeatures(ModelDoc2 modelDoc)
         {
-            FeatureManager swFeatureManager = swModel.FeatureManager;
-            UpdateTreeItem(swFeatureManager.GetFeatureTreeRootItem(), swModel);
+            FeatureManager swFeatureManager = modelDoc.FeatureManager;
+            UpdateTreeItem(swFeatureManager.GetFeatureTreeRootItem(), modelDoc);
         }
 
         /// <summary>
         /// Configures the visibiliy of Features.
         /// </summary>
-        /// <param name="swFeature">Feature to configure.</param>
-        /// <param name="swModel">SolidWorks model to configure.</param>
-        private void UpdateFeature(Feature swFeature, ModelDoc2 swModel)
+        /// <param name="feature">Feature to configure.</param>
+        /// <param name="modelDoc">SolidWorks model to configure.</param>
+        private void UpdateFeature(Feature feature, ModelDoc2 modelDoc)
         {
-            switch (swFeature.GetTypeName2())
+            if (feature.ListExternalFileReferencesCount() > 0 && !externalReferenceDocuments.Contains(modelDoc.GetPathName()))
+            {
+                externalReferenceDocuments.Add(modelDoc.GetPathName());
+            }
+
+            switch (feature.GetTypeName2())
             {
                 case "OriginProfileFeature":
                     switch (Settings.ShowOrigins)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
@@ -1100,10 +1150,10 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowPlanes)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
@@ -1112,10 +1162,10 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowAxis)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                         default:
                             break;
@@ -1126,10 +1176,10 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowCoordinateSystems)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
@@ -1138,10 +1188,10 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowReferencePoints)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
@@ -1151,23 +1201,23 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowRoutingPoints)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
                     break;
                 case "ProfileFeature":
-                    swFeature.Select2(false, 0);
+                    feature.Select2(false, 0);
                     switch (Settings.ShowSketches)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            swModel.UnblankSketch();
+                            modelDoc.UnblankSketch();
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            swModel.BlankSketch();
+                            modelDoc.BlankSketch();
                             break;
                     }
 
@@ -1176,10 +1226,10 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowCurves)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
@@ -1188,31 +1238,31 @@ namespace UpdateDocumentsAddIn
                     switch (Settings.ShowCenterOfMass)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, true);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, true);
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            ToggleReferenceFeatureVisibility(swFeature, swModel, false);
+                            ToggleReferenceFeatureVisibility(feature, modelDoc, false);
                             break;
                     }
 
                     break;
                 case "CosmeticThread":
-                    swFeature.Select2(false, 0);
+                    feature.Select2(false, 0);
                     switch (Settings.ShowCosmeticThreads)
                     {
                         case MultipleChoiceOptionEnum.Yes:
-                            swModel.ShowCosmeticThread();
+                            modelDoc.ShowCosmeticThread();
                             break;
                         case MultipleChoiceOptionEnum.No:
-                            swModel.HideCosmeticThread();
+                            modelDoc.HideCosmeticThread();
                             break;
                     }
 
                     break;
                 case "Helix":
-                    if (!helixDocuments.Contains(swModel.GetPathName()))
+                    if (!helixDocuments.Contains(modelDoc.GetPathName()))
                     {
-                        helixDocuments.Add(swModel.GetPathName());
+                        helixDocuments.Add(modelDoc.GetPathName());
                     }
 
                     break;
@@ -1220,64 +1270,83 @@ namespace UpdateDocumentsAddIn
 
             if (Settings.RemoveAppearancesFromFeatures)
             {
-                string configurationName = swModel.ConfigurationManager.ActiveConfiguration.Name;
+                string configurationName = modelDoc.ConfigurationManager.ActiveConfiguration.Name;
 
-                swFeature.RemoveMaterialProperty2((int)swInConfigurationOpts_e.swThisConfiguration, configurationName);
-                swFeature.RemoveTexture(false, configurationName);
+                feature.RemoveMaterialProperty2((int)swInConfigurationOpts_e.swThisConfiguration, configurationName);
+                feature.RemoveTexture(false, configurationName);
             }
         }
 
         /// <summary>
         /// Configures the display of each feature in the document.
         /// </summary>
-        /// <param name="swTreeItem">Tree Item.</param>
-        /// <param name="swModel">SolidWorks document to configure.</param>
-        private void UpdateTreeItem(TreeControlItem swTreeItem, ModelDoc2 swModel)
+        /// <param name="treeControlItem">Tree Item.</param>
+        /// <param name="modelDoc">SolidWorks document to configure.</param>
+        private void UpdateTreeItem(TreeControlItem treeControlItem, ModelDoc2 modelDoc)
         {
-            if (swTreeItem is null)
+            if (treeControlItem is null)
             {
                 return;
             }
 
-            switch ((swTreeControlItemType_e)swTreeItem.ObjectType)
+            switch ((swTreeControlItemType_e)treeControlItem.ObjectType)
             {
                 case swTreeControlItemType_e.swFeatureManagerItem_Unsupported:
-                    UpdateTreeItem(swTreeItem.GetFirstChild(), swModel);
+                    UpdateTreeItem(treeControlItem.GetFirstChild(), modelDoc);
                     break;
                 case swTreeControlItemType_e.swFeatureManagerItem_Feature:
-                    Feature swFeature = (Feature)swTreeItem.Object;
+                    Feature swFeature = (Feature)treeControlItem.Object;
 
                     if (ExcludedFeatureTypes.Contains(swFeature.GetTypeName2()))
                     {
-                        UpdateTreeItem(swTreeItem.GetFirstChild(), swModel);
+                        UpdateTreeItem(treeControlItem.GetFirstChild(), modelDoc);
                     }
 
-                    UpdateFeature(swFeature, swModel);
+                    UpdateFeature(swFeature, modelDoc);
                     break;
             }
 
-            swTreeItem.Expanded = false;
-            UpdateTreeItem(swTreeItem.GetNext(), swModel);
+            treeControlItem.Expanded = false;
+            UpdateTreeItem(treeControlItem.GetNext(), modelDoc);
         }
 
         /// <summary>
         /// Adds a set of pre-defined Custom Properties to the Document and / or Configuration of the SolidWorks Model.
         /// </summary>
-        /// <param name="swModel">SolidWorks Model to add Custom Properties to.</param>
+        /// <param name="modelDoc">SolidWorks Model to add Custom Properties to.</param>
         /// <param name="configurationName">Configuration to add SolidWorks Custom Properties to. If an empty string, only Document Specific properties will be added.</param>
-        private void CheckFakePartNumber(ModelDoc2 swModel, string configurationName)
+        private void UpdateCustomProperties(ModelDoc2 modelDoc, string configurationName)
         {
+            CustomPropertyManager customPropertyManager = modelDoc.Extension.CustomPropertyManager[configurationName];
+
+            // This removes all of the customer properties in the file with the exception of those listed.
+            // TODO: REMOVE THIS REMOVAL OF CUSTOM PROPERTIES LATER. OR CHANGE TO A LIST A USER CAN ENTER.
+            List<string> customPropertiesToKeep = new List<string>() { "Number", "Material", "Description", "Center X", "Center Y", "Center Z", "Part Type", "Volume" };
+            customPropertiesToKeep.Add(VersionPropertyName);
+
+            string[] customPropertyNames = customPropertyManager.GetNames();
+
+            if (customPropertyNames != null && customPropertyNames.Length > 0)
+            {
+                foreach (string customProperty in customPropertyNames)
+                {
+                    if (!customPropertiesToKeep.Contains(customProperty))
+                    {
+                        customPropertyManager.Delete2(customProperty);
+                    }
+                }
+            }
+
             if (!string.IsNullOrEmpty(Settings.PartNumberProperty))
             {
-                CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[configurationName];
-                swCustomPropertyManager.Get5(Settings.PartNumberProperty, true, out string number, out _, out _);
+                customPropertyManager.Get5(Settings.PartNumberProperty, true, out string number, out _, out _);
 
                 if (string.IsNullOrEmpty(number))
                 {
                     number = SerialNumber.GetSerialNumber();
 
-                    swCustomPropertyManager.Add3(Settings.PartNumberProperty, (int)swCustomInfoType_e.swCustomInfoText, number, (int)swCustomPropertyAddOption_e.swCustomPropertyOnlyIfNew);
-                    swCustomPropertyManager.Set2(Settings.PartNumberProperty, number);
+                    customPropertyManager.Add3(Settings.PartNumberProperty, (int)swCustomInfoType_e.swCustomInfoText, number, (int)swCustomPropertyAddOption_e.swCustomPropertyOnlyIfNew);
+                    customPropertyManager.Set2(Settings.PartNumberProperty, number);
                 }
             }
         }
@@ -1286,31 +1355,31 @@ namespace UpdateDocumentsAddIn
         /// Updates the scene information in a SolidWorks document.
         /// This is unique per Display State, which means unique per Configuration.
         /// </summary>
-        /// <param name="swModel">SolidWorks Document to update.</param>
-        private void UpdateScene(ModelDoc2 swModel)
+        /// <param name="modelDoc">SolidWorks Document to update.</param>
+        private void UpdateScene(ModelDoc2 modelDoc)
         {
             // Scenes are display state dependant.
 
             // turn the option off to keep lights when scene changes for all lights in this model
-            for (int i = 0; i < swModel.GetLightSourceCount(); i++)
+            for (int i = 0; i < modelDoc.GetLightSourceCount(); i++)
             {
-                swModel.Extension.SetKeepLightInRenderScene(i, false);
+                modelDoc.Extension.SetKeepLightInRenderScene(i, false);
             }
 
             // if a new scene has been specified, replace it with the specified scene
             if (File.Exists(Settings.SceneFileLocation))
             {
-                swModel.Extension.InsertScene(Settings.SceneFileLocation);
+                modelDoc.Extension.InsertScene(Settings.SceneFileLocation);
             }
         }
 
         /// <summary>
         /// Adds a version key based on the settings to the Model Document.
         /// </summary>
-        /// <param name="swModel">Model Document to add version key to.</param>
-        private void AddVersionkey(ModelDoc2 swModel)
+        /// <param name="modelDoc">Model Document to add version key to.</param>
+        private void AddVersionkey(ModelDoc2 modelDoc)
         {
-            CustomPropertyManager swCustomPropertyManager = swModel.Extension.CustomPropertyManager[string.Empty];
+            CustomPropertyManager swCustomPropertyManager = modelDoc.Extension.CustomPropertyManager[string.Empty];
 
             string version = Settings.SettingsKey;
 
@@ -1321,11 +1390,11 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Checks if a Document or Configuration has been updated using the application settings.
         /// </summary>
-        /// <param name="swModel">SolidWorks model to check.</param>
+        /// <param name="modelDoc">SolidWorks model to check.</param>
         /// <returns>True if the Document or Configuration has been updated, false otherwise.</returns>
-        private bool CheckVersionIsCurrent(ModelDoc2 swModel)
+        private bool CheckVersionIsCurrent(ModelDoc2 modelDoc)
         {
-            swModel.Extension.CustomPropertyManager[string.Empty].Get5(VersionPropertyName, false, out string value, out _, out _);
+            modelDoc.Extension.CustomPropertyManager[string.Empty].Get5(VersionPropertyName, false, out string value, out _, out _);
             return value == Settings.SettingsKey;
         }
 

@@ -39,12 +39,12 @@ namespace EPDMSerialNumber
 
             if (index <= last)
             {
-                DateTime date = DateTime.UtcNow;
+                long serialNumber = SerialNumber.GetSerialNumber();
 
                 while (index <= last)
                 {
-                    ppoData[index].mbsStrData1 = SerialNumber.GetSerialNumber(date);
-                    date.AddSeconds(1);
+                    ppoData[index].mbsStrData1 = SerialNumber.GetFormattedSerialNumber(serialNumber);
+                    serialNumber = SerialNumber.IncrementSerialNumber(serialNumber);
                     index++;
                 }
             }

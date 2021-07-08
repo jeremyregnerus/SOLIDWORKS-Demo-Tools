@@ -54,7 +54,7 @@ namespace PropertyManager.Mocks
         public ObservableCollection<string> ConfigurationNames => new ObservableCollection<string>() { "Configuration 1", "Configuration 2", "Configuration 3" };
 
         /// <inheritdoc/>
-        public string Number { get; set; } = JSR.NumberGenerator.SerialNumber.GetSerialNumber();
+        public string Number { get; set; } = JSR.NumberGenerator.SerialNumber.GetFormattedSerialNumber();
 
         /// <inheritdoc/>
         public string DrawingReferenceNumber => "1234-5678";

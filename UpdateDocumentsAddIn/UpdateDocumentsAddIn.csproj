@@ -41,7 +41,8 @@
     <Reference Include="JSR.BaseClassLibrary">
       <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
     </Reference>
-    <Reference Include="JSR.NumberGenerator">
+    <Reference Include="JSR.NumberGenerator, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
     </Reference>
     <Reference Include="JSR.Serialization">

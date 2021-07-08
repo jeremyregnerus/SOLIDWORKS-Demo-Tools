@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using DocumentTypes;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
@@ -79,26 +80,6 @@ namespace SolidWorksConnectionTools
         /// Gets the version of SolidWorks files this class supports.
         /// </summary>
         public int Version => IsLoaded ? swApp.GetLatestSupportedFileVersion() : 0;
-
-        /// <summary>
-        /// Returns a <see cref="swDocumentTypes_e"/> <see cref="Enum"/> for the pathname provided.
-        /// </summary>
-        /// <param name="filePath">Filepath to evaluate.</param>
-        /// <returns>A <see cref="swDocumentTypes_e"/> of the document type provided.</returns>
-        public static swDocumentTypes_e GetDocumentType(string filePath)
-        {
-            switch (Path.GetExtension(filePath).ToLower(CultureInfo.CurrentCulture))
-            {
-                case PartExtension:
-                    return swDocumentTypes_e.swDocPART;
-                case AssemblyExtension:
-                    return swDocumentTypes_e.swDocASSEMBLY;
-                case DrawingExtension:
-                    return swDocumentTypes_e.swDocDRAWING;
-                default:
-                    return swDocumentTypes_e.swDocNONE;
-            }
-        }
 
         /// <summary>
         /// Returns a <see cref="swDocumentTypes_e"/> <see cref="Enum"/> for the Document Manager enum provided.
@@ -368,7 +349,7 @@ namespace SolidWorksConnectionTools
             swOpenDocOptions_e openOptions = swOpenDocOptions_e.swOpenDocOptions_Silent;
             int errors = 0;
             int warnings = 0;
-            swModel = swApp.OpenDoc6(fileName, (int)GetDocumentType(fileName), (int)openOptions, configurationName, ref errors, ref warnings);
+            swModel = swApp.OpenDoc6(fileName, (int)SolidWorksDocumentTypes.GetSolidWorksDocumentType(fileName), (int)openOptions, configurationName, ref errors, ref warnings);
 
             ActivateDocument(swModel);
 

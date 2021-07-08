@@ -652,7 +652,7 @@ namespace PropertyManager
         /// <inheritdoc/>
         public DelegateCommand GenerateNumberCommand
         {
-            get => generateNumberCommand ?? (generateNumberCommand = new DelegateCommand(() => Number = SerialNumber.GetSerialNumber()));
+            get => generateNumberCommand ?? (generateNumberCommand = new DelegateCommand(() => Number = SerialNumber.GetFormattedSerialNumber()));
         }
 
         /// <inheritdoc/>
@@ -688,7 +688,7 @@ namespace PropertyManager
         /// <inheritdoc/>
         public DelegateCommand SimpleNumberCommand
         {
-            get => simpleNumberCommand ?? (simpleNumberCommand = new DelegateCommand(() => Clipboard.SetText(SerialNumber.GetSerialNumber())));
+            get => simpleNumberCommand ?? (simpleNumberCommand = new DelegateCommand(() => Clipboard.SetText(SerialNumber.GetFormattedSerialNumber())));
         }
 
         /// <summary>
@@ -887,7 +887,7 @@ namespace PropertyManager
 
             if (string.IsNullOrEmpty(Number) && settings.GenerateNumber)
             {
-                Number = SerialNumber.GetSerialNumber();
+                Number = SerialNumber.GetFormattedSerialNumber();
             }
 
             if (string.IsNullOrEmpty(Description) && settings.GetDescriptionFromReference)
