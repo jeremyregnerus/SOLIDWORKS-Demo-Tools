@@ -21,7 +21,6 @@ namespace PropertyManager
     [Guid("51821ADA-30CD-4071-A694-595EAC536F1C")]
     [ComVisible(true)]
     [SwAddin(Description = "Create and modify specific custom properties.", Title = "Property Manager", LoadAtStartup = true)]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "Addin will recieve values from SOLIDWORKS")]
     public class AddIn : ISwAddin
     {
         // this integer is provided by SolidWorks to identify this addin.

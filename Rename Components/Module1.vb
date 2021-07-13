@@ -99,6 +99,7 @@ Module Module1
             Dim sReturn As String = ""
 
             Dim swDoc As SwDMDocument25 = OpenDoc(sDocFileName, True)
+
             If swDoc IsNot Nothing Then
                 Dim sDesc As String = swDoc.GetCustomProperty2("Description", "")
                 Dim sNum As String = swDoc.GetCustomProperty2("Number", "")

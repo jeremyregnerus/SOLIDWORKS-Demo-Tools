@@ -41,8 +41,8 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         public UpdateDocumentsView View
         {
-            get { return (UpdateDocumentsView)elementHost.Child; }
-            set { elementHost.Child = value; }
+            get => (UpdateDocumentsView)elementHost.Child;
+            set => elementHost.Child = value;
         }
     }
 }

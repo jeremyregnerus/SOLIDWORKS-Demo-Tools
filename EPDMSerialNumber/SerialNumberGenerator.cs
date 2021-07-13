@@ -14,7 +14,6 @@ namespace EPDMSerialNumber
     /// </summary>
     [Guid("657D8783-5055-43C4-A365-AD1BD00AEB02")]
     [ComVisible(true)]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "Objects provided by SOLIDWORKS EPDM")]
     public class SerialNumberGenerator : IEdmAddIn5
     {
         /// <inheritdoc/>

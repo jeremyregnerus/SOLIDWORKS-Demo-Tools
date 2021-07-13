@@ -115,44 +115,7 @@
 
             <TabItem Header="Feature Manager">
                 <StackPanel>
-
-                    <StackPanel Orientation="Horizontal">
-
-                        <TextBlock Text="Change Feature Manager Width: "
-                                   ToolTip="Entering a value greater than 0 will set the width. 227 is the defauly width."
-                                   VerticalAlignment="Center" 
-                                   Margin="3,0"/>
-
-                        <TextBox Text="{Binding Settings.FeatureManagerWidth}"
-                                 Width="60"
-                                 HorizontalContentAlignment="Center" />
-
-                    </StackPanel>
-
-                    <!--<CheckBox Content="Collapse Flyout Feature Manager Tree"
-                              IsChecked="{Binding Settings.CollapseFlyoutFeatureManager, Mode=TwoWay}"
-                              IsEnabled="False"/>-->
-
-                    <GroupBox Header="Feature Freeze Bar">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Freeze" Option2="Unfreeze" Value="{Binding Settings.FeatureFreezeBar, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <!--<GroupBox Header="Show Flat Tree View"
-                              IsEnabled="False">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.ShowFlatTreeView, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>-->
-
-                    <!--<GroupBox Header="Configuration / Display States when one exists"
-                              IsEnabled="False">
-                        <StackPanel>
-                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.DoNotShowConfigurationOrDisplayStateNamesIfOnlyOneExist, Mode=TwoWay}"/>
-                        </StackPanel>
-                    </GroupBox>-->
-
+                    
                     <GroupBox Header="Display State Names">
                         <StackPanel>
                             <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.ShowDisplayStateNames, Mode=TwoWay}"/>
@@ -195,11 +158,52 @@
                         </StackPanel>
                     </GroupBox>
 
+                    <Separator/>
+
+                    <GroupBox Header="Configuration / Display States when one exists"
+                              IsEnabled="False">
+                        <StackPanel>
+                            <local:MultipleChoiceOption Option1="Show" Option2="Hide" Value="{Binding Settings.DoNotShowConfigurationOrDisplayStateNamesIfOnlyOneExist, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </GroupBox>
+
                     <GroupBox Header="Group Components in Assembly Tree">
                         <StackPanel>
                             <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.GroupComponentsInAssemblyTree, Mode=TwoWay}"/>
                         </StackPanel>
                     </GroupBox>
+
+                    <Separator/>
+
+                    <GroupBox Header="Flat Tree View"
+                              IsEnabled="False">
+                        <StackPanel>
+                            <local:MultipleChoiceOption Option1="Yes" Option2="No" Value="{Binding Settings.ShowFlatTreeView, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Feature Freeze Bar">
+                        <StackPanel>
+                            <local:MultipleChoiceOption Option1="Freeze" Option2="Unfreeze" Value="{Binding Settings.FeatureFreezeBar, Mode=TwoWay}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <TextBlock Text="Change Feature Manager Width: "
+                                   ToolTip="Entering a value greater than 0 will set the width. 227 is the defauly width."
+                                   VerticalAlignment="Center" 
+                                   Margin="3,0"/>
+
+                        <TextBox Text="{Binding Settings.FeatureManagerWidth}"
+                                 Width="60"
+                                 HorizontalContentAlignment="Center" />
+
+                    </StackPanel>
+
+                    <CheckBox Content="Collapse Flyout Feature Manager Tree"
+                              IsChecked="{Binding Settings.CollapseFlyoutFeatureManager, Mode=TwoWay}"
+                              IsEnabled="False" />
 
                 </StackPanel>
             </TabItem>

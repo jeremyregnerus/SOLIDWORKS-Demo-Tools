@@ -5,7 +5,6 @@ using SolidWorks.Interop.swconst;
 using System.IO;
 using Microsoft.Win32;
 using System.Windows;
-using System.Diagnostics;
 using System.Linq;
 
 namespace Rename_SOLIDWORKS_Files
@@ -14,6 +13,9 @@ namespace Rename_SOLIDWORKS_Files
     {
         static void Main(string[] args)
         {
+
+
+
             List<string> suppressedFiles = new List<string>();
             List<ComponentInfo> componentList = new List<ComponentInfo>();
 

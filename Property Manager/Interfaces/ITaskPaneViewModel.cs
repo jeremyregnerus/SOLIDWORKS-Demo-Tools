@@ -2,9 +2,7 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Drawing;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;

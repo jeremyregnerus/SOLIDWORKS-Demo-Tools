@@ -4,14 +4,12 @@
 
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using DocumentTypes;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
-using SolidWorks.Interop.swdocumentmgr;
 
 namespace SolidWorksConnectionTools
 {
@@ -74,31 +72,30 @@ namespace SolidWorksConnectionTools
         /// <summary>
         /// Gets a value indicating whether the SolidWorks application is loaded.
         /// </summary>
-        public bool IsLoaded => swApp != null;
+        public bool IsLoaded { get => swApp != null; }
 
         /// <summary>
         /// Gets the version of SolidWorks files this class supports.
         /// </summary>
-        public int Version => IsLoaded ? swApp.GetLatestSupportedFileVersion() : 0;
+        public int Version { get => IsLoaded ? swApp.GetLatestSupportedFileVersion() : 0; }
 
         /// <summary>
-        /// Returns a <see cref="swDocumentTypes_e"/> <see cref="Enum"/> for the Document Manager enum provided.
+        /// Saves a document open within the SolidWorks application.
         /// </summary>
-        /// <param name="docType">Document Manager enum representing a document type.</param>
-        /// <returns>A <see cref="swDocumentTypes_e"/> for the specified <see cref="SwDmDocumentType"/> provided.</returns>
-        public static swDocumentTypes_e GetDocumentType(SwDmDocumentType docType)
+        /// <param name="swModel">A <see cref="ModelDoc2"/> reference to the document to save.</param>
+        /// <returns>True if the document was succesfully saved, otherwise false.</returns>
+        public static bool SaveDocument(ModelDoc2 swModel)
         {
-            switch (docType)
+            if (swModel is null)
             {
-                case SwDmDocumentType.swDmDocumentPart:
-                    return swDocumentTypes_e.swDocPART;
-                case SwDmDocumentType.swDmDocumentAssembly:
-                    return swDocumentTypes_e.swDocASSEMBLY;
-                case SwDmDocumentType.swDmDocumentDrawing:
-                    return swDocumentTypes_e.swDocDRAWING;
-                default:
-                    return swDocumentTypes_e.swDocNONE;
+                return false;
             }
+
+            swSaveAsOptions_e options = swSaveAsOptions_e.swSaveAsOptions_Silent;
+            int errors = 0;
+            int warnings = 0;
+
+            return swModel.Save3((int)options, ref errors, ref warnings);
         }
 
         /// <summary>
@@ -119,7 +116,7 @@ namespace SolidWorksConnectionTools
 
                 if (swApp == null)
                 {
-                    throw new NullReferenceException(nameof(swApp));
+                    throw new AppDomainUnloadedException(nameof(swApp));
                 }
 
                 //// Thread.Sleep(2000);
@@ -156,7 +153,7 @@ namespace SolidWorksConnectionTools
 
                 if (swApp == null)
                 {
-                    throw new NullReferenceException(nameof(swApp));
+                    throw new AppDomainUnloadedException(nameof(swApp));
                 }
 
                 swApp.DestroyNotify += SolidWorksClosing;
@@ -277,7 +274,7 @@ namespace SolidWorksConnectionTools
         {
             if (swApp.GetDocumentCount() > 0)
             {
-                return GetOpenDocuments().First(x => string.Compare(x.GetPathName(), fileName, true) == 0);
+                return GetOpenDocuments().First(x => string.Compare(x.GetPathName(), fileName, StringComparison.OrdinalIgnoreCase) == 0);
             }
 
             return null;
@@ -354,25 +351,6 @@ namespace SolidWorksConnectionTools
             ActivateDocument(swModel);
 
             return swModel;
-        }
-
-        /// <summary>
-        /// Saves a document open within the SolidWorks application.
-        /// </summary>
-        /// <param name="swModel">A <see cref="ModelDoc2"/> reference to the document to save.</param>
-        /// <returns>True if the document was succesfully saved, otherwise false.</returns>
-        public static bool SaveDocument(ModelDoc2 swModel)
-        {
-            if (swModel is null)
-            {
-                return false;
-            }
-
-            swSaveAsOptions_e options = swSaveAsOptions_e.swSaveAsOptions_Silent;
-            int errors = 0;
-            int warnings = 0;
-
-            return swModel.Save3((int)options, ref errors, ref warnings);
         }
 
         /// <summary>

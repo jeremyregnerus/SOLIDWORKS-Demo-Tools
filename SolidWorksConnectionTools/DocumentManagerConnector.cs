@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using DocumentTypes;
 using JSR.BaseClassLibrary;
-using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swdocumentmgr;
 
 namespace SolidWorksConnectionTools
@@ -60,12 +58,12 @@ namespace SolidWorksConnectionTools
         /// <summary>
         /// Gets a value indicating whether the Document Manager is loaded.
         /// </summary>
-        public bool IsLoaded => dmApp != null;
+        public bool IsLoaded { get => dmApp != null; }
 
         /// <summary>
         /// Gets the version of SolidWorks files this class suppports.
         /// </summary>
-        public int Version => IsLoaded ? dmApp.GetLatestSupportedFileVersion() : 0;
+        public int Version { get => IsLoaded ? dmApp.GetLatestSupportedFileVersion() : 0; }
 
         /// <summary>
         /// Loads the Document Manager.
@@ -84,14 +82,14 @@ namespace SolidWorksConnectionTools
                 SwDMClassFactory factory = new SwDMClassFactory();
                 if (factory == null)
                 {
-                    throw new NullReferenceException(nameof(SwDMClassFactory));
+                    throw new AppDomainUnloadedException(nameof(SwDMApplication4));
                 }
 
                 DmApp = (SwDMApplication4)factory.GetApplication(DOCMANAGERLICENSE);
 
                 if (dmApp == null)
                 {
-                    throw new NullReferenceException(nameof(SwDMApplication4));
+                    throw new AppDomainUnloadedException(nameof(SwDMApplication4));
                 }
 
                 Message = "Document Manager loaded";
@@ -108,7 +106,7 @@ namespace SolidWorksConnectionTools
         /// Gets a SolidWorks document from a filepath.
         /// </summary>
         /// <param name="fileName">File path of the SolidWorks document to open.</param>
-        /// <returns>A <see cref="SwDMDocument23"/> reference to the SolidWorks file.</returns>
+        /// <returns>A <see cref="SwDMDocument27"/> reference to the SolidWorks file.</returns>
         public SwDMDocument27 GetDocument(string fileName)
         {
             return (SwDMDocument27)dmApp.GetDocument(fileName, DocumentTypes.SolidWorksDocumentTypes.GetDocumentManagerDocumentType(fileName), true, out _);
@@ -118,7 +116,7 @@ namespace SolidWorksConnectionTools
         /// Gets a SolidWorks document from a Component.
         /// </summary>
         /// <param name="dmComponent">Document Manager Component to get the Document object from.</param>
-        /// <returns>A <see cref="SwDMDocument23"/> reference to a SolidWorks file.</returns>
+        /// <returns>A <see cref="SwDMDocument27"/> reference to a SolidWorks file.</returns>
         public SwDMDocument27 GetDocumentFromComponent(SwDMComponent11 dmComponent)
         {
             if (dmComponent == null)
@@ -174,6 +172,18 @@ namespace SolidWorksConnectionTools
         {
             AddSearchPaths(searchPaths);
             return GetSearchOption();
+        }
+
+        /// <summary>
+        /// Adds search paths to the list of Document Manager search paths.
+        /// </summary>
+        /// <param name="path">Filepath to add to the list of search paths.</param>
+        public void AddSearchPath(string path)
+        {
+            if (!Directory.Exists(path) && !searchPaths.Contains(path))
+            {
+                searchPaths.Add(path);
+            }
         }
 
         /// <summary>

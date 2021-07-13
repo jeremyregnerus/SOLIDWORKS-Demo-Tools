@@ -2,7 +2,9 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
+using System.Globalization;
 using System.IO;
+using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.swdocumentmgr;
 
@@ -75,7 +77,7 @@ namespace DocumentTypes
         /// <returns>A <see cref="swDocumentTypes_e"/>.</returns>
         public static swDocumentTypes_e GetSolidWorksDocumentType(string filePath)
         {
-            switch (Path.GetExtension(filePath).ToLower())
+            switch (Path.GetExtension(filePath).ToLower(CultureInfo.CurrentCulture))
             {
                 case Part:
                     return swDocumentTypes_e.swDocPART;
@@ -86,6 +88,26 @@ namespace DocumentTypes
                 default:
                     return swDocumentTypes_e.swDocNONE;
             }
+        }
+
+        /// <summary>
+        /// Gets a SolidWorks document type from a model document.
+        /// </summary>
+        /// <param name="modelDoc">Model document to get the document type from.</param>
+        /// <returns>A SolidWorks document type.</returns>
+        public static swDocumentTypes_e GetSolidWorksDocumentType(ModelDoc2 modelDoc)
+        {
+            return (swDocumentTypes_e)modelDoc.GetType();
+        }
+
+        /// <summary>
+        /// Gets a SolidWorks document type from a Document Manager type.
+        /// </summary>
+        /// <param name="document">A Document Manager document.</param>
+        /// <returns>A SolidWorks Document Type.</returns>
+        public static swDocumentTypes_e GetSolidWorksDocumentType(SwDMDocument27 document)
+        {
+            return GetSolidWorksDocumentType(document.FullName);
         }
 
         /// <summary>
@@ -115,7 +137,7 @@ namespace DocumentTypes
         /// <returns>A <see cref="SwDmDocumentType"/>.</returns>
         public static SwDmDocumentType GetDocumentManagerDocumentType(string filePath)
         {
-            switch (Path.GetExtension(filePath).ToLower())
+            switch (Path.GetExtension(filePath).ToLower(CultureInfo.CurrentCulture))
             {
                 case Part:
                     return SwDmDocumentType.swDmDocumentPart;
@@ -129,9 +151,19 @@ namespace DocumentTypes
         }
 
         /// <summary>
+        /// Gets a Document Manager document type based on a Model DOcument.
+        /// </summary>
+        /// <param name="modelDoc">Model Document to evaluate the document type from.</param>
+        /// <returns>A Document Manager document type.</returns>
+        public static SwDmDocumentType GetDocumentManagerDocumentType(ModelDoc2 modelDoc)
+        {
+            return GetDocumentManagerDocumentType((swDocumentTypes_e)modelDoc.GetType());
+        }
+
+        /// <summary>
         /// Gets a Document Manager document type based on a SolidWorks document type.
         /// </summary>
-        /// <param name="documentType">A <see cref="global::DocumentTypes"/>.</param>
+        /// <param name="documentType">A Document Manager document type.</param>
         /// <returns>A <see cref="SwDmDocumentType"/>.</returns>
         public static SwDmDocumentType GetDocumentManagerDocumentType(swDocumentTypes_e documentType)
         {

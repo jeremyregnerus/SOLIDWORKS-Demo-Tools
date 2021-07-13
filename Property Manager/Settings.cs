@@ -15,7 +15,6 @@ namespace PropertyManager
     /// <summary>
     /// Defines the options the property manager uses.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Replacing Lists for this project.")]
     [DataContract]
     public class Settings : BaseClass, ISettings
     {

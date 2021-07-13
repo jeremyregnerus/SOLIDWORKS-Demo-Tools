@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UpdateDocumentsAddIn", "Upd
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{B22B3536-1664-41D9-88A0-17CB81EB0649}"
 	ProjectSection(SolutionItems) = preProject
-		JSRRules.ruleset = JSRRules.ruleset
+		.editorconfig = .editorconfig
 		stylecop.json = stylecop.json
 	EndProjectSection
 EndProject
@@ -17,11 +17,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Property Manager", "Propert
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EPDMSerialNumber", "EPDMSerialNumber\EPDMSerialNumber.csproj", "{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DocumentTypes", "DocumentTypes\DocumentTypes.csproj", "{1619D834-9543-4190-8AE1-F4D1657F9C54}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rename SOLIDWORKS Files", "Rename SOLIDWORKS Files\Rename SOLIDWORKS Files.csproj", "{8BF0B8B8-455E-4E9C-8D77-A7573D569EC8}"
 EndProject
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Rename Components", "Rename Components\Rename Components.vbproj", "{749DB337-28DF-4409-BEFF-C1B32FC2791F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DocumentTypes", "DocumentTypes\DocumentTypes.csproj", "{85DEA04F-9F5B-4843-B235-D3BBEACB3962}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,10 +45,6 @@ Global
 		{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{96BA1DF5-26BE-4ED3-903D-55507A29DBDE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{1619D834-9543-4190-8AE1-F4D1657F9C54}.Release|Any CPU.Build.0 = Release|Any CPU
 		{8BF0B8B8-455E-4E9C-8D77-A7573D569EC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8BF0B8B8-455E-4E9C-8D77-A7573D569EC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8BF0B8B8-455E-4E9C-8D77-A7573D569EC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -57,6 +53,10 @@ Global
 		{749DB337-28DF-4409-BEFF-C1B32FC2791F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{749DB337-28DF-4409-BEFF-C1B32FC2791F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{749DB337-28DF-4409-BEFF-C1B32FC2791F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{85DEA04F-9F5B-4843-B235-D3BBEACB3962}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85DEA04F-9F5B-4843-B235-D3BBEACB3962}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85DEA04F-9F5B-4843-B235-D3BBEACB3962}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{85DEA04F-9F5B-4843-B235-D3BBEACB3962}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

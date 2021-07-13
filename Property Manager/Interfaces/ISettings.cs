@@ -3,16 +3,12 @@
 // </copyright>
 
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Drawing;
-using System.Windows.Documents;
 
 namespace PropertyManager
 {
     /// <summary>
     /// Interface for the settings used in this application.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Changing lists")]
     public interface ISettings
     {
         /// <summary>

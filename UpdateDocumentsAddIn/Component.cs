@@ -2,12 +2,8 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using JSR.BaseClassLibrary;
 
 namespace UpdateDocumentsAddIn
@@ -79,6 +75,6 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Gets the number of decendant components from this component.
         /// </summary>
-        public int ComponentCount => Children.Count + Children.Sum(c => c.ComponentCount);
+        public int ComponentCount { get => Children.Count + Children.Sum(c => c.ComponentCount); }
     }
 }
