@@ -108,7 +108,7 @@
       <DependentUpon>TaskPaneHost.cs</DependentUpon>
     </Compile>
     <Compile Include="AddIn.cs" />
-    <Compile Include="UpdateDocuments.cs" />
+    <Compile Include="UpdateSolidWorksDocuments.cs" />
     <Compile Include="UpdateDocumentsView.xaml.cs">
       <DependentUpon>UpdateDocumentsView.xaml</DependentUpon>
     </Compile>

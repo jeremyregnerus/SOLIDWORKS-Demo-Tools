@@ -21,12 +21,7 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         /// <param name="startTime">Time the process started.</param>
         /// <param name="endTime">Time the process ended.</param>
-        /// <param name="errorDocuments">List of documents with errors.</param>
-        /// <param name="helixDocuments">List of documents containing helical data.</param>
-        /// <param name="externalReferenceDocuments">List of documents with external refernces.</param>
-        /// <param name="multipleConfigDocuments">List of documents with multiple configurations.</param>
-        /// <param name="processedDocuments">List of documents that have been processed.</param>
-        public static void GenerateReport(DateTime startTime, DateTime endTime, List<string> errorDocuments, List<string> helixDocuments, List<string> externalReferenceDocuments, List<string> multipleConfigDocuments, List<string> processedDocuments)
+        public static void GenerateReport(DateTime startTime, DateTime endTime)
         {
             try
             {
@@ -36,13 +31,13 @@ namespace UpdateDocumentsAddIn
                 {
                     using (TextWriter textWriter = new StreamWriter(dialog.FileName))
                     {
-                        textWriter.WriteLine($"Document Updates | Started: {startTime} | Finished: {endTime} | Ellapsed: {endTime.Second - startTime.Second} seconds | Documents Processed: {processedDocuments.Count}");
+                        textWriter.WriteLine($"Document Updates | Started: {startTime} | Finished: {endTime} | Ellapsed: {endTime.Second - startTime.Second} seconds | Documents Processed: {UpdateSolidWorksDocuments.DocumentsProcessed.Count}");
 
-                        GenerateReportFiles(textWriter, errorDocuments, "*****The following documents contain warnings or errors and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, helixDocuments, "*****The following documents contain helical data and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, externalReferenceDocuments, "*****The following documents contain external references and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, multipleConfigDocuments, "*****The following documents contain multiple configurations and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, processedDocuments, "The following documents were updated.");
+                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithErrorsAndWarnings, "*****The following documents contain warnings or errors and should be evaluated further.*****");
+                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithHelixes, "*****The following documents contain helical data and should be evaluated further.*****");
+                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithExternalReferences, "*****The following documents contain external references and should be evaluated further.*****");
+                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithMultipleConfigurations, "*****The following documents contain multiple configurations and should be evaluated further.*****");
+                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsProcessed, "The following documents were updated.");
                     }
                 }
             }

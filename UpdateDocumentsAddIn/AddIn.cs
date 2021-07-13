@@ -21,7 +21,6 @@ namespace UpdateDocumentsAddIn
     [Guid("CB29CAD4-8B80-43C0-A7E7-CB774B25E3B7")]
     [ComVisible(true)]
     [SwAddin(Description = "Update's SolidWorks documents to use specified settings.", Title = "Update Documents", LoadAtStartup = true)]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "All arguments are provided by SolidWorks.")]
     public class AddIn : ISwAddin
     {
         private int swCookie;
