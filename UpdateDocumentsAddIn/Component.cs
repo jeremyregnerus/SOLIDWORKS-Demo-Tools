@@ -2,9 +2,13 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
+using System;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using DocumentTypes;
 using JSR.BaseClassLibrary;
+using SolidWorks.Interop.swdocumentmgr;
 
 namespace UpdateDocumentsAddIn
 {
@@ -13,68 +17,132 @@ namespace UpdateDocumentsAddIn
     /// </summary>
     public class Component : BaseClass
     {
-        private string title;
-        private string activeConfiguration;
         private string filePath;
-        private string documentType;
-        private bool isToolbox;
-        private bool isSuppressed;
-        private bool isSpeedPak;
-        private bool isReadOnly;
+        private bool isUpdated;
+        private bool isToolBox;
 
         /// <summary>
-        /// Gets or sets the component's title.
+        /// Initializes a new instance of the <see cref="Component"/> class.
         /// </summary>
-        public string Title { get => title; set => SetValue(value, ref title); }
+        /// <param name="filePath">Filepath of the component.</param>
+        /// <param name="dmApp">Document Manager Application.</param>
+        public Component(string filePath, SwDMApplication4 dmApp)
+        {
+            FilePath = filePath;
+
+            if (Exists)
+            {
+                PopulateDocument((SwDMDocument27)dmApp.GetDocument(filePath, DocumentType, true, out SwDmDocumentOpenError _));
+            }
+        }
 
         /// <summary>
-        /// Gets or sets the file location of the component.
+        /// Initializes a new instance of the <see cref="Component"/> class.
         /// </summary>
-        public string FilePath { get => filePath; set => SetValue(value, ref filePath); }
+        /// <param name="document">Document manager document.</param>
+        public Component(SwDMDocument27 document)
+        {
+            FilePath = document.FullName;
+            PopulateDocument(document);
+        }
 
         /// <summary>
-        /// Gets or sets the name of the configuration being referenced.
+        /// Initializes a new instance of the <see cref="Component"/> class.
         /// </summary>
-        public string ActiveConfiguration { get => activeConfiguration; set => SetValue(value, ref activeConfiguration); }
+        /// <param name="component">SolidWorks Component to create from.</param>
+        public Component(SwDMComponent11 component)
+        {
+            FilePath = component.PathName;
+
+            if (Exists)
+            {
+                PopulateDocument((SwDMDocument27)component.GetDocument(true, out SwDmDocumentOpenError _));
+            }
+        }
 
         /// <summary>
-        /// Gets a list of the configuration names in the document.
+        /// Gets or the component's title.
         /// </summary>
-        public ObservableCollection<string> Configurations { get; } = new ObservableCollection<string>();
+        public string Title { get => Path.GetFileNameWithoutExtension(filePath); }
 
         /// <summary>
-        /// Gets or sets the document type.
+        /// Gets the file location of the component.
         /// </summary>
-        public string DocumentType { get => documentType; set => SetValue(value, ref documentType); }
+        public string FilePath
+        {
+            get => filePath;
+            private set
+            {
+                if (SetValue(value, ref filePath))
+                {
+                    NotifyPropertyChanged(nameof(Title));
+                    NotifyPropertyChanged(nameof(DocumentType));
+                    NotifyPropertyChanged(nameof(Exists));
+                    NotifyPropertyChanged(nameof(IsReadOnly));
+                }
+            }
+        }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the component is a Toolbox component.
+        /// Gets the document type.
         /// </summary>
-        public bool IsToolbox { get => isToolbox; set => SetValue(value, ref isToolbox); }
+        public SwDmDocumentType DocumentType { get => SolidWorksDocumentTypes.GetDocumentManagerDocumentType(FilePath); }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the component is Suppressed.
+        /// Gets a value indicating whether the component's file exists.
         /// </summary>
-        public bool IsSuppressed { get => isSuppressed; set => SetValue(value, ref isSuppressed); }
+        public bool Exists { get => File.Exists(filePath); }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the component is a SpeedPak.
+        /// Gets a value indicating whether the component is a Toolbox component.
         /// </summary>
-        public bool IsSpeedPak { get => isSpeedPak; set => SetValue(value, ref isSpeedPak); }
+        public bool IsToolbox { get => isToolBox; private set => SetValue(value, ref isToolBox); }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the component is ReadOnly.
+        /// Gets a value indicating whether the component is ReadOnly.
         /// </summary>
-        public bool IsReadOnly { get => isReadOnly; set => SetValue(value, ref isReadOnly); }
+        public bool IsReadOnly { get => new FileInfo(FilePath).IsReadOnly; }
+
+        /// <summary>
+        /// Gets a value indicating whether the document is updated.
+        /// </summary>
+        public bool IsUpdated { get => isUpdated; private set => SetValue(value, ref isUpdated); }
 
         /// <summary>
         /// Gets the document's children.
         /// </summary>
-        public ObservableCollection<Component> Children { get; } = new ObservableCollection<Component>();
+        public ObservableCollection<Component> Components { get; } = new ObservableCollection<Component>();
 
         /// <summary>
-        /// Gets the number of decendant components from this component.
+        /// Gets the documents external references.
         /// </summary>
-        public int ComponentCount { get => Children.Count + Children.Sum(c => c.ComponentCount); }
+        public ObservableCollection<Component> ExternalReferences { get; } = new ObservableCollection<Component>();
+
+        private void PopulateDocument(SwDMDocument27 document)
+        {
+            if (document != null)
+            {
+                IsToolbox = document.ToolboxPart != SwDmToolboxPartType.swDmNotAToolboxPart;
+
+                foreach (string configurationName in document.ConfigurationManager.GetConfigurationNames())
+                {
+                    PopulateComponents((SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(configurationName));
+                }
+            }
+        }
+
+        private void PopulateComponents(SwDMConfiguration17 configuration)
+        {
+            if (configuration != null)
+            {
+                foreach (SwDMComponent11 component in configuration.GetComponents())
+                {
+                    if (!Components.Any(c => c.FilePath.Equals(component.PathName, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        Components.Add(new Component(component));
+                    }
+                }
+            }
+        }
     }
 }
