@@ -3,12 +3,16 @@
 // </copyright>
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using JSR.BaseClassLibrary;
 using JSR.Serialization;
 using Microsoft.Win32;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
+using UpdateDocuments;
 
 namespace UpdateDocumentsAddIn
 {
@@ -17,7 +21,7 @@ namespace UpdateDocumentsAddIn
     /// </summary>
     public class UpdateDocumentsViewModel : BaseClass
     {
-        private static readonly string SettingsFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SOLIDWORKS Demo Tools", "update documents settings.xml");
+        private static readonly string SettingsFilePath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "SOLIDWORKS Demo Tools", "update documents settings.xml");
         private static readonly DataContractFileSerializer<Settings> SettingsSerializer = new DataContractFileSerializer<Settings>();
 
         private DelegateCommand exportSettingsCommand;
@@ -27,7 +31,7 @@ namespace UpdateDocumentsAddIn
         private DelegateCommand selectSceneFileCommand;
         private DelegateCommand updateDocumentsCommand;
 
-        private Settings settings = new Settings();
+        private Settings settings = new Settings(AddIn.SolidWorks);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDocumentsViewModel"/> class.
@@ -143,21 +147,21 @@ namespace UpdateDocumentsAddIn
         {
             try
             {
-                Settings = File.Exists(SettingsFilePath) ? SettingsSerializer.LoadFile(SettingsFilePath) : new Settings();
+                Settings = File.Exists(SettingsFilePath) ? SettingsSerializer.LoadFile(SettingsFilePath) : new Settings(AddIn.SolidWorks);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                Settings = new Settings();
+                Settings = new Settings(AddIn.SolidWorks);
             }
         }
 
         /// <summary>
-        /// Resets the settings to the defaults defined in the <see cref="UpdateDocumentsAddIn.Settings"/> class.
+        /// Resets the settings to their defaults.
         /// </summary>
         private void ResetSettings()
         {
-            Settings = new Settings();
+            Settings = new Settings(AddIn.SolidWorks);
             SaveSettings();
         }
 
@@ -221,9 +225,26 @@ namespace UpdateDocumentsAddIn
         {
             DateTime startTime = DateTime.Now;
 
-            UpdateSolidWorksDocuments.UpdateActiveDocuments(settings);
+            if (AddIn.SolidWorks.GetDocumentCount() == 0)
+            {
+                return;
+            }
 
-            Reporting.GenerateReport(startTime, DateTime.Now);
+            List<string> fileNames = new List<string>();
+
+            foreach (ModelDoc2 model in AddIn.SolidWorks.GetDocuments())
+            {
+                if (model.Visible && (model.GetType() == (int)swDocumentTypes_e.swDocPART || model.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY))
+                {
+                    fileNames.Add(model.GetPathName());
+                }
+            }
+
+            Update update = new Update(AddIn.SolidWorks, settings);
+
+            update.UpdateModels(fileNames);
+
+            Reporting.GenerateReport(startTime, DateTime.Now, update.ProcessedDocuments);
         }
     }
 }

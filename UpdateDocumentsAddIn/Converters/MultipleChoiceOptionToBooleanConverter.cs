@@ -5,6 +5,7 @@
 using System;
 using System.Globalization;
 using System.Windows.Data;
+using UpdateDocuments;
 
 namespace UpdateDocumentsAddIn.Converters
 {

@@ -15,61 +15,61 @@ namespace PropertyManager.Mocks
     public class TaskPaneViewModelMock : BaseClass, ITaskPaneViewModel
     {
         /// <inheritdoc/>
-        public ISettings Settings => new SettingsMock();
+        public ISettings Settings { get; } = new SettingsMock();
 
         /// <inheritdoc/>
         public bool IsEnabled { get => Settings.PropertyEditingEnabled; set => Settings.PropertyEditingEnabled = value; }
 
         /// <inheritdoc/>
-        public string DocumentTitle => "Sample Document";
+        public string DocumentTitle { get; } = "Sample Document";
 
         /// <inheritdoc/>
-        public bool IsReadOnly => false;
+        public bool IsReadOnly { get; }
 
         /// <inheritdoc/>
-        public swDocumentTypes_e SolidWorksDocumentType => swDocumentTypes_e.swDocPART;
+        public swDocumentTypes_e SolidWorksDocumentType { get; } = swDocumentTypes_e.swDocPART;
 
         /// <inheritdoc/>
-        public int DocumentType => (int)SolidWorksDocumentType;
+        public int DocumentType { get => (int)SolidWorksDocumentType; }
 
         /// <inheritdoc/>
         public string ActiveConfigurationName { get; set; } = "Configuration 1";
 
         /// <inheritdoc/>
-        public bool IsActiveConfiguration => true;
+        public bool IsActiveConfiguration { get; } = true;
 
         /// <inheritdoc/>
-        public bool CanChangeConfigurationName => true;
+        public bool CanChangeConfigurationName { get; } = true;
 
         /// <inheritdoc/>
-        public bool CanChangeConfigurationDescription => true;
+        public bool CanChangeConfigurationDescription { get; } = true;
 
         /// <inheritdoc/>
-        public ObservableCollection<string> ConfigurationNames => new ObservableCollection<string>() { "Configuration 1", "Configuration 2", "Configuration 3" };
+        public ObservableCollection<string> ConfigurationNames { get; } = new ObservableCollection<string>() { "Configuration 1", "Configuration 2", "Configuration 3" };
 
         /// <inheritdoc/>
         public string Number { get; set; } = JSR.NumberGenerator.SerialNumber.GetFormattedSerialNumber();
 
         /// <inheritdoc/>
-        public string DrawingReferenceNumber => "1234-5678";
+        public string DrawingReferenceNumber { get; } = "1234-5678";
 
         /// <inheritdoc/>
-        public bool DrawingReferenceNumberExists => !string.IsNullOrEmpty(DrawingReferenceNumber);
+        public bool DrawingReferenceNumberExists { get => !string.IsNullOrEmpty(DrawingReferenceNumber); }
 
         /// <inheritdoc/>
         public string Description { get; set; } = "Component Description";
 
         /// <inheritdoc/>
-        public string DrawingReferenceDescription => "Child Component of Drawing Description";
+        public string DrawingReferenceDescription { get; } = "Child Component of Drawing Description";
 
         /// <inheritdoc/>
-        public bool DrawingReferenceDescriptionExists => !string.IsNullOrEmpty(DrawingReferenceDescription);
+        public bool DrawingReferenceDescriptionExists { get => !string.IsNullOrEmpty(DrawingReferenceDescription); }
 
         /// <inheritdoc/>
         public string Material { get; set; } = "Material Value";
 
         /// <inheritdoc/>
-        public bool IsMaterialLinked { get; set; } = false;
+        public bool IsMaterialLinked { get; set; }
 
         private string process;
 
@@ -137,10 +137,10 @@ namespace PropertyManager.Mocks
         public string Revision { get => revision; set => SetValue(value, ref revision); }
 
         /// <inheritdoc/>
-        public string DrawingReferenceRevision => "B";
+        public string DrawingReferenceRevision { get; } = "B";
 
         /// <inheritdoc/>
-        public bool DrawingReferenceRevisionExists => !string.IsNullOrEmpty(DrawingReferenceRevision);
+        public bool DrawingReferenceRevisionExists { get => !string.IsNullOrEmpty(DrawingReferenceRevision); }
 
         private string status;
 
@@ -148,10 +148,10 @@ namespace PropertyManager.Mocks
         public string Status { get => status; set => SetValue(value, ref status); }
 
         /// <inheritdoc/>
-        public string DrawingReferenceStatus => "Released";
+        public string DrawingReferenceStatus { get; } = "Released";
 
         /// <inheritdoc/>
-        public bool DrawingReferenceStatusExists => !string.IsNullOrEmpty(DrawingReferenceStatus);
+        public bool DrawingReferenceStatusExists { get => !string.IsNullOrEmpty(DrawingReferenceStatus); }
 
         private string project;
 
@@ -159,10 +159,10 @@ namespace PropertyManager.Mocks
         public string Project { get => project; set => SetValue(value, ref project); }
 
         /// <inheritdoc/>
-        public string DrawingReferenceProject => "Testing Project";
+        public string DrawingReferenceProject { get; } = "Testing Project";
 
         /// <inheritdoc/>
-        public bool DrawingReferenceProjectExists => !string.IsNullOrEmpty(DrawingReferenceProject);
+        public bool DrawingReferenceProjectExists { get => !string.IsNullOrEmpty(DrawingReferenceProject); }
 
         private string customer;
 
@@ -170,58 +170,58 @@ namespace PropertyManager.Mocks
         public string Customer { get => customer; set => SetValue(value, ref customer); }
 
         /// <inheritdoc/>
-        public string DrawingReferenceCustomer => "Test Customer";
+        public string DrawingReferenceCustomer { get; } = "Test Customer";
 
         /// <inheritdoc/>
-        public bool DrawingReferenceCustomerExists => !string.IsNullOrEmpty(DrawingReferenceCustomer);
+        public bool DrawingReferenceCustomerExists { get => !string.IsNullOrEmpty(DrawingReferenceCustomer); }
 
         /// <inheritdoc/>
-        public DelegateCommand ActivateConfigurationCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand ActivateConfigurationCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand ShowConfigurationPropertiesCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand ShowConfigurationPropertiesCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand ChangeConfigurationNameCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand ChangeConfigurationNameCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand ChangeConfigurationDescriptionCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand ChangeConfigurationDescriptionCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingRefrerencePropertiesCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingRefrerencePropertiesCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingReferenceNumberCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingReferenceNumberCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingReferenceDescriptionCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingReferenceDescriptionCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingReferenceRevisionCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingReferenceRevisionCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingReferenceStatusCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingReferenceStatusCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingReferenceCustomerCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingReferenceCustomerCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GetDrawingReferenceProjectCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GetDrawingReferenceProjectCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand GenerateNumberCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand GenerateNumberCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand CopyPartNumberCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand CopyPartNumberCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommandParam ShowOptionsCommand => new DelegateCommandParam(SampleActionWithParam);
+        public DelegateCommandParam ShowOptionsCommand { get; } = new DelegateCommandParam(SampleActionWithParam);
 
         /// <inheritdoc/>
-        public DelegateCommand RefreshCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand RefreshCommand { get; } = new DelegateCommand(SampleAction);
 
         /// <inheritdoc/>
-        public DelegateCommand SimpleNumberCommand => new DelegateCommand(SampleAction);
+        public DelegateCommand SimpleNumberCommand { get; } = new DelegateCommand(SampleAction);
 
         private static void SampleAction()
         {

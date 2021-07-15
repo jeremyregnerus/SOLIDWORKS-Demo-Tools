@@ -8,6 +8,7 @@ using System.IO;
 using System.Windows;
 using JSR.NumberGenerator;
 using Microsoft.Win32;
+using UpdateDocuments;
 
 namespace UpdateDocumentsAddIn
 {
@@ -21,7 +22,8 @@ namespace UpdateDocumentsAddIn
         /// </summary>
         /// <param name="startTime">Time the process started.</param>
         /// <param name="endTime">Time the process ended.</param>
-        public static void GenerateReport(DateTime startTime, DateTime endTime)
+        /// <param name="processedDocuments">A Status output from UpdateDocuments.</param>
+        public static void GenerateReport(DateTime startTime, DateTime endTime, List<Status> processedDocuments)
         {
             try
             {
@@ -31,13 +33,28 @@ namespace UpdateDocumentsAddIn
                 {
                     using (TextWriter textWriter = new StreamWriter(dialog.FileName))
                     {
-                        textWriter.WriteLine($"Document Updates | Started: {startTime} | Finished: {endTime} | Ellapsed: {endTime.Second - startTime.Second} seconds | Documents Processed: {UpdateSolidWorksDocuments.DocumentsProcessed.Count}");
+                        textWriter.WriteLine($"Document Updates | Started: {startTime} | Finished: {endTime} | Ellapsed: {endTime.Second - startTime.Second} seconds | Documents Processed: {processedDocuments.Count}");
 
-                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithErrorsAndWarnings, "*****The following documents contain warnings or errors and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithHelixes, "*****The following documents contain helical data and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithExternalReferences, "*****The following documents contain external references and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsWithMultipleConfigurations, "*****The following documents contain multiple configurations and should be evaluated further.*****");
-                        GenerateReportFiles(textWriter, UpdateSolidWorksDocuments.DocumentsProcessed, "The following documents were updated.");
+                        List<Status> status = new List<Status>(processedDocuments.FindAll(x => x.Updated));
+                        GenerateReportFiles(textWriter, status, $"*****UPDATED DOCUMENTS ({status.Count})*****");
+
+                        status = new List<Status>(processedDocuments.FindAll(x => x.ErrorsOrWarnings));
+                        GenerateReportFiles(textWriter, status, $"*****DOCUMENTS WITH ERRORS OR WARNINGS ({status.Count})*****");
+
+                        status = new List<Status>(processedDocuments.FindAll(x => x.ExternalReferences));
+                        GenerateReportFiles(textWriter, status, $"*****DOCUMENTS WITH EXTERNAL REFERENCES ({status.Count})*****");
+
+                        status = new List<Status>(processedDocuments.FindAll(x => x.Helixes));
+                        GenerateReportFiles(textWriter, status, $"*****DOCUMENTS WITH HELICAL FEATURES ({status.Count})*****");
+
+                        status = new List<Status>(processedDocuments.FindAll(x => x.MultipleConfigurations));
+                        GenerateReportFiles(textWriter, status, $"*****DOCUMENTS WITH MULTIPLE CONFIGURATIONS ({status.Count})*****");
+
+                        status = new List<Status>(processedDocuments.FindAll(x => x.ReadOnly));
+                        GenerateReportFiles(textWriter, status, $"*****READ-ONLY DOCUMENTS ({status.Count})*****");
+
+                        status = new List<Status>(processedDocuments.FindAll(x => x.Incompatible));
+                        GenerateReportFiles(textWriter, status, $"*****INCOMPATIBLE FILES*****");
                     }
                 }
             }
@@ -51,19 +68,19 @@ namespace UpdateDocumentsAddIn
         /// Outputs lines of filenames to the report.
         /// </summary>
         /// <param name="textWriter">TextWriter to output the text.</param>
-        /// <param name="filePaths">Filepaths to include in output.</param>
+        /// <param name="processedDocuments">Filepaths to include in output.</param>
         /// <param name="header">The text to proceed the output of filenames.</param>
-        private static void GenerateReportFiles(TextWriter textWriter, List<string> filePaths, string header)
+        private static void GenerateReportFiles(TextWriter textWriter, List<Status> processedDocuments, string header)
         {
-            if (filePaths.Count > 0)
+            if (processedDocuments.Count > 0)
             {
                 textWriter.Write(string.Empty);
                 textWriter.Write(string.Empty);
                 textWriter.Write(header);
 
-                foreach (string filePath in filePaths)
+                foreach (Status status in processedDocuments)
                 {
-                    textWriter.WriteLine(filePath);
+                    textWriter.WriteLine(status.FilePath);
                 }
             }
         }

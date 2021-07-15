@@ -9,7 +9,6 @@ namespace PropertyManager.Mocks
     /// <summary>
     /// Mock settings for creating WPF.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "Swapping out lists for implementation.")]
     public class SettingsMock : ISettings
     {
         /// <inheritdoc/>
@@ -109,10 +108,10 @@ namespace PropertyManager.Mocks
         public bool RenameDocumentToNumber { get; set; } = true;
 
         /// <inheritdoc/>
-        public bool RenameDocumentToDescription { get; set; } = false;
+        public bool RenameDocumentToDescription { get; set; }
 
         /// <inheritdoc/>
-        public bool RenameDocumentToNumberDescription { get; set; } = false;
+        public bool RenameDocumentToNumberDescription { get; set; }
 
         /// <inheritdoc/>
         public bool EnablePDMProperites { get; set; } = true;

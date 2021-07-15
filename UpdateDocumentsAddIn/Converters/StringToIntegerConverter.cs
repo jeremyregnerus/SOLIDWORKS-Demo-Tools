@@ -12,7 +12,6 @@ namespace UpdateDocumentsAddIn.Converters
     /// <see cref="IValueConverter"/> for converting a <see cref="string"/> to an <see cref="int"/>.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1625:Element documentation should not be copied and pasted", Justification = "Not Applicable")]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "Converting number to string.")]
     public class StringToIntegerConverter : IValueConverter
     {
         /// <summary>

@@ -18,6 +18,7 @@ namespace PropertyManager
     /// <summary>
     /// ViewModel for PropertyTaskPaneView.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0010:Add missing cases", Justification = "Do not use all cases.")]
     public class TaskPaneViewModel : BaseClass, ITaskPaneViewModel
     {
         private const string DOCUMENTPROPERTIES = "Document Properties";
@@ -97,7 +98,6 @@ namespace PropertyManager
         public bool IsEnabled
         {
             get => settings.PropertyEditingEnabled;
-
             set
             {
                 if (value != settings.PropertyEditingEnabled)
@@ -117,7 +117,6 @@ namespace PropertyManager
         public string DocumentTitle
         {
             get => swActiveDocument == null ? "No Document Loaded" : swActiveDocument.GetTitle();
-
             private set
             {
                 swActiveDocument.SetTitle2(value);
@@ -149,7 +148,6 @@ namespace PropertyManager
         public string ActiveConfigurationName
         {
             get => string.IsNullOrEmpty(activeConfigurationName) ? DOCUMENTPROPERTIES : activeConfigurationName;
-
             set
             {
                 if (value == DOCUMENTPROPERTIES)
@@ -238,15 +236,13 @@ namespace PropertyManager
         public ObservableCollection<string> ConfigurationNames
         {
             get => configurationNames;
-
-            private set { SetValue(value, ref configurationNames); }
+            private set => SetValue(value, ref configurationNames);
         }
 
         /// <inheritdoc/>
         public string Number
         {
             get => GetCustomPropertyValue(NUMBER);
-
             set
             {
                 if (value != Number)
@@ -287,7 +283,6 @@ namespace PropertyManager
         public string Description
         {
             get => GetCustomPropertyValue(DESCRIPTION);
-
             set
             {
                 SetCustomPropertyValue(value, DESCRIPTION);
@@ -322,7 +317,6 @@ namespace PropertyManager
         public string Material
         {
             get => GetCustomPropertyValue(MATERIAL, true);
-
             set
             {
                 if (SetCustomPropertyValue(value, MATERIAL))
@@ -336,19 +330,11 @@ namespace PropertyManager
         public bool IsMaterialLinked
         {
             get => GetCustomPropertyValue(MATERIAL) == GetLinkedValueExpression(LINKEDMATERIAL);
-
             set
             {
                 if (value != IsMaterialLinked)
                 {
-                    if (value)
-                    {
-                        Material = GetLinkedValueExpression(LINKEDMATERIAL);
-                    }
-                    else
-                    {
-                        Material = GetCustomPropertyValue(MATERIAL, true);
-                    }
+                    Material = value ? GetLinkedValueExpression(LINKEDMATERIAL) : GetCustomPropertyValue(MATERIAL, true);
                 }
             }
         }
@@ -357,7 +343,6 @@ namespace PropertyManager
         public string Process
         {
             get => GetCustomPropertyValue(PROCESS);
-
             set => SetCustomPropertyValue(value, PROCESS);
         }
 
@@ -365,7 +350,6 @@ namespace PropertyManager
         public string Finish
         {
             get => GetCustomPropertyValue(FINISH);
-
             set => SetCustomPropertyValue(value, FINISH);
         }
 
@@ -373,7 +357,6 @@ namespace PropertyManager
         public string Weight
         {
             get => GetCustomPropertyValue(WEIGHT, true);
-
             set
             {
                 if (SetCustomPropertyValue(value, WEIGHT))
@@ -387,18 +370,9 @@ namespace PropertyManager
         public bool IsWeightLinked
         {
             get => GetCustomPropertyValue(WEIGHT) == $"{GetLinkedValueExpression(LINKEDWEIGHT)} {GetMassSuffix()}";
-
             set
             {
-                if (value)
-                {
-                    Weight = $"{GetLinkedValueExpression(LINKEDWEIGHT)} {GetMassSuffix()}";
-                }
-                else
-                {
-                    Weight = GetCustomPropertyValue(WEIGHT, true);
-                }
-
+                Weight = value ? $"{GetLinkedValueExpression(LINKEDWEIGHT)} {GetMassSuffix()}" : GetCustomPropertyValue(WEIGHT, true);
                 NotifyPropertyChanged(nameof(IsWeightLinked));
             }
         }
@@ -407,7 +381,6 @@ namespace PropertyManager
         public string Vendor
         {
             get => GetCustomPropertyValue(VENDOR);
-
             set => SetCustomPropertyValue(value, VENDOR);
         }
 
@@ -415,7 +388,6 @@ namespace PropertyManager
         public string VendorNumber
         {
             get => GetCustomPropertyValue(VENDORNUMBER);
-
             set => SetCustomPropertyValue(value, VENDORNUMBER);
         }
 
@@ -423,7 +395,6 @@ namespace PropertyManager
         public string Cost
         {
             get => GetCustomPropertyValue(COST, true);
-
             set
             {
                 if (SetCustomPropertyValue(value, COST))
@@ -437,19 +408,11 @@ namespace PropertyManager
         public bool IsCostLinked
         {
             get => GetCustomPropertyValue(COST) == GetLinkedValueExpression(LINKEDCOST);
-
             set
             {
                 if (value != IsCostLinked)
                 {
-                    if (value)
-                    {
-                        Cost = GetLinkedValueExpression(LINKEDCOST);
-                    }
-                    else
-                    {
-                        Cost = GetCustomPropertyValue(COST, true);
-                    }
+                    Cost = value ? GetLinkedValueExpression(LINKEDCOST) : GetCustomPropertyValue(COST, true);
                 }
             }
         }
@@ -458,7 +421,6 @@ namespace PropertyManager
         public string CreatedBy
         {
             get => GetCustomPropertyValue(CREATEDBY);
-
             set => SetCustomPropertyValue(value, CREATEDBY);
         }
 
@@ -466,7 +428,6 @@ namespace PropertyManager
         public string DateCreated
         {
             get => GetCustomPropertyValue(DATECREATED);
-
             set => SetCustomPropertyValue(value, DATECREATED);
         }
 
@@ -474,7 +435,6 @@ namespace PropertyManager
         public string ApprovedBy
         {
             get => GetCustomPropertyValue(APPROVEDBY);
-
             set => SetCustomPropertyValue(value, APPROVEDBY);
         }
 
@@ -482,7 +442,6 @@ namespace PropertyManager
         public string DateApproved
         {
             get => GetCustomPropertyValue(DATEAPPROVED);
-
             set => SetCustomPropertyValue(value, DATEAPPROVED);
         }
 
@@ -490,7 +449,6 @@ namespace PropertyManager
         public string Revision
         {
             get => GetCustomPropertyValue(REVISION);
-
             set
             {
                 if (SetCustomPropertyValue(value, REVISION))
@@ -516,7 +474,6 @@ namespace PropertyManager
         public string Status
         {
             get => GetCustomPropertyValue(STATUS);
-
             set
             {
                 if (SetCustomPropertyValue(value, STATUS))
@@ -542,7 +499,6 @@ namespace PropertyManager
         public string Project
         {
             get => GetCustomPropertyValue(PROJECT);
-
             set
             {
                 if (SetCustomPropertyValue(value, PROJECT))
@@ -568,7 +524,6 @@ namespace PropertyManager
         public string Customer
         {
             get => GetCustomPropertyValue(CUSTOMER);
-
             set
             {
                 if (SetCustomPropertyValue(value, CUSTOMER))
@@ -659,7 +614,7 @@ namespace PropertyManager
         /// <inheritdoc/>
         public DelegateCommandParam ShowOptionsCommand
         {
-            get { return showOptionsCommand ?? (showOptionsCommand = new DelegateCommandParam(ShowOptions)); }
+            get => showOptionsCommand ?? (showOptionsCommand = new DelegateCommandParam(ShowOptions));
         }
 
         /// <inheritdoc/>
@@ -729,14 +684,9 @@ namespace PropertyManager
                         ConfigurationNames.Add(configurationName);
                     }
 
-                    if (settings.UseConfigurationSpecificProperties)
-                    {
-                        ActiveConfigurationName = swActiveDocument.ConfigurationManager.ActiveConfiguration.Name;
-                    }
-                    else
-                    {
-                        ActiveConfigurationName = DOCUMENTPROPERTIES;
-                    }
+                    ActiveConfigurationName = settings.UseConfigurationSpecificProperties
+                        ? swActiveDocument.ConfigurationManager.ActiveConfiguration.Name
+                        : DOCUMENTPROPERTIES;
                 }
             }
         }
@@ -1318,7 +1268,7 @@ namespace PropertyManager
         {
             int i = 1;
 
-            while (i < configurationNames.Count && string.Compare(configurationNames[i], configurationName) < 0)
+            while (i < configurationNames.Count && string.Compare(configurationNames[i], configurationName, StringComparison.OrdinalIgnoreCase) < 0)
             {
                 i++;
             }

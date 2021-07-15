@@ -10,8 +10,7 @@ namespace PropertyManager
     [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1600:Elements should be documented", Justification = "Simple constant string values.")]
     public static class PropertyNames
     {
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-/*        public const string NUMBER = "Number";
+        public const string NUMBER = "Number";
         public const string DESCRIPTION = "Description";
         public const string MATERIAL = "Material";
         public const string PROCESS = "Process";
@@ -33,7 +32,6 @@ namespace PropertyManager
 
         public const string LINKEDMATERIAL = "SW-Material";
         public const string LINKEDWEIGHT = "SW-Mass";
-        public const string LINKEDCOST = "SW-Cost-TotalCost";*/
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        public const string LINKEDCOST = "SW-Cost-TotalCost";
     }
 }

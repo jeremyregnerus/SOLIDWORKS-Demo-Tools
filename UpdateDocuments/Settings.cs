@@ -11,7 +11,7 @@ using System.Security.Cryptography;
 using System.Text;
 using JSR.BaseClassLibrary;
 
-namespace UpdateDocumentsAddIn
+namespace UpdateDocuments
 {
     /// <summary>
     /// Defines the settings for the addin.
@@ -19,6 +19,7 @@ namespace UpdateDocumentsAddIn
     [DataContract]
     public class Settings : BaseClass
     {
+        private readonly string solidWorksVersion;
         private string settingsKey;
 
         [DataMember]
@@ -26,9 +27,6 @@ namespace UpdateDocumentsAddIn
 
         [DataMember]
         private MultipleChoiceOptionEnum annotationsUseAssemblySettings = MultipleChoiceOptionEnum.Yes;
-
-        [DataMember]
-        private bool changeDraftingStandard = false;
 
         [DataMember]
         private bool collapseFlyoutFeatureManager = true;
@@ -210,8 +208,10 @@ namespace UpdateDocumentsAddIn
         /// <summary>
         /// Initializes a new instance of the <see cref="Settings"/> class.
         /// </summary>
-        public Settings()
+        /// <param name="solidWorks">The SolidWorks application that will process the documents.</param>
+        public Settings(SolidWorks.Interop.sldworks.SldWorks solidWorks)
         {
+            solidWorksVersion = solidWorks.GetLatestSupportedFileVersion().ToString();
             UpdateSettingsKey();
         }
 
@@ -224,11 +224,6 @@ namespace UpdateDocumentsAddIn
         /// Gets or sets an option indicating whether components should honor the assembly annotation settings.
         /// </summary>
         public MultipleChoiceOptionEnum AnnotationsUseAssemblySettings { get => annotationsUseAssemblySettings; set => SetValue(value, ref annotationsUseAssemblySettings); }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the Drafting Standard should be changed.
-        /// </summary>
-        public bool ChangeDraftingStandard { get => changeDraftingStandard; set => SetValue(value, ref changeDraftingStandard); }
 
         /// <summary>
         /// Gets or sets a value indicating whether the Flyout Feature Manager should be collapsed.
@@ -598,11 +593,10 @@ namespace UpdateDocumentsAddIn
         {
             List<string> list = new List<string>()
             {
-                AddIn.SolidWorks.GetLatestSupportedFileVersion().ToString(),
+                solidWorksVersion,
                 Assembly.GetExecutingAssembly().GetName().Version.ToString(),
                 alwaysDisplayTextSameSize.ToString(),
                 annotationsUseAssemblySettings.ToString(),
-                changeDraftingStandard.ToString(),
                 collapseFlyoutFeatureManager.ToString(),
                 configurationSorting.ToString(),
                 displayAnnotations.ToString(),

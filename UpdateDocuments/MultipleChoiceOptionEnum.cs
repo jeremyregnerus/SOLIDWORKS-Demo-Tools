@@ -2,7 +2,7 @@
 // Copyright (c) Dassault Systemes, SOLIDWORKS. All rights reserved.
 // </copyright>
 
-namespace UpdateDocumentsAddIn
+namespace UpdateDocuments
 {
     /// <summary>
     /// Enumeration for options settings, specifying how they should be handled.
