@@ -13,6 +13,7 @@ namespace DocumentTypes
     /// <summary>
     /// Provides conversion of different document types used by SOLIDWORKS, the Document Manager, and Windows File System.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0010:Add missing cases", Justification = "Default applied to switch statements.")]
     public static class SolidWorksDocumentTypes
     {
         /// <summary>

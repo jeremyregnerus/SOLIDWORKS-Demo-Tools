@@ -7,6 +7,15 @@
     <Copyright>Copyright 2020 (c) Dassault Systemes, SOLIDWORKS</Copyright>
     <Authors>Jeremy Regnerus</Authors>
     <Company>Dassault Systemes, SOLIDWORKS</Company>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\SolidWorks Tree\SolidWorks Tree.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\SolidWorks Tree\SolidWorks Tree.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,6 +27,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -30,7 +40,7 @@
 
   <ItemGroup>
     <Reference Include="JSR.BaseClassLibrary">
-      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\obj\x64\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
     </Reference>
     <Reference Include="SolidWorks.Interop.sldworks">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.sldworks.dll</HintPath>

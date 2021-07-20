@@ -17,6 +17,7 @@ namespace SolidWorksTree
     {
         private string filePath;
         private bool isToolBox;
+        private bool isVirtual;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Item"/> class.
@@ -80,6 +81,7 @@ namespace SolidWorksTree
             }
 
             FilePath = component.PathName;
+            IsVirtual = component.IsVirtual;
 
             if (IsValid)
             {
@@ -141,28 +143,40 @@ namespace SolidWorksTree
         public bool IsValid { get => Exists && (IsAssembly || IsPart); }
 
         /// <summary>
+        /// Gets a value indicating whether this component is virtual.
+        /// </summary>
+        public bool IsVirtual { get => isVirtual; private set => SetValue(value, ref isVirtual); }
+
+        /// <summary>
         /// Gets or the component's title.
         /// </summary>
         public string Title { get => Path.GetFileNameWithoutExtension(filePath); }
 
-        /// <summary>
-        /// Gets a value indicating that the component matches the filepath of this component.
-        /// </summary>
-        /// <param name="item">Component to check for a match.</param>
-        /// <returns>True if the filepath of each component matches.</returns>
-        public bool Match(Item item)
+        /// <inheritdoc/>
+        public override bool Equals(object obj)
         {
-            return Match(item.FilePath);
+            if (obj == null)
+            {
+                return false;
+            }
+
+            if (obj == this)
+            {
+                return true;
+            }
+
+            if (GetType() == obj.GetType() || obj.GetType() == typeof(string))
+            {
+                return ToString().Equals(obj.ToString(), StringComparison.OrdinalIgnoreCase);
+            }
+
+            return false;
         }
 
-        /// <summary>
-        /// Gets a value indicating that the filepath matches the filepath of this component.
-        /// </summary>
-        /// <param name="filePath">Filepath to check for a match.</param>
-        /// <returns>True if the provided value matches the filepath of this component.</returns>
-        public bool Match(string filePath)
+        /// <inheritdoc/>
+        public override int GetHashCode()
         {
-            return this.filePath.Equals(filePath, StringComparison.Ordinal);
+            return ToString().GetHashCode();
         }
 
         /// <inheritdoc/>

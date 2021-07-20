@@ -45,6 +45,20 @@
             <param name="filePath">Filepath to to get the extension from.</param>
             <returns>A <see cref="T:SolidWorks.Interop.swconst.swDocumentTypes_e"/>.</returns>
         </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetSolidWorksDocumentType(SolidWorks.Interop.sldworks.ModelDoc2)">
+            <summary>
+            Gets a SolidWorks document type from a model document.
+            </summary>
+            <param name="modelDoc">Model document to get the document type from.</param>
+            <returns>A SolidWorks document type.</returns>
+        </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetSolidWorksDocumentType(SolidWorks.Interop.swdocumentmgr.SwDMDocument27)">
+            <summary>
+            Gets a SolidWorks document type from a Document Manager type.
+            </summary>
+            <param name="document">A Document Manager document.</param>
+            <returns>A SolidWorks Document Type.</returns>
+        </member>
         <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetSolidWorksDocumentType(SolidWorks.Interop.swdocumentmgr.SwDmDocumentType)">
             <summary>
             Gets a SolidWorks document type based on a Document Manager document type.
@@ -59,17 +73,19 @@
             <param name="filePath">Filepath to get the extension from.</param>
             <returns>A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</returns>
         </member>
+        <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetDocumentManagerDocumentType(SolidWorks.Interop.sldworks.ModelDoc2)">
+            <summary>
+            Gets a Document Manager document type based on a Model DOcument.
+            </summary>
+            <param name="modelDoc">Model Document to evaluate the document type from.</param>
+            <returns>A Document Manager document type.</returns>
+        </member>
         <member name="M:DocumentTypes.SolidWorksDocumentTypes.GetDocumentManagerDocumentType(SolidWorks.Interop.swconst.swDocumentTypes_e)">
             <summary>
             Gets a Document Manager document type based on a SolidWorks document type.
             </summary>
-            <param name="documentType">A <see cref="N:DocumentTypes"/>.</param>
+            <param name="documentType">A Document Manager document type.</param>
             <returns>A <see cref="T:SolidWorks.Interop.swdocumentmgr.SwDmDocumentType"/>.</returns>
         </member>
     </members>
 </doc>
-
-[*.cs]
-
-# IDE0010: Add missing cases
-dotnet_diagnostic.IDE0010.severity = none

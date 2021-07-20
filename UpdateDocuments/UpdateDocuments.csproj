@@ -6,6 +6,7 @@
     <Company>Dassault Systemes, SOLIDWORKS</Company>
     <Copyright>Copyright 2020 (c) Dassault Systemes, SOLIDWORKS</Copyright>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
   <ItemGroup>
@@ -29,10 +30,10 @@
 
   <ItemGroup>
     <Reference Include="JSR.BaseClassLibrary">
-      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\x64\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
     </Reference>
     <Reference Include="JSR.NumberGenerator">
-      <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\x64\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
     </Reference>
     <Reference Include="SolidWorks.Interop.sldworks">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.sldworks.dll</HintPath>

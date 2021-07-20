@@ -4,7 +4,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.swdocumentmgr;
@@ -14,9 +13,12 @@ namespace SolidWorksTree
     /// <summary>
     /// Represents a Component in a tree structure.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1611:Element parameters should be documented", Justification = "<Pending>")]
     public class Node : BaseClass
     {
         private Item item;
+        private bool isCopy;
+        private Node parent;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Node"/> class.
@@ -24,8 +26,11 @@ namespace SolidWorksTree
         /// No components will be evaluated with this constructor, it's expected they already exist within the item.
         /// </summary>
         /// <param name="item">Item to add to this node.</param>
-        public Node(Item item)
+        /// <param name="parent">The parent of this node.</param>
+        /// <param name="processed">List of processed components.</param>
+        public Node(Item item, Node parent, List<string> processed)
         {
+            Parent = parent;
             Item = item;
         }
 
@@ -33,30 +38,38 @@ namespace SolidWorksTree
         /// Initializes a new instance of the <see cref="Node"/> class.
         /// </summary>
         /// <param name="document">Document Manager document to generate nodes.</param>
-        public Node(SwDMDocument27 document)
+        /// <param name="parent">The parent of this node.</param>
+        /// <param name="processed">List of processed components.</param>
+        public Node(SwDMDocument27 document, Node parent, List<string> processed)
         {
+            Parent = parent;
+
             if (document == null)
             {
                 throw new ArgumentNullException(nameof(document));
             }
 
             Item = new Item(document);
-            GetComponents(document);
+            GetComponents(document, processed);
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Node"/> class.
         /// </summary>
         /// <param name="component">Document Manager component to generate tree nodes.</param>
-        public Node(SwDMComponent11 component)
+        /// <param name="parent">The parent of this node.</param>
+        /// <param name="processed">List of processed components.</param>
+        public Node(SwDMComponent11 component, Node parent, List<string> processed)
         {
+            Parent = parent;
+
             if (component == null)
             {
                 throw new ArgumentNullException(nameof(component));
             }
 
             Item = new Item(component);
-            GetComponents((SwDMDocument27)component.GetDocument(true, out SwDmDocumentOpenError _));
+            GetComponents((SwDMDocument27)component.GetDocument(true, out SwDmDocumentOpenError _), processed);
         }
 
         /// <summary>
@@ -64,8 +77,11 @@ namespace SolidWorksTree
         /// </summary>
         /// <param name="filePath">Filepath of a SolidWorks document to generate nodes.</param>
         /// <param name="dmApp">Document Manager application.</param>
-        public Node(string filePath, SwDMApplication4 dmApp)
+        /// <param name="parent">The parent of this node.</param>
+        /// <param name="processed">List of processed components.</param>
+        public Node(string filePath, SwDMApplication4 dmApp, Node parent, List<string> processed)
         {
+            Parent = parent;
             if (string.IsNullOrEmpty(filePath))
             {
                 throw new ArgumentNullException(nameof(filePath));
@@ -77,64 +93,161 @@ namespace SolidWorksTree
             }
 
             Item = new Item(filePath, dmApp, out SwDMDocument27 document);
-            GetComponents(document);
+            GetComponents(document, processed);
         }
 
         /// <summary>
-        /// Gets or sets the Component in this node.
+        /// Gets a list of child Nodes within this Node.
         /// </summary>
-        public Item Item
+        public BaseCollection<Node> Children { get; } = new BaseCollection<Node>();
+
+        /// <summary>
+        /// Gets a value indicating whether this is a root Node.
+        /// </summary>
+        public bool IsRoot { get => Parent == null; }
+
+        /// <summary>
+        /// Gets or sets the Item managed by this Node.
+        /// </summary>
+        public Item Item { get => item; set => SetValue(value, ref item); }
+
+        /// <summary>
+        /// Gets or sets the Parent to this Node.
+        /// </summary>
+        public Node Parent { get => parent; set => SetValue(value, ref parent); }
+
+        /// <summary>
+        /// Gets a value indicating whether this Node has Child components.
+        /// </summary>
+        public bool HasChildren { get => Children.Count > 0; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this node is a copy.
+        /// </summary>
+        public bool IsCopy { get => isCopy; set => SetValue(value, ref isCopy); }
+
+        /// <summary>
+        /// Gets the Root node for the tree that this Node is contained within.
+        /// </summary>
+        public Node Root { get => Parent == null ? this : Parent.Root; }
+
+        /// <summary>
+        /// Adds a new child Node with an Item to the Children collection.
+        /// </summary>
+        /// <param name="item">The Item object within the new Child Node.</param>
+        /// <param name="unique">Only add items if they do not exist in the list already.</param>
+        /// <param name="processed">A list of processed documents.</param>
+        public void AddChild(Item item, bool unique, List<string> processed)
         {
-            get => item;
-            set => SetValue(value, ref item);
+            AddChild(new Node(item, this, processed), unique);
         }
 
         /// <summary>
-        /// Gets the children of this node.
+        /// Add a Child Node to the Children collection.
         /// </summary>
-        public ObservableCollection<Node> Children { get; } = new ObservableCollection<Node>();
-
-        /// <summary>
-        /// Gets or sets the Parent of this node.
-        /// </summary>
-        public Node Parent { get; set; }
-
-        /// <summary>
-        /// Gets the Root Component Node of the structure.
-        /// </summary>
-        public Node Root { get => Parent is null ? this : Parent.Root; }
-
-        /// <summary>
-        /// Check if a component already exists.
-        /// </summary>
-        /// <param name="filePath">Filepath to search for.</param>
-        /// <param name="recursive">Recursively search through the child nodes.</param>
-        /// <param name="root">Start search from the root node.</param>
-        /// <returns>True if the component already exists.</returns>
-        public bool ItemExists(string filePath, bool recursive, bool root)
+        /// <param name="node">Child Node to add to the Children collection.</param>
+        /// <param name="unique">Only add if the item does not exist in the list already.</param>
+        public void AddChild(Node node, bool unique)
         {
-            if (root)
+            if (unique && ItemExists(node.Item, false, false))
             {
-                return ItemExists(filePath, recursive, false);
+                return;
             }
 
-            if (Children.Any(x => x.Item.Match(filePath)))
+            node.Parent = this;
+            Children.Add(node);
+        }
+
+        /// <summary>
+        /// Add multiple items to the Children collection.
+        /// </summary>
+        /// <param name="items">Items to add.</param>
+        /// <param name="unique">Only add items if they do not exist in the list already.</param>
+        public void AddRange(IEnumerable<Item> items, bool unique, List<string> processed)
+        {
+            foreach (Item item in items)
             {
-                return true;
+                AddChild(item, unique, processed);
+            }
+        }
+
+        /// <summary>
+        /// Add multiple nodes to the Children collection.
+        /// </summary>
+        /// <param name="nodes">Nodes to add.</param>
+        /// <param name="unique">Only add items if they do not exist in the list already.</param>
+        public void AddRange(IEnumerable<Node> nodes, bool unique)
+        {
+            foreach (Node node in nodes)
+            {
+                AddChild(node, unique);
+            }
+        }
+
+        /// <summary>
+        /// Get the number of children.
+        /// </summary>
+        /// <param name="recursive">Include all ancestors.</param>
+        /// <param name="unique">Only get the number of unique Items.</param>
+        /// <param name="fromRoot">Get the value from the Root Node.</param>
+        /// <returns>Number of children.</returns>
+        public int GetCount(bool recursive, bool unique, bool fromRoot)
+        {
+            if (fromRoot)
+            {
+                return Root.GetCount(recursive, unique, false);
             }
 
-            if (recursive)
+            if (!unique)
+            {
+                int i = Children.Count;
+
+                if (recursive)
+                {
+                    foreach (Node node in Children)
+                    {
+                        i += node.GetCount(recursive, unique, false);
+                    }
+                }
+
+                return i;
+            }
+
+            return GetItems(recursive, unique, false).Count;
+        }
+
+        /// <summary>
+        /// Gets a new copy of this node.
+        /// </summary>
+        /// <param name="newParent">The new parent to assign to the copy.</param>
+        /// <param name="withChildren">Whether the node should come with copies of its children.</param>
+        /// <param name="processed">A list of processed documents.</param>
+        /// <returns>A copy of this node.</returns>
+        public Node GetCopy(Node newParent, bool withChildren, List<string> processed)
+        {
+            Node copy = new Node(Item, newParent, processed) { IsCopy = true };
+
+            if (withChildren)
             {
                 foreach (Node node in Children)
                 {
-                    if (node.ItemExists(filePath, recursive, false))
-                    {
-                        return true;
-                    }
+                    copy.AddChild(node.GetCopy(copy, withChildren, processed), false);
                 }
             }
 
-            return false;
+            return copy;
+        }
+
+        /// <summary>
+        /// Gets an existing instance of a <see cref="Item"/> if it exists.
+        /// </summary>
+        /// <param name="item">Item to search for.</param>
+        /// <param name="recursive">Recursively search this node and its children nodes.</param>
+        /// <param name="fromRoot">Start search from the root node.</param>
+        /// <returns>A matching component, or null if none was found.</returns>
+        public Item GetExistingItem(Item item, bool recursive, bool fromRoot)
+        {
+            return GetExistingItem(item.FilePath, recursive, fromRoot);
         }
 
         /// <summary>
@@ -142,30 +255,42 @@ namespace SolidWorksTree
         /// </summary>
         /// <param name="filePath">Filepath to search for.</param>
         /// <param name="recursive">Recursively search this node and its children nodes.</param>
-        /// <param name="root">Start search from the root node.</param>
+        /// <param name="fromRoot">Start search from the root node.</param>
         /// <returns>A matching component, or null if none was found.</returns>
-        public Item GetExistingItem(string filePath, bool recursive, bool root)
+        public Item GetExistingItem(string filePath, bool recursive, bool fromRoot)
         {
-            return GetExistingNode(filePath, recursive, root)?.Item;
+            return GetExistingNode(filePath, recursive, fromRoot)?.Item;
         }
 
         /// <summary>
-        /// Get an existing node that contains the same <see cref="SolidWorksTree.Item"/>.
+        /// Get an existing node that contains the same <see cref="Item"/>.
+        /// </summary>
+        /// <param name="node">An existing node to compare.</param>
+        /// <param name="recursive">Whether to recursively search for the Node from all children.</param>
+        /// <param name="fromRoot">Whether to start the search at the root Node of this tree.</param>
+        /// <returns>A node that has the same filepath as provided. Null if none is found.</returns>
+        public Node GetExistingNode(Node node, bool recursive, bool fromRoot)
+        {
+            return GetExistingNode(node.Item.FilePath, recursive, fromRoot);
+        }
+
+        /// <summary>
+        /// Get an existing node that contains the same <see cref="Item"/>.
         /// </summary>
         /// <param name="filePath">The filepath the item should represent.</param>
         /// <param name="recursive">Whether to recursively search for the Node from all children.</param>
-        /// <param name="root">Whether to start the search at the root Node of this tree.</param>
+        /// <param name="fromRoot">Whether to start the search at the root Node of this tree.</param>
         /// <returns>A node that has the same filepath as provided. Null if none is found.</returns>
-        public Node GetExistingNode(string filePath, bool recursive, bool root = false)
+        public Node GetExistingNode(string filePath, bool recursive, bool fromRoot)
         {
-            if (root)
+            if (fromRoot)
             {
                 return Root.GetExistingNode(filePath, recursive, false);
             }
 
             foreach (Node node in Children)
             {
-                if (node.item.Match(filePath))
+                if (node.Item.FilePath.Equals(filePath, StringComparison.OrdinalIgnoreCase))
                 {
                     return node;
                 }
@@ -175,11 +300,11 @@ namespace SolidWorksTree
             {
                 foreach (Node node in Children)
                 {
-                    Node child = node.GetExistingNode(filePath, true, false);
+                    Node existingNode = node.GetExistingNode(filePath, true, false);
 
-                    if (child != null)
+                    if (existingNode != null)
                     {
-                        return child;
+                        return existingNode;
                     }
                 }
             }
@@ -188,32 +313,50 @@ namespace SolidWorksTree
         }
 
         /// <summary>
-        /// Get's a list of all the items contained within this node.
+        /// Get a list of the Items in this Node.
         /// </summary>
-        /// <param name="recursive">Whether to recursively get the items from the children of this node.</param>
-        /// <param name="root">Whether to start getting the list from the Root node.</param>
-        /// <returns>A list of items.</returns>
-        public List<Item> GetItems(bool recursive, bool root)
+        /// <param name="recursive">Get all ancestor items.</param>
+        /// <param name="unique">Only get one instance of each item.</param>
+        /// <param name="fromRoot">Get items from the Root of this Node's tree.</param>
+        /// <returns>A list of Items in the Node.</returns>
+        public List<Item> GetItems(bool recursive, bool unique, bool fromRoot)
         {
-            if (root)
+            if (fromRoot)
             {
-                return Root.GetItems(recursive, false);
+                return Root.GetItems(recursive, unique, false);
             }
 
             List<Item> items = new List<Item>();
 
             foreach (Node node in Children)
             {
-                items.Add(node.Item);
-
-                if (recursive)
+                if (unique)
                 {
-                    foreach (Item component in node.GetItems(true, false))
+                    if (items.Contains(node.Item))
                     {
-                        if (!items.Contains(component) || !items.Exists(c => c.Match(component)))
+                        continue;
+                    }
+
+                    items.Add(node.Item);
+
+                    if (recursive)
+                    {
+                        foreach (Item item in node.GetItems(recursive, unique, false))
                         {
-                            items.Add(component);
+                            if (!items.Contains(item))
+                            {
+                                items.Add(item);
+                            }
                         }
+                    }
+                }
+                else
+                {
+                    items.Add(node.Item);
+
+                    if (recursive)
+                    {
+                        items.AddRange(node.GetItems(recursive, unique, false));
                     }
                 }
             }
@@ -222,94 +365,102 @@ namespace SolidWorksTree
         }
 
         /// <summary>
-        /// Gets the number of items in the tree.
+        /// Checks if the items already exists within the tree.
         /// </summary>
-        /// <param name="recursive">Whether to recursively inlude the children of this node in the count.</param>
-        /// <param name="root">Whether to start the count from the Root node.</param>
-        /// <param name="unique">Whether to only include unique items.</param>
-        /// <returns>The number of items.</returns>
-        public int GetItemCount(bool recursive, bool root, bool unique)
+        /// <param name="item">Item to evaluate.</param>
+        /// <param name="recursive">Check all ancestors.</param>
+        /// <param name="fromRoot">Start from the Root Node.</param>
+        /// <returns>True if the item exists.</returns>
+        public bool ItemExists(Item item, bool recursive, bool fromRoot)
         {
-            if (root)
-            {
-                Root.GetItemCount(recursive, false, unique);
-            }
-
-            if (!recursive)
-            {
-                return Children.Count;
-            }
-
-            if (!unique)
-            {
-                int i = Children.Count;
-
-                foreach (Node node in Children)
-                {
-                    i += node.GetItemCount(true, false, false);
-                }
-            }
-
-            return GetItems(true, false).Count;
+            return ItemExists(item.FilePath, recursive, fromRoot);
         }
 
         /// <summary>
-        /// Gets a copy of this node with a reference to the orginal item.
+        /// Check if a component already exists.
         /// </summary>
-        /// <returns>A copy of this node.</returns>
-        public Node GetCopy()
+        /// <param name="filePath">Filepath to search for.</param>
+        /// <param name="recursive">Recursively search through the child nodes.</param>
+        /// <param name="fromRoot">Start search from the root node.</param>
+        /// <returns>True if the component already exists.</returns>
+        public bool ItemExists(string filePath, bool recursive, bool fromRoot)
         {
-            Node copy = new Node(Item);
-
-            foreach (Node node in Children)
+            if (fromRoot)
             {
-                copy.Children.Add(node.GetCopy(copy));
+                return Root.ItemExists(filePath, recursive, false);
             }
 
-            return copy;
-        }
-
-        /// <summary>
-        /// Gets a copy of this node with a reference to the original item.
-        /// </summary>
-        /// <param name="parent">The new parent for the copied node.</param>
-        /// <returns>A copy of this node.</returns>
-        public Node GetCopy(Node parent)
-        {
-            Node copy = GetCopy();
-            copy.Parent = parent;
-            return copy;
-        }
-
-        private void GetComponents(SwDMDocument27 document)
-        {
-            if (document != null)
+            if (Children.Any(x => x.Item.FilePath.Equals(filePath, StringComparison.OrdinalIgnoreCase)))
             {
-                foreach (string configuration in document.ConfigurationManager.GetConfigurationNames())
+                return true;
+            }
+
+            if (recursive)
+            {
+                return Children.Any(node => node.ItemExists(filePath, true, false));
+            }
+
+            return false;
+        }
+
+        /// <inheritdoc/>
+        public override string ToString()
+        {
+            return Item.FilePath;
+        }
+
+        private void GetComponents(SwDMDocument27 document, List<string> processed)
+        {
+            if (document == null)
+            {
+                return;
+            }
+
+            if (Item.IsAssembly)
+            {
+                SwDMConfiguration17 configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(document.ConfigurationManager.GetActiveConfigurationName());
+
+                if (configuration == null)
                 {
-                    GetComponents((SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(configuration));
+                    return;
                 }
+
+                if (configuration.IsSpeedPak())
+                {
+                    configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(configuration.GetParentConfigurationName());
+                }
+
+                GetComponents(configuration, processed);
             }
         }
 
-        private void GetComponents(SwDMConfiguration17 configuration)
+        private void GetComponents(SwDMConfiguration17 configuration, List<string> processed)
         {
-            if (configuration != null)
+            if (configuration == null)
             {
-                foreach (SwDMComponent11 component in configuration.GetComponents())
+                return;
+            }
+
+            object[] components = configuration.GetComponents();
+
+            if (components == null)
+            {
+                return;
+            }
+
+            foreach (SwDMComponent11 component in components)
+            {
+                if (!ItemExists(component.PathName, false, false))
                 {
-                    if (!ItemExists(component.PathName, false, false))
+                    Node node = GetExistingNode(component.PathName, true, true);
+
+                    if (node != null)
                     {
-                        Node node = GetExistingNode(component.PathName, true, true);
-
-                        if (node != null)
-                        {
-                            Children.Add(node.GetCopy(this));
-                        }
-                        else
-                        {
-                            Children.Add(new Node(component));
-                        }
+                        Children.Add(node.GetCopy(this, true, processed));
+                    }
+                    else
+                    {
+                        Children.Add(new Node(component, this, processed));
                     }
                 }
             }

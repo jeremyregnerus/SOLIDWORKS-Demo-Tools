@@ -9,13 +9,22 @@
     <FileVersion>2.0.0.0</FileVersion>
     <Version>2.0.0</Version>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\DocumentTypes\DocumentTypes.xml</DocumentationFile>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\DocumentTypes\DocumentTypes.xml</DocumentationFile>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\DocumentTypes\DocumentTypes.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\DocumentTypes\DocumentTypes.xml</DocumentationFile>
   </PropertyGroup>
 
@@ -51,14 +60,15 @@
   <ItemGroup>
     <Reference Include="SolidWorks.Interop.sldworks">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.sldworks.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
     </Reference>
     <Reference Include="SolidWorks.Interop.swconst">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swconst.dll</HintPath>
-      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
     </Reference>
     <Reference Include="SolidWorks.Interop.swdocumentmgr">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.swdocumentmgr.dll</HintPath>
-      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
     </Reference>
   </ItemGroup>
 
