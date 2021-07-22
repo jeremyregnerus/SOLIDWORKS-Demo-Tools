@@ -69,7 +69,7 @@
       <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\x64\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
     </Reference>
     <Reference Include="JSR.Serialization">
-      <HintPath>..\..\JSRCore\JSR.Serialization\bin\Release\netstandard2.0\JSR.Serialization.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.Serialization\bin\x64\Release\netstandard2.0\JSR.Serialization.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />

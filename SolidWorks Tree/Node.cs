@@ -7,13 +7,13 @@ using System.Collections.Generic;
 using System.Linq;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.swdocumentmgr;
+using SolidWorksConnectionTools;
 
 namespace SolidWorksTree
 {
     /// <summary>
     /// Represents a Component in a tree structure.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1611:Element parameters should be documented", Justification = "<Pending>")]
     public class Node : BaseClass
     {
         private Item item;
@@ -27,73 +27,10 @@ namespace SolidWorksTree
         /// </summary>
         /// <param name="item">Item to add to this node.</param>
         /// <param name="parent">The parent of this node.</param>
-        /// <param name="processed">List of processed components.</param>
-        public Node(Item item, Node parent, List<string> processed)
+        public Node(Item item, Node parent)
         {
             Parent = parent;
             Item = item;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Node"/> class.
-        /// </summary>
-        /// <param name="document">Document Manager document to generate nodes.</param>
-        /// <param name="parent">The parent of this node.</param>
-        /// <param name="processed">List of processed components.</param>
-        public Node(SwDMDocument27 document, Node parent, List<string> processed)
-        {
-            Parent = parent;
-
-            if (document == null)
-            {
-                throw new ArgumentNullException(nameof(document));
-            }
-
-            Item = new Item(document);
-            GetComponents(document, processed);
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Node"/> class.
-        /// </summary>
-        /// <param name="component">Document Manager component to generate tree nodes.</param>
-        /// <param name="parent">The parent of this node.</param>
-        /// <param name="processed">List of processed components.</param>
-        public Node(SwDMComponent11 component, Node parent, List<string> processed)
-        {
-            Parent = parent;
-
-            if (component == null)
-            {
-                throw new ArgumentNullException(nameof(component));
-            }
-
-            Item = new Item(component);
-            GetComponents((SwDMDocument27)component.GetDocument(true, out SwDmDocumentOpenError _), processed);
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Node"/> class.
-        /// </summary>
-        /// <param name="filePath">Filepath of a SolidWorks document to generate nodes.</param>
-        /// <param name="dmApp">Document Manager application.</param>
-        /// <param name="parent">The parent of this node.</param>
-        /// <param name="processed">List of processed components.</param>
-        public Node(string filePath, SwDMApplication4 dmApp, Node parent, List<string> processed)
-        {
-            Parent = parent;
-            if (string.IsNullOrEmpty(filePath))
-            {
-                throw new ArgumentNullException(nameof(filePath));
-            }
-
-            if (dmApp == null)
-            {
-                throw new ArgumentNullException(nameof(dmApp));
-            }
-
-            Item = new Item(filePath, dmApp, out SwDMDocument27 document);
-            GetComponents(document, processed);
         }
 
         /// <summary>
@@ -136,10 +73,9 @@ namespace SolidWorksTree
         /// </summary>
         /// <param name="item">The Item object within the new Child Node.</param>
         /// <param name="unique">Only add items if they do not exist in the list already.</param>
-        /// <param name="processed">A list of processed documents.</param>
-        public void AddChild(Item item, bool unique, List<string> processed)
+        public void AddChild(Item item, bool unique)
         {
-            AddChild(new Node(item, this, processed), unique);
+            AddChild(new Node(item, this), unique);
         }
 
         /// <summary>
@@ -163,11 +99,11 @@ namespace SolidWorksTree
         /// </summary>
         /// <param name="items">Items to add.</param>
         /// <param name="unique">Only add items if they do not exist in the list already.</param>
-        public void AddRange(IEnumerable<Item> items, bool unique, List<string> processed)
+        public void AddRange(IEnumerable<Item> items, bool unique)
         {
             foreach (Item item in items)
             {
-                AddChild(item, unique, processed);
+                AddChild(item, unique);
             }
         }
 
@@ -182,6 +118,104 @@ namespace SolidWorksTree
             {
                 AddChild(node, unique);
             }
+        }
+
+        /// <summary>
+        /// Get the Create the Child Nodes for this Node.
+        /// </summary>
+        public void GetComponents()
+        {
+            // TODO: verify if Item.IsVirtual is a necessary check or does .IsValue solve this
+            if (Item.IsValid && Item.IsAssembly && !Item.IsToolbox)
+            {
+                
+            }
+        }
+
+        /// <summary>
+        /// Get the Create the Child Nodes for this Node.
+        /// </summary>
+        /// <param name="document">Document Manager document to process.</param>
+        public void GetComponents(SwDMDocument27 document)
+        {
+            if (document == null)
+            {
+                return;
+            }
+
+            if (Item.IsAssembly)
+            {
+                SwDMConfiguration17 configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(document.ConfigurationManager.GetActiveConfigurationName());
+
+                if (configuration == null)
+                {
+                    return;
+                }
+
+                if (configuration.IsSpeedPak())
+                {
+                    configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(configuration.GetParentConfigurationName());
+                }
+
+                GetComponents(configuration);
+            }
+        }
+
+        /// <summary>
+        /// Get the Create the Child Nodes for this Node.
+        /// </summary>
+        /// <param name="configuration">Document Manager configuration to process.</param>
+        public void GetComponents(SwDMConfiguration17 configuration)
+        {
+            if (configuration == null)
+            {
+                return;
+            }
+
+            object[] components = configuration.GetComponents();
+
+            if (components == null)
+            {
+                return;
+            }
+
+            foreach (SwDMComponent11 component in components)
+            {
+                if (!ItemExists(component.PathName, false, false))
+                {
+                    Node node = GetExistingNode(component.PathName, true, true);
+
+                    if (node != null)
+                    {
+                        Children.Add(node.GetCopy(this, true));
+                    }
+                    else
+                    {
+                        Children.Add(new Node(new Item(component), this));
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets a new copy of this node.
+        /// </summary>
+        /// <param name="newParent">The new parent to assign to the copy.</param>
+        /// <param name="withChildren">Whether the node should come with copies of its children.</param>
+        /// <returns>A copy of this node.</returns>
+        public Node GetCopy(Node newParent, bool withChildren)
+        {
+            Node copy = new Node(Item, newParent) { IsCopy = true };
+
+            if (withChildren)
+            {
+                foreach (Node node in Children)
+                {
+                    copy.AddChild(node.GetCopy(copy, withChildren), false);
+                }
+            }
+
+            return copy;
         }
 
         /// <summary>
@@ -214,28 +248,6 @@ namespace SolidWorksTree
             }
 
             return GetItems(recursive, unique, false).Count;
-        }
-
-        /// <summary>
-        /// Gets a new copy of this node.
-        /// </summary>
-        /// <param name="newParent">The new parent to assign to the copy.</param>
-        /// <param name="withChildren">Whether the node should come with copies of its children.</param>
-        /// <param name="processed">A list of processed documents.</param>
-        /// <returns>A copy of this node.</returns>
-        public Node GetCopy(Node newParent, bool withChildren, List<string> processed)
-        {
-            Node copy = new Node(Item, newParent, processed) { IsCopy = true };
-
-            if (withChildren)
-            {
-                foreach (Node node in Children)
-                {
-                    copy.AddChild(node.GetCopy(copy, withChildren, processed), false);
-                }
-            }
-
-            return copy;
         }
 
         /// <summary>
@@ -407,63 +419,6 @@ namespace SolidWorksTree
         public override string ToString()
         {
             return Item.FilePath;
-        }
-
-        private void GetComponents(SwDMDocument27 document, List<string> processed)
-        {
-            if (document == null)
-            {
-                return;
-            }
-
-            if (Item.IsAssembly)
-            {
-                SwDMConfiguration17 configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(document.ConfigurationManager.GetActiveConfigurationName());
-
-                if (configuration == null)
-                {
-                    return;
-                }
-
-                if (configuration.IsSpeedPak())
-                {
-                    configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(configuration.GetParentConfigurationName());
-                }
-
-                GetComponents(configuration, processed);
-            }
-        }
-
-        private void GetComponents(SwDMConfiguration17 configuration, List<string> processed)
-        {
-            if (configuration == null)
-            {
-                return;
-            }
-
-            object[] components = configuration.GetComponents();
-
-            if (components == null)
-            {
-                return;
-            }
-
-            foreach (SwDMComponent11 component in components)
-            {
-                if (!ItemExists(component.PathName, false, false))
-                {
-                    Node node = GetExistingNode(component.PathName, true, true);
-
-                    if (node != null)
-                    {
-                        Children.Add(node.GetCopy(this, true, processed));
-                    }
-                    else
-                    {
-                        Children.Add(new Node(component, this, processed));
-                    }
-                }
-            }
         }
     }
 }

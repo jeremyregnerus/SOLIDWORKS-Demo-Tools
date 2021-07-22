@@ -36,6 +36,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DocumentTypes\DocumentTypes.csproj" />
+    <ProjectReference Include="..\SolidWorksConnectionTools\SolidWorksConnectionTools.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -3,14 +3,13 @@
 // </copyright>
 
 using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using SolidWorksConnectionTools;
 using SolidWorksTree;
 
 namespace RenameSOLIDWORKSFiles
 {
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1600:Elements should be documented", Justification = "Because")]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.DocumentationRules", "SA1600:Elements should be documented", Justification = "Because.")]
     public class Program
     {
         [STAThread]
@@ -23,7 +22,8 @@ namespace RenameSOLIDWORKSFiles
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
-                Node node = new Node(dialog.FileName, new DocumentManagerConnector().DmApp, null, new List<string>());
+                Tree.Connector = new DocumentManagerConnector();
+                Node node = new Node(new Item(dialog.FileName), null);
                 PrintNode(node, 0);
             }
 

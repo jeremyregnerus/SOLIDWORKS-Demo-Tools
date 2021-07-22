@@ -62,9 +62,8 @@
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="JSR.BaseClassLibrary, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
+    <Reference Include="JSR.BaseClassLibrary">
+      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\x64\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
     </Reference>
     <Reference Include="SolidWorks.Interop.sldworks">
       <HintPath>..\SolidWorksAPI\SolidWorks.Interop.sldworks.dll</HintPath>

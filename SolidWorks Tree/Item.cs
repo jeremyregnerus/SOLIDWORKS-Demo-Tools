@@ -3,10 +3,12 @@
 // </copyright>
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using DocumentTypes;
 using JSR.BaseClassLibrary;
 using SolidWorks.Interop.swdocumentmgr;
+using SolidWorksConnectionTools;
 
 namespace SolidWorksTree
 {
@@ -23,37 +25,31 @@ namespace SolidWorksTree
         /// Initializes a new instance of the <see cref="Item"/> class.
         /// </summary>
         /// <param name="filePath">Filepath of the component.</param>
-        /// <param name="dmApp">Document Manager Application.</param>
-        /// <param name="document">Document Manager Document that is created during the creation of this object.</param>
-        public Item(string filePath, SwDMApplication4 dmApp, out SwDMDocument27 document)
+        /// <param name="connector">Document Manager Connector.</param>
+        public Item(string filePath)
         {
             if (string.IsNullOrEmpty(filePath))
             {
                 throw new ArgumentNullException(nameof(filePath));
             }
 
-            if (dmApp == null)
+            if (!Tree.Connector.IsLoaded)
             {
-                throw new ArgumentNullException(nameof(dmApp));
+                throw new AppDomainUnloadedException("The Document Manager API failed to load.");
             }
 
             FilePath = filePath;
 
             if (IsValid)
             {
-                document = (SwDMDocument27)dmApp.GetDocument(filePath, DocumentType, true, out SwDmDocumentOpenError _);
-                SetToolBox(document);
-            }
-            else
-            {
-                document = null;
+                GetDocumentInformation(Tree.Connector.GetDocument(filePath));
             }
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Item"/> class.
         /// </summary>
-        /// <param name="document">Document manager document.</param>
+        /// <param name="document">Document Manager document to create the node from.</param>
         public Item(SwDMDocument27 document)
         {
             if (document == null)
@@ -65,7 +61,7 @@ namespace SolidWorksTree
 
             if (IsValid)
             {
-                SetToolBox(document);
+                GetDocumentInformation(document);
             }
         }
 
@@ -85,9 +81,14 @@ namespace SolidWorksTree
 
             if (IsValid)
             {
-                SetToolBox((SwDMDocument27)component.GetDocument(true, out SwDmDocumentOpenError _));
+                GetDocumentInformation((SwDMDocument27)component.GetDocument(true, out SwDmDocumentOpenError _));
             }
         }
+
+        /// <summary>
+        /// Gets a list of component references in this document.
+        /// </summary>
+        public List<string> Components { get; } = new List<string>();
 
         /// <summary>
         /// Gets the document type.
@@ -148,9 +149,19 @@ namespace SolidWorksTree
         public bool IsVirtual { get => isVirtual; private set => SetValue(value, ref isVirtual); }
 
         /// <summary>
+        /// Gets a list of all the references in this document.
+        /// </summary>
+        public List<string> References { get; } = new List<string>();
+
+        /// <summary>
         /// Gets or the component's title.
         /// </summary>
         public string Title { get => Path.GetFileNameWithoutExtension(filePath); }
+
+        /// <summary>
+        /// Gets a list of all the file locations where this document is referenced.
+        /// </summary>
+        public List<string> WhereUsed { get; } = new List<string>();
 
         /// <inheritdoc/>
         public override bool Equals(object obj)
@@ -185,11 +196,52 @@ namespace SolidWorksTree
             return filePath;
         }
 
-        private void SetToolBox(SwDMDocument27 document)
+        private void GetDocumentInformation(SwDMDocument27 document)
         {
             if (document != null)
             {
                 IsToolbox = document.ToolboxPart != SwDmToolboxPartType.swDmNotAToolboxPart;
+
+                foreach (string configurationName in document.ConfigurationManager.GetConfigurationNames())
+                {
+                    SwDMSearchOption searchOption = Tree.Connector.DmApp.GetSearchOptionObject();
+                    searchOption.SearchFilters = (int)SwDmSearchFilters.SwDmSearchExternalReference + 1;
+
+                    string[] externalReferences = document.GetAllExternalReferences5(searchOption, out object brokenReferences, out object virtualReferences, out _, out _);
+
+                    foreach (string filePath in externalReferences)
+                    {
+                        if (!References.Contains(filePath))
+                        {
+                            References.Add(filePath);
+                        }
+                    }
+
+                    searchOption.SearchFilters = (int)SwDmSearchFilters.SwDmSearchExternalReference;
+
+                    externalReferences = document.GetAllExternalReferences5(searchOption, out brokenReferences, out virtualReferences, out _, out _);
+
+                    foreach (string filePath in externalReferences)
+                    {
+                        if (!Components.Contains(filePath))
+                        {
+                            Components.Add(filePath);
+                        }
+                    }
+
+                    if (SolidWorksDocumentTypes.GetDocumentManagerDocumentType(document.FullName) == SwDmDocumentType.swDmDocumentAssembly)
+                    {
+                        SwDMConfiguration17 configuration = (SwDMConfiguration17)document.ConfigurationManager.GetConfigurationByName(document.ConfigurationManager.GetActiveConfigurationName());
+
+                        foreach (SwDMComponent11 component in configuration.GetComponents())
+                        {
+                            if (!Components.Contains(component.PathName))
+                            {
+                                Components.Add(component.PathName);
+                            }
+                        }
+                    }
+                }
             }
         }
     }

@@ -68,16 +68,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="JSR.BaseClassLibrary">
-      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
-    </Reference>
-    <Reference Include="JSR.Converters, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\JSRCore\JSR.Converters\bin\Release\JSR.Converters.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\x64\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
     </Reference>
     <Reference Include="JSR.NumberGenerator">
-      <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\x64\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
     </Reference>
     <Reference Include="JSR.Serialization">
-      <HintPath>..\..\JSRCore\JSR.Serialization\bin\Release\netstandard2.0\JSR.Serialization.dll</HintPath>
+      <HintPath>..\..\JSRCore\JSR.Serialization\bin\x64\Release\netstandard2.0\JSR.Serialization.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
