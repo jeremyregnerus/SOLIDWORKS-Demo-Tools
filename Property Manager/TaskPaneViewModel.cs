@@ -8,10 +8,10 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
-using JSR.BaseClassLibrary;
 using JSR.NumberGenerator;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
+using SWCore.BaseClassLibrary;
 
 namespace PropertyManager
 {

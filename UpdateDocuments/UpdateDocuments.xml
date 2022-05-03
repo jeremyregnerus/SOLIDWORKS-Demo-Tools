@@ -1,0 +1,453 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UpdateDocuments</name>
+    </assembly>
+    <members>
+        <member name="T:UpdateDocuments.MultipleChoiceOptionEnum">
+            <summary>
+            Enumeration for options settings, specifying how they should be handled.
+            </summary>
+        </member>
+        <member name="F:UpdateDocuments.MultipleChoiceOptionEnum.NoChange">
+            <summary>
+            No changes should take place.
+            </summary>
+        </member>
+        <member name="F:UpdateDocuments.MultipleChoiceOptionEnum.Yes">
+            <summary>
+            The option should be yes or on.
+            </summary>
+        </member>
+        <member name="F:UpdateDocuments.MultipleChoiceOptionEnum.No">
+            <summary>
+            The option should be no or off.
+            </summary>
+        </member>
+        <member name="T:UpdateDocuments.Settings">
+            <summary>
+            Defines the settings for the addin.
+            </summary>
+        </member>
+        <member name="M:UpdateDocuments.Settings.#ctor(SolidWorks.Interop.sldworks.SldWorks)">
+            <summary>
+            Initializes a new instance of the <see cref="T:UpdateDocuments.Settings"/> class.
+            </summary>
+            <param name="solidWorks">The SolidWorks application that will process the documents.</param>
+        </member>
+        <member name="P:UpdateDocuments.Settings.AlwaysDisplayTextSameSize">
+            <summary>
+            Gets or sets an option indicating whether to always display annotation text at the same size regardless of zoom level.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.AnnotationsUseAssemblySettings">
+            <summary>
+            Gets or sets an option indicating whether components should honor the assembly annotation settings.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.CollapseFlyoutFeatureManager">
+            <summary>
+            Gets or sets a value indicating whether the Flyout Feature Manager should be collapsed.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ConfigurationSorting">
+            <summary>
+            Gets or sets a value indicating the order in which configurations should be sorted.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayAnnotations">
+            <summary>
+            Gets or sets an option indicating whether to display any annotations within the model.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayAxis">
+            <summary>
+            Gets or sets an option indicating whether Axis should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayCameras">
+            <summary>
+            Gets or sets an option indicating whether Cameras should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayCenterofMass">
+            <summary>
+            Gets or sets an option indicating whether Center of Gravity symbols should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayCoordinateSystems">
+            <summary>
+            Gets or sets an option indicating whether Coordinate Systems should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayCosmeticThreads">
+            <summary>
+            Gets or sets an option indicating whether Cosmetic Threads should be visible.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayCurves">
+            <summary>
+            Gets or sets an option indicating whether Curves should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayLights">
+            <summary>
+            Gets or sets an option indicating whether Lights should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayLiveSectionPlanes">
+            <summary>
+            Gets or sets an option indicating whether Live Section Planes should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayOrigins">
+            <summary>
+            Gets or sets an option indicating whether Origins should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayPlanes">
+            <summary>
+            Gets or sets an option indicating whether Planes should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayReferencePoints">
+            <summary>
+            Gets or sets an option indicating whether Reference Points should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayRoutingPoints">
+            <summary>
+            Gets or sets an option indicating whether Routing Points should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayShadedCosmeticThreads">
+            <summary>
+            Gets or sets an option indicating whether Shaded Cosmetic Threads should be visible.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplaySketches">
+            <summary>
+            Gets or sets an option indicating whether Sketches should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplaySketchRelationships">
+            <summary>
+            Gets or sets an option indicating whether Sketch Relationships should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayStyle">
+            <summary>
+            Gets or sets a value indicating which display style to use.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DisplayTemporaryAxis">
+            <summary>
+            Gets or sets an option indicating whether Temporary Axis should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DoNotShowConfigurationOrDisplayStateNamesIfOnlyOneExist">
+            <summary>
+            Gets or sets an option indicating whether the option to not show display or configuration names if only one exists is enabled.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.DraftingStandardLocation">
+            <summary>
+            Gets or sets the location of the Drafting Standard file to use when changing the standard.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.EnablePerspectiveView">
+            <summary>
+            Gets or sets an option indicating whether Cameras should be displayed from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.FeatureFreezeBar">
+            <summary>
+            Gets or sets an option indicating whether the Feature Freeze bar should be rolled back or forward.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.FeatureManagerWidth">
+            <summary>
+            Gets or sets the desired width of the Feature Manager in pixels.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ForceUpdateAssemblyComponents">
+            <summary>
+            Gets or sets a value indicating whether or not to force all components to udpate regardless if they've already been updated.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.GroupComponentsInAssemblyTree">
+            <summary>
+            Gets or sets an option indicating whether to group the same Components in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.HideAllTypes">
+            <summary>
+            Gets or sets an option indicating whether or not to hide all types from the View menu.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ImageQuality">
+            <summary>
+            Gets or sets the percentage of image quality.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ImageQualityDisplay">
+            <summary>
+            Gets the display value for the Image Quality.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.PartNumberProperty">
+            <summary>
+            Gets or sets the name of the custom property to add the ficticious part number to.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.RemoveAppearancesFromAssemblyComponents">
+            <summary>
+            Gets or sets a value indicating whether appearances should be removed from Components at the Assembly level.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.RemoveAppearancesFromBodies">
+            <summary>
+            Gets or sets a value indicating whether appearances should be removed from Bodies.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.RemoveAppearancesFromDocument">
+            <summary>
+            Gets or sets a value indicating whether appearances should be removed from the Document level.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.RemoveAppearancesFromFaces">
+            <summary>
+            Gets or sets a value indicating whether appearances should be removed from Faces.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.RemoveAppearancesFromFeatures">
+            <summary>
+            Gets or sets a value indicating whether appearances should be removed from Features.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.SceneFileLocation">
+            <summary>
+            Gets or sets the scene file to use when changing the scene.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowAxis">
+            <summary>
+            Gets or sets an option indicating whether Axis should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowCenterOfMass">
+            <summary>
+            Gets or sets an option indicating whether Center of Gravity symbols should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowComponentConfigurationDescriptions">
+            <summary>
+            Gets or sets an option indicating whether Component Configuration Descriptions should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowComponentConfigurationNames">
+            <summary>
+            Gets or sets an option indicating whether Component Configuration Names should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowComponentDescriptions">
+            <summary>
+            Gets or sets an option indicating whether Component Descriptions should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowComponentNames">
+            <summary>
+            Gets or sets an option indicating whether Component Names should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowCoordinateSystems">
+            <summary>
+            Gets or sets an option indicating whether Coordinate Systems should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowCosmeticThreads">
+            <summary>
+            Gets or sets an option indicating whether to hide or show each Cosmetic Thread in the model.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowCurves">
+            <summary>
+            Gets or sets an option indicating whether Curves should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowDimensionNames">
+            <summary>
+            Gets or sets an option indicating whether dimensions should display their names.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowDimXpertDimensions">
+            <summary>
+            Gets or sets an option indicating whether DimXpert dimensions are displayed.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowDisplayStateNames">
+            <summary>
+            Gets or sets an option indicating whether Display State names should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowFeatureDescriptions">
+            <summary>
+            Gets or sets an option indicating whether Feature Descriptions should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowFeatureDimensions">
+            <summary>
+            Gets or sets an option indicating whether features should display their dimensions.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowFeatureNames">
+            <summary>
+            Gets or sets an option indicating whether Feature Names should be displayed in the Feature Manager.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowFlatTreeView">
+            <summary>
+            Gets or sets an option indicating whether the Tree should be flattened.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowOrigins">
+            <summary>
+            Gets or sets an option indicating whether Origins should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowPlanes">
+            <summary>
+            Gets or sets an option indicating whether Planes should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowReferencePoints">
+            <summary>
+            Gets or sets an option indicating whether Reference Points should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowRoutingPoints">
+            <summary>
+            Gets or sets an option indicating whether Routing Points should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.ShowSketches">
+            <summary>
+            Gets or sets an option indicating whether Sketches should be individually hidden or shown.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.UpdateAssemblyComponents">
+            <summary>
+            Gets or sets a value indicating whether or not to update the components within an assembly.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.UpdateSuppressedAndUloadedComponents">
+            <summary>
+            Gets or sets a value indicating whether or not to update components that are suppressed, lightweight, or otherwise not loaded within an assembly.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Settings.SettingsKey">
+            <summary>
+            Gets the key string for the current settings.
+            </summary>
+        </member>
+        <member name="M:UpdateDocuments.Settings.SetValue``1(``0,``0@,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:UpdateDocuments.Settings.UpdateSettingsKey">
+            <summary>
+            Sets the <see cref="P:UpdateDocuments.Settings.SettingsKey"/> to the current settings that have been selected.
+            </summary>
+        </member>
+        <member name="T:UpdateDocuments.Status">
+            <summary>
+            Contains the status of updated components.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.FilePath">
+            <summary>
+            Gets or sets the file location for the part.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.ErrorsOrWarnings">
+            <summary>
+            Gets or sets a value indicating whether the document has rebuild errors or warnings.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.Exists">
+            <summary>
+            Gets or sets a value indicating whether the document exists.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.ExternalReferences">
+            <summary>
+            Gets or sets a value indicating whether the document has external references.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.Helixes">
+            <summary>
+            Gets or sets a value indicating whether the document has features with helixes.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.MultipleConfigurations">
+            <summary>
+            Gets or sets a value indicating whether the document has multiple configurations.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.ReadOnly">
+            <summary>
+            Gets or sets a value indicating whether the document is read only.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.Updated">
+            <summary>
+            Gets or sets a value indicating whether the document is updated.
+            </summary>
+        </member>
+        <member name="P:UpdateDocuments.Status.Incompatible">
+            <summary>
+            Gets or sets a value indicating whether the document if an incompatible type.
+            </summary>
+        </member>
+        <member name="T:UpdateDocuments.Update">
+            <summary>
+            Performs the updating of SolidWorks documents.
+            </summary>
+        </member>
+        <member name="M:UpdateDocuments.Update.#ctor(SolidWorks.Interop.sldworks.SldWorks,UpdateDocuments.Settings)">
+            <summary>
+            Initializes a new instance of the <see cref="T:UpdateDocuments.Update"/> class.
+            </summary>
+            <param name="sldWorks">The SolidWorks application to use for this Update.</param>
+            <param name="settings">The Settings to use for this Update.</param>
+        </member>
+        <member name="P:UpdateDocuments.Update.ProcessedDocuments">
+            <summary>
+            Gets a list of all the documents that have been processed.
+            </summary>
+        </member>
+        <member name="M:UpdateDocuments.Update.UpdateFile(System.String)">
+            <summary>
+            Updates a SolidWorks document.
+            </summary>
+            <param name="fileName">Full filepath of the document to update.</param>
+        </member>
+        <member name="M:UpdateDocuments.Update.UpdateModel(SolidWorks.Interop.sldworks.ModelDoc2)">
+            <summary>
+            Updates a SolidWorks document.
+            </summary>
+            <param name="model">Model Document to update.</param>
+        </member>
+        <member name="M:UpdateDocuments.Update.UpdateFiles(System.Collections.Generic.List{System.String})">
+            <summary>
+            Updates multiple SolidWorks documents.
+            </summary>
+            <param name="fileNames">List of filenames to update.</param>
+        </member>
+        <member name="M:UpdateDocuments.Update.UpdateModels(System.Collections.Generic.List{SolidWorks.Interop.sldworks.ModelDoc2})">
+            <summary>
+            Updates multiple SolidWorks documents.
+            </summary>
+            <param name="models">A list of SolidWorks documents.</param>
+        </member>
+    </members>
+</doc>

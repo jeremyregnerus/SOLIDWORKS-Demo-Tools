@@ -3,8 +3,8 @@
 // </copyright>
 
 using System.Collections.ObjectModel;
-using JSR.BaseClassLibrary;
 using SolidWorks.Interop.swconst;
+using SWCore.BaseClassLibrary;
 
 namespace PropertyManager.Mocks
 {

@@ -7,15 +7,17 @@
     <Copyright>Copyright 2020 (c) Dassault Systemes, SOLIDWORKS</Copyright>
     <Authors>Jeremy Regnerus</Authors>
     <Company>Dassault Systemes, SOLIDWORKS</Company>
-    <Platforms>AnyCPU;x64</Platforms>
+    <Platforms>x64</Platforms>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\SolidWorks Tree\SolidWorks Tree.xml</DocumentationFile>
+    <DocumentationFile>bin\SolidWorks Tree.xml</DocumentationFile>
+    <OutputPath>bin\</OutputPath>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <DocumentationFile>D:\Dropbox\Visual Studio Projects\SOLIDWORKS Demo Tools\SolidWorks Tree\SolidWorks Tree.xml</DocumentationFile>
+    <DocumentationFile>bin\SolidWorks Tree.xml</DocumentationFile>
+    <OutputPath>bin\</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>

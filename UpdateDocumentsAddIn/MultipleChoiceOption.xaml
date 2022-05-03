@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:UpdateDocumentsAddIn"
+             xmlns:updateDocuments="clr-namespace:UpdateDocuments;assembly=UpdateDocuments"
              xmlns:converters="clr-namespace:UpdateDocumentsAddIn.Converters">
     
     <UserControl.Resources>
@@ -27,9 +28,9 @@
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
 
-            <RadioButton x:Name="option1" Grid.Column="0" Content="Yes" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MultipleChoiceOption}},Path=Value,Mode=TwoWay,Converter={StaticResource MultipleChoiceOptionToBooleanConverter},ConverterParameter={x:Static local:MultipleChoiceOptionEnum.Yes}}"/>
-            <RadioButton x:Name="option2" Grid.Column="1" Content="No" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MultipleChoiceOption}},Path=Value,Mode=TwoWay,Converter={StaticResource MultipleChoiceOptionToBooleanConverter},ConverterParameter={x:Static local:MultipleChoiceOptionEnum.No}}"/>
-            <RadioButton x:Name="option3" Grid.Column="2" Content="No Change" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MultipleChoiceOption}},Path=Value,Mode=TwoWay,Converter={StaticResource MultipleChoiceOptionToBooleanConverter},ConverterParameter={x:Static local:MultipleChoiceOptionEnum.NoChange}}"/>
+            <RadioButton x:Name="option1" Grid.Column="0" Content="Yes" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type updateDocuments:MultipleChoiceOptionEnum}},Path=Value,Mode=TwoWay,Converter={StaticResource MultipleChoiceOptionToBooleanConverter},ConverterParameter={x:Static updateDocuments:MultipleChoiceOptionEnum.Yes}}"/>
+            <RadioButton x:Name="option2" Grid.Column="1" Content="No" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type updateDocuments:MultipleChoiceOptionEnum}},Path=Value,Mode=TwoWay,Converter={StaticResource MultipleChoiceOptionToBooleanConverter},ConverterParameter={x:Static updateDocuments:MultipleChoiceOptionEnum.No}}"/>
+            <RadioButton x:Name="option3" Grid.Column="2" Content="No Change" IsChecked="{Binding RelativeSource={RelativeSource AncestorType={x:Type updateDocuments:MultipleChoiceOptionEnum}},Path=Value,Mode=TwoWay,Converter={StaticResource MultipleChoiceOptionToBooleanConverter},ConverterParameter={x:Static updateDocuments:MultipleChoiceOptionEnum.NoChange}}"/>
         </Grid>
     </ContentControl>
 </UserControl>

@@ -13,46 +13,23 @@
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>
-    </CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Debug\UpdateDocumentsAddIn.xml</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Release\UpdateDocumentsAddIn.xml</DocumentationFile>
-    <CodeAnalysisRuleSet>
-    </CodeAnalysisRuleSet>
-  </PropertyGroup>
   <PropertyGroup>
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\x64\Debug\</OutputPath>
+    <OutputPath>bin\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <DocumentationFile>bin\Debug\UpdateDocumentsAddIn.xml</DocumentationFile>
+    <DocumentationFile>bin\UpdateDocumentsAddIn.xml</DocumentationFile>
     <DebugType>full</DebugType>
     <PlatformTarget>x64</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-    <OutputPath>bin\x64\Release\</OutputPath>
+    <OutputPath>bin\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
-    <DocumentationFile>bin\Release\UpdateDocumentsAddIn.xml</DocumentationFile>
+    <DocumentationFile>bin\UpdateDocumentsAddIn.xml</DocumentationFile>
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>x64</PlatformTarget>
@@ -114,11 +91,11 @@
     <Compile Include="Converters\IntegerToVisibilityConverter.cs" />
     <Compile Include="Converters\MultipleChoiceOptionToBooleanConverter.cs" />
     <Compile Include="Converters\StringToIntegerConverter.cs" />
+    <Compile Include="DocumentTree.xaml.cs">
+      <DependentUpon>DocumentTree.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reporting.cs" />
-    <Compile Include="SelectConfiguration.xaml.cs">
-      <DependentUpon>SelectConfiguration.xaml</DependentUpon>
-    </Compile>
     <Compile Include="TaskPaneHost.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -140,9 +117,9 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <Page Include="SelectConfiguration.xaml">
-      <Generator>MSBuild:Compile</Generator>
+    <Page Include="DocumentTree.xaml">
       <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UpdateDocumentsView.xaml">
       <SubType>Designer</SubType>
@@ -188,6 +165,9 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.CSharp">
+      <Version>4.7.0</Version>
+    </PackageReference>
     <PackageReference Include="StyleCop.Analyzers">
       <Version>1.1.118</Version>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -198,6 +178,10 @@
     <ProjectReference Include="..\DocumentTypes\DocumentTypes.csproj">
       <Project>{85dea04f-9f5b-4843-b235-d3bbeacb3962}</Project>
       <Name>DocumentTypes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SolidWorks Tree\SolidWorks Tree.csproj">
+      <Project>{ca8ad0a0-f75b-47c0-a541-e62694c702c6}</Project>
+      <Name>SolidWorks Tree</Name>
     </ProjectReference>
     <ProjectReference Include="..\UpdateDocuments\UpdateDocuments.csproj">
       <Project>{581e0832-8d8a-4a15-8029-9359d6f5e744}</Project>

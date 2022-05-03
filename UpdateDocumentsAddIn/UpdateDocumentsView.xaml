@@ -1,16 +1,15 @@
-﻿<UserControl x:Name="taskPane" x:Class="UpdateDocumentsAddIn.UpdateDocumentsView"
+﻿<UserControl x:Name="taskPane"
+             x:Class="UpdateDocumentsAddIn.UpdateDocumentsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:UpdateDocumentsAddIn"
-             xmlns:converters="clr-namespace:UpdateDocumentsAddIn.Converters"
              mc:Ignorable="d"
+             d:DataContext="{d:DesignData Type=local:UpdateDocumentsViewModel}"
+             xmlns:converters="clr-namespace:UpdateDocumentsAddIn.Converters"
              d:DesignWidth="300"
              d:DesignHeight="1000">
-    <UserControl.DataContext>
-        <local:UpdateDocumentsViewModel/>
-    </UserControl.DataContext>
 
     <UserControl.Resources>
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
@@ -56,7 +55,6 @@
             <Setter Property="Padding" Value="2"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
-
     </UserControl.Resources>
 
     <DockPanel LastChildFill="True">
@@ -109,11 +107,10 @@
             <Label Content="{Binding Settings.SettingsKey}"/>
         </StackPanel>
 
-
-
         <TabControl>
 
             <TabItem Header="Feature Manager">
+                
                 <StackPanel>
                     
                     <GroupBox Header="Display State Names">
@@ -206,9 +203,11 @@
                               IsEnabled="False" />
 
                 </StackPanel>
+                
             </TabItem>
 
             <TabItem Header="Annotations">
+                
                 <StackPanel>
 
                     <GroupBox Header="Always Display Text Same Size">
@@ -273,6 +272,7 @@
                     </GroupBox>
 
                 </StackPanel>
+                
             </TabItem>
 
             <TabItem Header="Model Display">

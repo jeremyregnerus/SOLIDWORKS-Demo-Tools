@@ -7,8 +7,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Serialization;
 using System.Windows;
-using JSR.BaseClassLibrary;
-using JSR.Serialization;
+using SWCore.BaseClassLibrary;
+using SWCore.Serialization;
 
 namespace PropertyManager
 {

@@ -204,7 +204,9 @@ namespace SolidWorksConnectionTools
         /// <param name="isBroken">A matching list specifying if the external reference is broken.</param>
         /// <param name="isVirtual">A matching list specifying if the external reference is virtual.</param>
         /// <returns>A list of external references.</returns>
+#pragma warning disable CA1822 // Mark members as static
         public List<string> GetExternalReferences(SwDMDocument27 document, SwDMSearchOption searchOption, out List<bool> isBroken, out List<bool> isVirtual)
+#pragma warning restore CA1822 // Mark members as static
         {
             if (document == null)
             {

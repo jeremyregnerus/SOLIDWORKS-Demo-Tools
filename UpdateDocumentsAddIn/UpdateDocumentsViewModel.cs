@@ -12,6 +12,7 @@ using JSR.Serialization;
 using Microsoft.Win32;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
+using SolidWorksTree;
 using UpdateDocuments;
 
 namespace UpdateDocumentsAddIn
@@ -93,6 +94,11 @@ namespace UpdateDocumentsAddIn
                 }
             }
         }
+
+        /// <summary>
+        /// Gets the Tree object for tracking documents.
+        /// </summary>
+        public Tree Tree { get; } = new Tree();
 
         /// <summary>
         /// Gets the Update Active Documents command.
@@ -242,7 +248,7 @@ namespace UpdateDocumentsAddIn
 
             Update update = new Update(AddIn.SolidWorks, settings);
 
-            update.UpdateModels(fileNames);
+            update.UpdateFiles(fileNames);
 
             Reporting.GenerateReport(startTime, DateTime.Now, update.ProcessedDocuments);
         }

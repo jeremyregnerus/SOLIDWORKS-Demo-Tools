@@ -4,7 +4,7 @@
 
 using System;
 using System.Windows.Forms;
-using SolidWorksConnectionTools;
+using JSR.BaseClassLibrary;
 using SolidWorksTree;
 
 namespace RenameSOLIDWORKSFiles
@@ -18,23 +18,29 @@ namespace RenameSOLIDWORKSFiles
         {
             Console.WriteLine("Starting Application...");
 
-            OpenFileDialog dialog = new OpenFileDialog() { Title = "Choose a file to process.", Multiselect = false, Filter = "Assembly Files (*.sldasm)|*.sldasm|Part Files (*.sldprt)|*.sldprt" };
+            OpenFileDialog dialog = new OpenFileDialog() { Title = "Choose a file to process.", Multiselect = true, Filter = "SolidWorks Files (*.sldasm, *.sldprt)|*.sldasm;*.sldprt|Assembly Files (*.sldasm)|*.sldasm|Part Files (*.sldprt)|*.sldprt" };
 
             if (dialog.ShowDialog() == DialogResult.OK)
             {
-                Tree.Connector = new DocumentManagerConnector();
-                Node node = new Node(new Item(dialog.FileName), null);
-                PrintNode(node, 0);
+                Tree tree = new Tree();
+                tree.AddRoots(dialog.FileNames);
+
+                foreach (Node<Item> node in tree.MasterNode.Children)
+                {
+                    PrintNode(node, 0);
+                }
+
+                Console.WriteLine($"Total nodes created: {tree.MasterNode.GetCount(true, false, false)} | Total items: {tree.Items.Count}.");
             }
 
             Console.ReadLine();
         }
 
-        private static void PrintNode(Node node, int i)
+        private static void PrintNode(Node<Item> node, int i)
         {
-            Console.WriteLine($"{GetSpace(i)} {node} | IsCopy: {node.IsCopy}");
+            Console.WriteLine($"{i} | {GetSpace(i)} {node.Item} | IsCopy: {node.IsCopy}");
 
-            foreach (Node child in node.Children)
+            foreach (Node<Item> child in node.Children)
             {
                 PrintNode(child, i + 1);
             }

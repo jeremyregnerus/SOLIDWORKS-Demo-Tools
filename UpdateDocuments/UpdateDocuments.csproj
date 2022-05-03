@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
@@ -6,7 +6,17 @@
     <Company>Dassault Systemes, SOLIDWORKS</Company>
     <Copyright>Copyright 2020 (c) Dassault Systemes, SOLIDWORKS</Copyright>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
-    <Platforms>AnyCPU;x64</Platforms>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DocumentationFile>bin\UpdateDocuments.xml</DocumentationFile>
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <DocumentationFile>bin\UpdateDocuments.xml</DocumentationFile>
+    <OutputPath>bin\</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,6 +28,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -29,9 +40,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="JSR.BaseClassLibrary">
-      <HintPath>..\..\JSRCore\JSR.BaseClassLibrary\bin\x64\Release\netstandard2.0\JSR.BaseClassLibrary.dll</HintPath>
-    </Reference>
     <Reference Include="JSR.NumberGenerator">
       <HintPath>..\..\JSRCore\JSR.NumberGenerator\bin\x64\Release\netstandard2.0\JSR.NumberGenerator.dll</HintPath>
     </Reference>
@@ -46,6 +54,9 @@
     <Reference Include="SolidWorks.Interop.swdocumentmgr">
       <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SolidWorks.Interop.swdocumentmgr.dll</HintPath>
       <EmbedInteropTypes>true</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="SWCore.BaseClassLibrary">
+      <HintPath>..\..\clientsolutions-environment\Client\SolidWorks\SWCore\SWCore.BaseClassLibrary\bin\netstandard2.0\SWCore.BaseClassLibrary.dll</HintPath>
     </Reference>
   </ItemGroup>
 

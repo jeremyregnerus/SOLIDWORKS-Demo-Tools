@@ -44,7 +44,7 @@ namespace UpdateDocuments
         /// Updates a SolidWorks document.
         /// </summary>
         /// <param name="fileName">Full filepath of the document to update.</param>
-        public void UpdateModel(string fileName)
+        public void UpdateFile(string fileName)
         {
             if (SolidWorksDocumentTypes.GetSolidWorksDocumentType(fileName) != swDocumentTypes_e.swDocASSEMBLY && SolidWorksDocumentTypes.GetSolidWorksDocumentType(fileName) != swDocumentTypes_e.swDocPART)
             {
@@ -149,11 +149,11 @@ namespace UpdateDocuments
         /// Updates multiple SolidWorks documents.
         /// </summary>
         /// <param name="fileNames">List of filenames to update.</param>
-        public void UpdateModels(List<string> fileNames)
+        public void UpdateFiles(List<string> fileNames)
         {
             foreach (string fileName in fileNames)
             {
-                UpdateModel(fileName);
+                UpdateFile(fileName);
             }
         }
 

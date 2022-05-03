@@ -3,9 +3,9 @@
 // </copyright>
 
 using System.Collections.ObjectModel;
-using JSR.BaseClassLibrary;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
+using SWCore.BaseClassLibrary;
 
 namespace PropertyManager
 {

@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Security.Cryptography;
 using System.Text;
-using JSR.BaseClassLibrary;
+using SWCore.BaseClassLibrary;
 
 namespace UpdateDocuments
 {
